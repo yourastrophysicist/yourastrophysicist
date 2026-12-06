@@ -25,7 +25,7 @@ Observational Astrophysics and Cosmology. This year I am working on exoplanet tr
 
 ## Now (December 2026)
 
-- **Courses.** Exoplanetary Astrophysics, Astro-Statistics and Cosmology, Astrophysics Laboratory 2, Computational Astrophysics, preparing for the Astronomical Spectroscopy oral and winter exams.
+- **Courses.** Exoplanetary Astrophysics, Astro-Statistics and Cosmology, Astrophysics Laboratory 2, Computational Astrophysics.
 - **Lab.** Detrending and joint transit modelling of WASP-12b across TASTE (Copernico 1.82 m in Asiago) and TESS light curves.
 - **Gaia DR4.** Digging into the new release, running Keplerian orbit fits on epoch astrometry, and reading through the DR4 papers for my exoplanet thesis.
 - **Code.** Formalising binary-star reflex orbits and Kepler's period in Lean 4 for [Physlib](https://github.com/leanprover-community/physlib), plus [HIPPO-C](https://github.com/doddamre/HIPPO-C) for Computational Astrophysics.
