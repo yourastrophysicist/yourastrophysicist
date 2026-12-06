@@ -4,7 +4,7 @@
 (function () {
     var ID = {
         'skip': 'Langsung ke isi',
-        't1': 'NASA Space Apps Milano, 14 dan 15 November',
+        't1': 'alat pemindai SPHEREx aktif di /SPHEREx',
         't2': 'catatan saya terbuka di /notes',
         't3': 'HIPPO-C sudah ada di GitHub',
         't4': 'esai baru di Substack',
@@ -25,7 +25,6 @@
         'h.eye': 'S2 astrofisika dan kosmologi · Università di Padova',
         'a.label': '00 · tentang',
         'id.study': 'Studi',
-        'now.5': '<strong>Akhir pekan ini.</strong> NASA Space Apps Milano, 14 dan 15 November.',
         'id.motto2': 'hasil yang tidak bisa diulang orang lain belum menjadi pengetahuan',
         'k.bar': 'lompat ke bagian',
         'k.open': 'buka',
@@ -54,10 +53,12 @@
         'id.astro': 'data astro',
         'id.motto': 'Motto · hasil yang tidak bisa diulang orang lain belum menjadi pengetahuan',
 
-        'now.1': '<strong>Kuliah.</strong> Exoplanetary Astrophysics, Astro-Statistics and Cosmology, Astrophysics Laboratory 2, Computational Astrophysics.',
-        'now.2': '<strong>Lab.</strong> Fotometri transit WASP-12b dengan teleskop Copernico 1,82 m di Asiago.',
-        'now.3': '<strong>Kode.</strong> <a href="https://github.com/doddamre/HIPPO-C">HIPPO-C</a>, proyek kelompok untuk Computational Astrophysics. Kami memodelkan transit HIP 67522 c dan melatih machine learning untuk mencari transit di data TESS.',
-        'now.4': '<strong>Talk terakhir.</strong> <a href="https://github.com/yourastrophysicist/gdg-devfest-milano-2026">AI Wrote It, You Pushed It, Who Checks It?</a> di DevFest Milano.',
+        'now.date': 'Desember 2026',
+        'now.1': '<strong>Kuliah.</strong> Exoplanetary Astrophysics, Astro-Statistics and Cosmology, Astrophysics Laboratory 2, Computational Astrophysics, sambil menyiapkan ujian lisan Astronomical Spectroscopy dan sesi ujian musim dingin.',
+        'now.2': '<strong>Lab.</strong> Detrending dan pemodelan transit gabungan WASP-12b dari kurva cahaya TASTE (Copernico 1,82 m di Asiago) dan TESS.',
+        'now.3': '<strong>Gaia DR4.</strong> Menyelami rilis data terbaru, menjalankan fitting orbit Kepler pada astrometri epok, dan membaca makalah DR4 untuk arah tesis eksoplanet.',
+        'now.4': '<strong>Kode.</strong> Memformalkan orbit refleks bintang ganda dan periode Kepler di Lean 4 untuk <a href="https://github.com/leanprover-community/physlib">Physlib</a>, ditambah <a href="https://github.com/doddamre/HIPPO-C">HIPPO-C</a> untuk Computational Astrophysics.',
+        'now.5': '<strong>Terbaru.</strong> Menulis <a href="https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet">No, Your Agent Did Not Find a Planet</a> di Substack, dan menyelesaikan NASA Space Apps Milano dengan alat pemindai objek bergerak di <a href="/SPHEREx/">/SPHEREx</a>.',
 
         'w.label': '01 · yang sudah saya kerjakan',
         'w.h': 'Karya',
@@ -173,7 +174,7 @@
 
     var IT = {
         'skip': 'Vai al contenuto',
-        't1': 'NASA Space Apps Milano, 14 e 15 novembre',
+        't1': 'lo strumento SPHEREx è online su /SPHEREx',
         't2': 'i miei appunti sono aperti su /notes',
         't3': 'HIPPO-C è su GitHub',
         't4': 'nuovi saggi su Substack',
@@ -218,11 +219,12 @@
         'id.study': 'Studi',
         'id.motto': 'Motto · un risultato che nessuno può rifare non è ancora conoscenza',
 
-        'now.1': '<strong>Corsi.</strong> Exoplanetary Astrophysics, Astro-Statistics and Cosmology, Astrophysics Laboratory 2, Computational Astrophysics.',
-        'now.2': '<strong>Laboratorio.</strong> Fotometria dei transiti di WASP-12b con il telescopio Copernico da 1,82 m ad Asiago.',
-        'now.3': '<strong>Codice.</strong> <a href="https://github.com/doddamre/HIPPO-C">HIPPO-C</a>, progetto di gruppo per Computational Astrophysics. Modelliamo il transito di HIP 67522 c e alleniamo un modello di machine learning a trovare transiti nei dati TESS.',
-        'now.4': '<strong>Ultimo talk.</strong> <a href="https://github.com/yourastrophysicist/gdg-devfest-milano-2026">AI Wrote It, You Pushed It, Who Checks It?</a> alla DevFest Milano.',
-        'now.5': '<strong>Questo fine settimana.</strong> NASA Space Apps Milano, 14 e 15 novembre.',
+        'now.date': 'Dicembre 2026',
+        'now.1': '<strong>Corsi.</strong> Exoplanetary Astrophysics, Astro-Statistics and Cosmology, Astrophysics Laboratory 2, Computational Astrophysics, preparando l’orale di Astronomical Spectroscopy e gli esami invernali.',
+        'now.2': '<strong>Laboratorio.</strong> Detrending e modellazione congiunta dei transiti di WASP-12b sulle curve di luce TASTE (Copernico da 1,82 m ad Asiago) e TESS.',
+        'now.3': '<strong>Gaia DR4.</strong> Esplorazione del nuovo rilascio dati, fit di orbite kepleriane sull’astrometria per epoca e lettura degli articoli DR4 per la tesi sugli esopianeti.',
+        'now.4': '<strong>Codice.</strong> Formalizzazione di orbite riflesse per stelle binarie e periodo di Keplero in Lean 4 per <a href="https://github.com/leanprover-community/physlib">Physlib</a>, insieme a <a href="https://github.com/doddamre/HIPPO-C">HIPPO-C</a> per Computational Astrophysics.',
+        'now.5': '<strong>Ultime.</strong> Pubblicato <a href="https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet">No, Your Agent Did Not Find a Planet</a> su Substack, e concluso il NASA Space Apps Milano con il nostro strumento per oggetti in movimento su <a href="/SPHEREx/">/SPHEREx</a>.',
 
         'w.label': '01 · quello che ho fatto finora',
         'w.h': 'Lavoro',

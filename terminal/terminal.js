@@ -100,13 +100,15 @@ const who = [
 ];
 
 const now = [
-    head('This semester in Padova (M.Sc. year 2, autumn 2026)'),
-    row('exoplanets', 'Exoplanetary Astrophysics. Demographics, 51 Peg b, TRAPPIST-1, radial velocity semi-amplitudes and transit light curves.'),
-    row('statistics', 'Astro-Statistics and Cosmology. Probability as extended logic, parameter estimation, Fisher information and MCMC sampling.'),
-    row('laboratory', 'Astrophysics Laboratory 2. Exoplanet transit photometry with the Copernico 1.82 m telescope (TASTE) and TESS, CCD calibration, aperture extraction and Bayesian MCMC modelling.'),
-    row('computing', 'Computational Astrophysics. Forward radiative transfer, atmospheric retrievals with TauREx 3, nested sampling and MPI scaling on CloudVeneto.'),
-    row('side quest', 'Archaeoastronomy of Nusantara. Old Javanese inscriptions and wariga dating read as astronomical records.'),
-    row('this weekend', 'NASA Space Apps Challenge, Milano, 14 and 15 November 2026. Looking for faint moving objects in SPHEREx images.'),
+    head('This semester in Padova (M.Sc. year 2, December 2026)'),
+    row('exoplanets', 'Exoplanetary Astrophysics. Transit geometry, limb darkening, Rossiter-McLaughlin effect, stellar activity and radial velocities.'),
+    row('statistics', 'Astro-Statistics and Cosmology. Hierarchical models, Bayesian model selection, Savage-Dickey ratio, thermodynamic integration and nested sampling.'),
+    row('laboratory', 'Astrophysics Laboratory 2. Detrending and joint transit modelling of WASP-12b across TASTE (Copernico 1.82 m in Asiago) and TESS light curves.'),
+    row('computing', `Computational Astrophysics. ${link('HIPPO-C', 'https://github.com/doddamre/HIPPO-C')} transit modelling, machine learning on TESS data and atmospheric retrievals with TauREx.`),
+    row('gaia dr4', 'Digging into the new Gaia DR4 release, running Keplerian orbit fits on epoch astrometry and reading the release papers for my exoplanet thesis.'),
+    row('lean 4', `Formalising two-body Kepler periods and binary-star reflex orbits in ${link('Physlib', 'https://github.com/leanprover-community/physlib')}.`),
+    row('exams', 'Preparing for the Astronomical Spectroscopy oral in mid-December and the winter exam session.'),
+    row('recent', `Wrapped up NASA Space Apps Milano (${link('/SPHEREx', '/SPHEREx/')}) and published ${link('No, Your Agent Did Not Find a Planet', 'https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet')} on Substack.`),
     { cls: 'dim', html: `the first year lives in my second brain - ${cmd('notes')}` },
 ];
 
@@ -265,7 +267,7 @@ const system = [
     row('design', `after ${link('Terminal-Portfolio', 'https://github.com/jackb1434/Terminal-Portfolio')} by jackb1434`),
     row('theme', 'midnight blue'),
     row('version', '2.4.0'),
-    row('updated', '2026-11-13'),
+    row('updated', '2026-12-06'),
     row('home', link('yourastro.space', '/')),
 ];
 
