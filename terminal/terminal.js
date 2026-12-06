@@ -108,7 +108,7 @@ const now = [
     row('gaia dr4', 'Digging into the new Gaia DR4 release, running Keplerian orbit fits on epoch astrometry and reading the release papers for my exoplanet thesis.'),
     row('lean 4', `Formalising two-body Kepler periods and binary-star reflex orbits in ${link('Physlib', 'https://github.com/leanprover-community/physlib')}.`),
     row('exams', 'Preparing for the Astronomical Spectroscopy oral in mid-December and the winter exam session.'),
-    row('recent', `Wrapped up NASA Space Apps Milano (${link('/SPHEREx', '/SPHEREx/')}) and published ${link('No, Your Agent Did Not Find a Planet', 'https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet')} on Substack.`),
+    row('recent', `Released my new song ${link('Med-I-cine', 'https://soundcloud.com/redshift-girl/med-i-cine')} on SoundCloud, wrapped up NASA Space Apps Milano (${link('/SPHEREx', '/SPHEREx/')}) and published ${link('No, Your Agent Did Not Find a Planet', 'https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet')} on Substack.`),
     { cls: 'dim', html: `the first year lives in my second brain - ${cmd('notes')}` },
 ];
 

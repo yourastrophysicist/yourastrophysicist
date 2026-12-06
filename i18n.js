@@ -8,6 +8,10 @@
         't2': 'catatan saya terbuka di /notes',
         't3': 'HIPPO-C sudah ada di GitHub',
         't4': 'esai baru di Substack',
+        't5': 'lagu baru Med-I-cine sudah rilis di SoundCloud',
+        'an.tag': 'lagu baru',
+        'an.text': 'Med-I-cine dari redshift-girl sudah rilis',
+        'an.go': 'dengarkan di SoundCloud &rarr;',
 
         'n.about': 'tentang',
         'n.work': 'karya',
@@ -58,7 +62,7 @@
         'now.2': '<strong>Lab.</strong> Detrending dan pemodelan transit gabungan WASP-12b dari kurva cahaya TASTE (Copernico 1,82 m di Asiago) dan TESS.',
         'now.3': '<strong>Gaia DR4.</strong> Menyelami rilis data terbaru, menjalankan fitting orbit Kepler pada astrometri epok, dan membaca makalah DR4 untuk arah tesis eksoplanet.',
         'now.4': '<strong>Kode.</strong> Memformalkan orbit refleks bintang ganda dan periode Kepler di Lean 4 untuk <a href="https://github.com/leanprover-community/physlib">Physlib</a>, ditambah <a href="https://github.com/doddamre/HIPPO-C">HIPPO-C</a> untuk Computational Astrophysics.',
-        'now.5': '<strong>Terbaru.</strong> Menulis <a href="https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet">No, Your Agent Did Not Find a Planet</a> di Substack, dan menyelesaikan NASA Space Apps Milano dengan alat pemindai objek bergerak di <a href="/SPHEREx/">/SPHEREx</a>.',
+        'now.5': '<strong>Terbaru.</strong> Merilis lagu baru <a href="https://soundcloud.com/redshift-girl/med-i-cine">Med-I-cine</a> di SoundCloud, menulis <a href="https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet">No, Your Agent Did Not Find a Planet</a> di Substack, dan menyelesaikan NASA Space Apps Milano di <a href="/SPHEREx/">/SPHEREx</a>.',
 
         'w.label': '01 · yang sudah saya kerjakan',
         'w.h': 'Karya',
@@ -178,6 +182,10 @@
         't2': 'i miei appunti sono aperti su /notes',
         't3': 'HIPPO-C è su GitHub',
         't4': 'nuovi saggi su Substack',
+        't5': 'nuova canzone Med-I-cine fuori su SoundCloud',
+        'an.tag': 'nuova canzone',
+        'an.text': 'Med-I-cine di redshift-girl è fuori ora',
+        'an.go': 'ascolta su SoundCloud &rarr;',
         'id.motto2': 'un risultato che nessuno può rifare non è ancora conoscenza',
 
         'n.about': 'chi sono',
@@ -224,7 +232,7 @@
         'now.2': '<strong>Laboratorio.</strong> Detrending e modellazione congiunta dei transiti di WASP-12b sulle curve di luce TASTE (Copernico da 1,82 m ad Asiago) e TESS.',
         'now.3': '<strong>Gaia DR4.</strong> Esplorazione del nuovo rilascio dati, fit di orbite kepleriane sull’astrometria per epoca e lettura degli articoli DR4 per la tesi sugli esopianeti.',
         'now.4': '<strong>Codice.</strong> Formalizzazione di orbite riflesse per stelle binarie e periodo di Keplero in Lean 4 per <a href="https://github.com/leanprover-community/physlib">Physlib</a>, insieme a <a href="https://github.com/doddamre/HIPPO-C">HIPPO-C</a> per Computational Astrophysics.',
-        'now.5': '<strong>Ultime.</strong> Pubblicato <a href="https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet">No, Your Agent Did Not Find a Planet</a> su Substack, e concluso il NASA Space Apps Milano con il nostro strumento per oggetti in movimento su <a href="/SPHEREx/">/SPHEREx</a>.',
+        'now.5': '<strong>Ultime.</strong> Uscita la mia nuova canzone <a href="https://soundcloud.com/redshift-girl/med-i-cine">Med-I-cine</a> su SoundCloud, pubblicato <a href="https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet">No, Your Agent Did Not Find a Planet</a> su Substack, e concluso il NASA Space Apps Milano su <a href="/SPHEREx/">/SPHEREx</a>.',
 
         'w.label': '01 · quello che ho fatto finora',
         'w.h': 'Lavoro',

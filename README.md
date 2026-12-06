@@ -29,7 +29,7 @@ Observational Astrophysics and Cosmology. This year I am working on exoplanet tr
 - **Lab.** Detrending and joint transit modelling of WASP-12b across TASTE (Copernico 1.82 m in Asiago) and TESS light curves.
 - **Gaia DR4.** Digging into the new release, running Keplerian orbit fits on epoch astrometry, and reading through the DR4 papers for my exoplanet thesis.
 - **Code.** Formalising binary-star reflex orbits and Kepler's period in Lean 4 for [Physlib](https://github.com/leanprover-community/physlib), plus [HIPPO-C](https://github.com/doddamre/HIPPO-C) for Computational Astrophysics.
-- **Latest.** Published [No, Your Agent Did Not Find a Planet](https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet) on Substack, and wrapped up NASA Space Apps Milano with our moving-object tool at [yourastro.space/SPHEREx](https://www.yourastro.space/SPHEREx/).
+- **Latest.** Released my new song [Med-I-cine](https://soundcloud.com/redshift-girl/med-i-cine) on SoundCloud, published [No, Your Agent Did Not Find a Planet](https://yourastrophysicist.substack.com/p/no-your-agent-did-not-find-a-planet) on Substack, and wrapped up NASA Space Apps Milano at [yourastro.space/SPHEREx](https://www.yourastro.space/SPHEREx/).
 
 ## Publication
 
