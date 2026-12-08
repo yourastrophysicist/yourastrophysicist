@@ -37,6 +37,26 @@
       "permanent": true
     },
     {
+      "source": "/GaiaDR4",
+      "destination": "/GaiaDR4/",
+      "permanent": true
+    },
+    {
+      "source": "/gaiadr4",
+      "destination": "/GaiaDR4/",
+      "permanent": true
+    },
+    {
+      "source": "/gaiadr4/",
+      "destination": "/GaiaDR4/",
+      "permanent": true
+    },
+    {
+      "source": "/dr4",
+      "destination": "/GaiaDR4/",
+      "permanent": true
+    },
+    {
       "source": "/PPIItalia/saran",
       "destination": "/PPIItalia/saran/",
       "permanent": true

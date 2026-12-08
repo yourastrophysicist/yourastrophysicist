@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaia DR4, what I have done so far</title>
+<meta name="claude:search" content="A click-through talk on fitting Gaia DR4 pre-release epoch astrometry: detecting binaries, finding periods with the scan angle, fitting Keplerian orbits and companion masses, and the mistakes along the way. Grey ground, electric blue, tall capitals, step-by-step reveals, speaker notes and a presenter view. A slide deck for a master thesis meeting.">
+<meta name="ai-disclosure" content="Code and text written with Claude (Anthropic) from Jessica Syafaq Muthmaina's notebooks and notes, and checked by her.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;400;600&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a student's honest lab report to two supervisors, plain and exact
+   IDEA: the yourastro.space SPHEREx talk deck, one click one step
+   PICTURE: the star's own path, drawn live; Gaia's 1D measurement, animated
+   COLOUR and TYPE: the site system, grey ground, one electric blue, Antonio capitals, Inter Tight, JetBrains Mono
+   LAYOUT: one slide fills the window inside the blue frame, nav bar at the bottom */
+:root { --bg:#f2f2f2; --panel:#fafafa; --surface:#fff; --blue:#141ef0; --blue-deep:#0a10a8; --blue-soft:rgba(20,30,240,.08); --blue-line:rgba(20,30,240,.28);
+  --display:'Antonio','Arial Narrow',sans-serif; --text:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace; color-scheme:light; }
+:root[data-theme=dark] { --bg:#070b2e; --panel:#0b1038; --surface:#0f1545; --blue:#8a92ff; --blue-deep:#c3c7ff; --blue-soft:rgba(138,146,255,.12); --blue-line:rgba(138,146,255,.3); color-scheme:dark; }
+* { box-sizing:border-box; min-width:0; }
+[hidden] { display:none !important; }
+html, body { height:100%; }
+body { margin:0; background:var(--bg); color:var(--blue); font:400 17px/1.55 var(--text); -webkit-font-smoothing:antialiased; overflow:hidden; }
+a { color:var(--blue); text-underline-offset:3px; }
+:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+::selection { background:var(--blue); color:var(--bg); }
+.deck { position:fixed; inset:0; border:5px solid var(--blue); background:var(--bg); user-select:none; -webkit-user-select:none; }
+.slide { position:absolute; inset:0; display:none; padding:clamp(20px,4vh,48px) clamp(24px,5vw,72px) 76px; overflow:auto; align-content:center; }
+.slide.on { display:grid; animation:in .35s ease-out; }
+@keyframes in { from { opacity:0; transform:translateY(8px); } }
+.two { grid-template-columns:1fr 1fr; gap:clamp(20px,3vw,48px); align-items:center; }
+.two.wide-r { grid-template-columns:.8fr 1.2fr; }
+.kicker { font:600 13px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; margin:0 0 10px; }
+.kicker::before { content:'[ '; opacity:.6; } .kicker::after { content:' ]'; opacity:.6; }
+.big { font:200 clamp(52px,10vh,128px)/.88 var(--display); text-transform:uppercase; margin:0; }
+.h { font:200 clamp(38px,7vh,86px)/.92 var(--display); text-transform:uppercase; margin:0 0 clamp(14px,2.4vh,28px); text-wrap:balance; }
+.h.sm { font-size:clamp(34px,5.6vh,64px); }
+.lead { font-size:clamp(18px,2.4vh,24px); line-height:1.45; max-width:36ch; margin:18px 0 0; }
+.meta { font:400 13px/1.7 var(--mono); margin-top:24px; }
+.say { font-size:clamp(17px,2.3vh,23px); line-height:1.45; max-width:42ch; margin:0; }
+.stack > * + * { margin-top:14px; }
+.credit { font:400 11px/1.4 var(--mono); opacity:.85; margin-top:6px; }
+.num { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:16px; }
+.num div { padding:12px 14px; background:var(--panel); border:1px solid var(--blue-line); }
+.num b { display:block; font:200 clamp(32px,5.2vh,56px)/1 var(--display); }
+.num span { font:400 12px/1.4 var(--mono); }
+.cards { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.card { padding:18px; background:var(--panel); border:1px solid var(--blue-line); }
+.card .n { font:200 54px/.9 var(--display); }
+.card h3 { margin:6px 0 4px; font:400 26px/1.1 var(--display); text-transform:uppercase; letter-spacing:.04em; }
+.card p { margin:0; font-size:16px; }
+.mode { display:inline-flex; gap:10px; align-items:center; font:600 13px var(--mono); letter-spacing:.08em; text-transform:uppercase; margin:0 0 10px; }
+.mode i { font-style:normal; display:inline-grid; place-items:center; width:30px; height:30px; background:var(--blue); color:var(--bg); font:600 15px var(--mono); }
+table { border-collapse:collapse; width:100%; font-size:clamp(14px,1.9vh,18px); }
+th { text-align:left; font:600 12px var(--mono); letter-spacing:.06em; text-transform:uppercase; border-bottom:2px solid var(--blue); padding:8px 10px; }
+td { border-bottom:1px solid var(--blue-line); padding:9px 10px; vertical-align:top; }
+.bars { display:grid; gap:10px; }
+.bar-row { display:grid; grid-template-columns:150px 1fr 64px; gap:12px; align-items:center; font:400 14px var(--mono); }
+.bar-row .track { height:22px; background:var(--blue-soft); }
+.bar-row .fill { height:100%; background:var(--blue); width:0; transition:width .9s ease; }
+.bar-row.in .fill { width:var(--w); }
+.bar-row .v { text-align:right; font-weight:600; }
+.bar-row.ctl .fill { background:var(--blue-line); }
+.vis { width:100%; height:auto; max-height:62vh; display:block; overflow:visible; }
+.vis text { font:400 13px var(--mono); fill:var(--blue); }
+.sky { fill:#04061a; }
+.plot .bgp { fill:var(--panel); stroke:var(--blue-line); }
+.plot .ax, .plot .axl { stroke:var(--blue-line); stroke-width:1.2; fill:none; }
+.plot .pm { stroke:var(--blue); stroke-width:1.5; stroke-dasharray:6 6; fill:none; }
+.plot .plxp { stroke:var(--blue); stroke-width:2; fill:none; }
+.plot .dot { fill:var(--blue); }
+.plot .orb { stroke:var(--blue); stroke-width:1.5; stroke-dasharray:4 4; fill:none; }
+.plot .ctr { fill:var(--blue); opacity:.6; }
+.plot .scanl { stroke:var(--blue); stroke-width:2; opacity:.7; }
+.plot .projl { stroke:#ff8a2a; stroke-width:1.5; stroke-dasharray:3 3; }
+.plot .meas { fill:#ff8a2a; }
+.plot .starp { fill:var(--blue); stroke:var(--bg); stroke-width:2; }
+.plot .inset { fill:var(--surface); stroke:var(--blue); stroke-width:1.5; }
+.plot .tick { font:400 11px var(--mono); fill:var(--blue); }
+.path { fill:none; stroke:#cfd6ff; stroke-width:2; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 3.4s ease-in-out; }
+.on .path { stroke-dashoffset:0; }
+.kfig { position:relative; overflow:hidden; background:#fff; border:1px solid var(--blue-line); }
+.kfig img { display:block; width:100%; height:auto; }
+.kbox { position:absolute; border:3px solid #141ef0; background:rgba(20,30,240,.06); box-shadow:0 0 0 9999px rgba(242,242,242,.55); pointer-events:none; }
+.kbox span { position:absolute; left:-3px; top:-30px; background:#141ef0; color:#fff; font:600 13px var(--mono); padding:4px 8px; white-space:nowrap; letter-spacing:.04em; }
+.kbox.below span { top:auto; bottom:-30px; }
+.fig-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:clamp(18px,2.4vw,36px); align-items:center; }
+.kcap { font:400 12px/1.5 var(--mono); margin-top:8px; }
+.blink { position:relative; background:#fff; border:1px solid var(--blue-line); height:min(64vh,700px); aspect-ratio:900/1000; margin:0 auto; max-width:100%; }
+.blink img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; transition:opacity .25s; }
+.blink .tag { position:absolute; left:0; top:0; background:#141ef0; color:#fff; font:400 12px var(--mono); padding:4px 8px; z-index:2; }
+.flip { display:flex; gap:8px; margin-top:18px; flex-wrap:wrap; }
+.flip button, .nav button, .p-btns button { min-height:36px; border:1px solid var(--blue); background:transparent; color:var(--blue); cursor:pointer; font:600 13px var(--mono); padding:0 12px; }
+.flip button { min-height:44px; }
+.flip button[aria-pressed=true] { background:var(--blue); color:var(--bg); }
+.flip button:hover, .nav button:hover { background:var(--blue-soft); }
+.tl { list-style:none; margin:0; padding:0; border-left:2px solid var(--blue); }
+.tl li { position:relative; padding:0 0 clamp(10px,1.8vh,18px) 24px; }
+.tl li::before { content:''; position:absolute; left:-7px; top:8px; width:12px; height:12px; background:var(--blue); }
+.tl b { font:400 clamp(24px,3.6vh,36px)/1.05 var(--display); text-transform:uppercase; display:block; }
+.tl span { font-size:clamp(15px,2vh,19px); }
+.term { all:unset; cursor:help; color:inherit; border-bottom:2px dotted currentColor; font:inherit; }
+.term:hover, .term:focus-visible { background:var(--blue-soft); }
+.gloss { position:fixed; z-index:40; width:min(420px,calc(100vw - 32px)); padding:16px 18px; background:var(--surface); border:2px solid var(--blue); box-shadow:0 8px 28px rgba(0,0,0,.18); font-size:16px; line-height:1.5; }
+.gloss h4 { margin:0 0 6px; font:400 24px/1.1 var(--display); text-transform:uppercase; letter-spacing:.03em; }
+.gloss p { margin:0; }
+.gloss .x { position:absolute; right:8px; top:6px; min-width:32px; min-height:32px; border:0; background:transparent; color:var(--blue); font:600 18px var(--mono); cursor:pointer; }
+.explain { position:fixed; right:18px; top:18px; z-index:7; min-height:40px; padding:0 14px; border:1px solid var(--blue); background:var(--bg); color:var(--blue); font:600 13px var(--mono); letter-spacing:.04em; cursor:pointer; }
+.explain:hover, .explain[aria-pressed=true] { background:var(--blue); color:var(--bg); }
+.explain.pulse { animation:pulse 1.6s ease-in-out 3; }
+@keyframes pulse { 50% { box-shadow:0 0 0 8px var(--blue-soft); } }
+.howto { margin-top:22px; padding:12px 14px; border:1px solid var(--blue-line); background:var(--panel); font:400 14px/1.6 var(--mono); max-width:52ch; }
+.notes { font-size:16px; line-height:1.55; }
+.close-q { font:200 clamp(34px,6vh,72px)/1.02 var(--display); text-transform:uppercase; margin:0; max-width:26ch; }
+[data-step] { opacity:0; transform:translateY(10px); transition:opacity .45s ease, transform .45s ease; }
+[data-step].in { opacity:1; transform:none; }
+svg [data-step] { transform:none; }
+[data-until].gone { display:none; }
+[data-step]:not(.in) { pointer-events:none; }
+.nav { position:fixed; left:5px; right:5px; bottom:5px; display:flex; align-items:center; gap:10px; padding:10px 16px; background:var(--bg); border-top:1px solid var(--blue-line); z-index:5; font:400 13px var(--mono); }
+.nav .bar { flex:1; height:4px; background:var(--blue-line); }
+.nav .bar i { display:block; height:100%; width:0; background:var(--blue); transition:width .3s; }
+.notes { position:fixed; right:16px; bottom:64px; width:min(480px,90vw); max-height:50vh; overflow:auto; padding:14px 16px; background:var(--surface); border:1px solid var(--blue); font-size:15px; z-index:6; box-shadow:0 6px 24px rgba(0,0,0,.15); }
+.notes b { font:600 12px var(--mono); text-transform:uppercase; letter-spacing:.06em; }
+.black { position:fixed; inset:0; background:#000; z-index:50; }
+.presenter { position:fixed; inset:0; padding:24px; display:grid; grid-template-rows:auto auto 1fr auto; gap:14px; background:var(--bg); color:var(--blue); z-index:60; border:5px solid var(--blue); }
+.p-top { display:flex; justify-content:space-between; align-items:baseline; font:600 15px var(--mono); }
+.p-clock { font:200 64px/1 var(--display); }
+.p-title { font:400 28px/1.1 var(--display); text-transform:uppercase; }
+.p-notes { font-size:24px; line-height:1.5; overflow:auto; max-width:70ch; }
+.p-next { font:400 14px var(--mono); opacity:.8; }
+.p-btns { display:flex; gap:10px; flex-wrap:wrap; }
+@media (max-width:900px) { body { overflow:auto; } .two, .two.wide-r, .fig-layout { grid-template-columns:1fr; } .cards { grid-template-columns:1fr 1fr; } .nav .bar { display:none; } .slide { align-content:start; } }
+@media (max-width:560px) { .cards { grid-template-columns:1fr; } .bar-row { grid-template-columns:100px 1fr 54px; } .nav button.opt { display:none; } .kbox span { font-size:11px; } }
+@media (prefers-reduced-motion: reduce) { *, *::after { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<!-- 01 -->
+<section class="slide two" data-title="Title" data-notes="Thank you for meeting me. The figure is not a drawing, it is the real path of the star Gaia-4 on the sky, from ESA's DR4 pre-release epoch astrometry and my own fit. First you see its straight proper motion, (click) then the yearly parallax loops on top of it, (click) and in the box the orbit of its planet, about half a milliarcsecond across, once both are taken away. Every dot is one Gaia visit. In about ten minutes I would like to show you what I did with Gaia DR4 since the pre-release at the end of November, what my own mistakes taught me, and which questions I would love to explore with you for the thesis. Everything here comes from the 12 sources ESA released early for practice, because I have not run the pipeline on my own targets yet, and I will tell you exactly where that stands. You can click anywhere or use the arrow keys to move one step at a time.">
+  <div>
+    <p class="kicker">master thesis meeting · thursday 17 december 2026</p>
+    <h1 class="big">Gaia DR4, what I have done so far</h1>
+    <p class="lead">From raw epoch astrometry to orbits and companion masses, practising on ESA’s 12 pre-release sources.</p>
+    <p class="meta"><b>Jessica Syafaq Muthmaina</b> · MSc Astrophysics and Cosmology, Padova<br>for Prof. Domenico Nardiello and Prof. Giampaolo Piotto</p>
+    <p class="howto"><b>Reading on your own?</b> Click anywhere or press → to step through. Press <b>explain this slide</b> (top right, or key n) for the full explanation of each slide, and click any <span style="border-bottom:2px dotted currentColor">dotted term</span> for a short definition.</p>
+  </div>
+  <figure style="margin:0">
+    <svg class="vis plot" id="pathVis" viewBox="0 0 480 380" role="img" aria-label="The real path of the star Gaia-4 on the sky from Gaia DR4 pre-release data: a straight proper-motion line, yearly parallax loops around it, and an inset zooming on the half-milliarcsecond orbit with the measured points"></svg>
+    <figcaption class="credit" id="pathCap">Gaia-4, my fit to ESA’s Gaia DR4 pre-release epoch astrometry.</figcaption>
+  </figure>
+</section>
+
+<!-- context -->
+<section class="slide two" data-title="Context, why DR4 matters for exoplanets" data-notes="Some context first. Gaia DR4 came out on 2 December 2026, and it covers 66 months of observations, from 2014 to 2020, for about 2.8 billion sources. (click) What really changes is that Gaia now publishes the individual measurements behind every star, the epoch astrometry. Until DR3 we only had the final fitted numbers, and now every star is a time series that anyone can refit. (click) This matters for exoplanets because astrometry sees giant planets on wide orbits, with periods of hundreds to thousands of days, where transits and radial velocity find very few. It also measures the inclination, so it gives the true mass and not only M sin i. Before DR4 only about 8 planets had been found with astrometry, and the DR4 candidate catalogue now lists 8,230 astrometric candidates. (click) That is why I wanted to learn to handle these data with my own hands before the release, and why I would like to do my thesis on them.">
+  <div>
+    <p class="kicker">context</p>
+    <h2 class="h">Why DR4 matters for exoplanets</h2>
+    <div class="stack">
+      <p class="say">Released <b>2 December 2026</b>, with 66 months of observations from 2014 to 2020 and about 2.8 billion sources.</p>
+      <p class="say" data-step="1">For the first time Gaia publishes every individual measurement, the <button type="button" class="term" data-g="epoch">epoch astrometry</button>. Every star becomes a time series anyone can refit.</p>
+      <p class="say" data-step="2">Astrometry sees <b>giant planets on wide orbits</b>, where transits and RV are weak, and gives the <b>true mass</b>, not <button type="button" class="term" data-g="msini">M sin i</button>.</p>
+      <p class="say" data-step="3">So I learned to handle these data myself, on ESA’s practice sources, before the release.</p>
+    </div>
+  </div>
+  <div class="num" style="grid-template-columns:1fr 1fr">
+    <div data-step="1"><b>66 months</b><span>of epoch astrometry, photometry and spectra, now public</span></div>
+    <div data-step="1"><b>~2.8 billion</b><span>sources in DR4</span></div>
+    <div data-step="2"><b>~8</b><span>planets found by astrometry before DR4, NASA Exoplanet Archive</span></div>
+    <div data-step="2"><b>8,230</b><span>astrometric candidates in DR4 (DPACP-292)</span></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="slide" data-title="Four steps" data-notes="Here is the whole story in four steps. (click) First I installed ESA's tools. (click) Then I took the 12 practice sources ESA released before DR4 and learned the full process on them, from finding which stars are not single to their periods, their full orbits and finally the masses of their companions. (click) After that I checked my numbers against an independent paper and against things that have to be true, like quasars having zero parallax. (click) And at the end I read the DR4 exoplanet papers and prepared a notebook that runs the same pipeline on stars I choose.">
+  <div>
+    <p class="kicker">in one slide</p>
+    <h2 class="h">Four steps, 30 November to today</h2>
+    <div class="cards">
+      <div class="card" data-step="1"><div class="n">1</div><h3>Set up</h3><p>ESA’s fitting code and orbit tools on my laptop, in a separate environment.</p></div>
+      <div class="card" data-step="2"><div class="n">2</div><h3>Practise</h3><p>Refit all 12 pre-release sources. Find the 3 binaries, their periods, orbits and masses.</p></div>
+      <div class="card" data-step="3"><div class="n">3</div><h3>Check</h3><p>An independent refit (Hobbs 2026), quasar parallaxes, published orbits.</p></div>
+      <div class="card" data-step="4"><div class="n">4</div><h3>Prepare</h3><p>Read the DR4 exoplanet papers and build a notebook for my own targets.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="slide two" data-title="Each measurement is one number in one direction" data-notes="DR4 is the first release with the individual measurements behind each star, and the first thing I had to understand is that each of them is one-dimensional. This animation is real data for HD 114762, where the dashed curve is the orbit I fitted, about 1.8 milliarcseconds across, and the blue dot is where the star was at each real Gaia visit. (click) At every visit Gaia scans the star along one direction, the scan angle psi, and that direction changes from one visit to the next. (click) Gaia keeps only the position of the star projected on that line, one number per CCD, together with its time, psi and parallax factor. The orange dot and bars are what Gaia really measured at those visits once the proper motion and parallax are removed. So the same orbit looks different at every epoch, and this one fact explains the first mistake I will show you.">
+  <div>
+    <p class="kicker">what the data are</p>
+    <h2 class="h">Each measurement is one number in one direction</h2>
+    <div class="stack">
+      <p class="say" data-step="0" data-until="1">This is real data, HD 114762 circling the centre of mass with its companion, visit by visit.</p>
+      <p class="say" data-step="1" data-until="2">At every visit Gaia scans it along <b>one direction</b>, <button type="button" class="term" data-g="psi">the scan angle ψ</button>, different each time.</p>
+      <p class="say" data-step="2">Gaia keeps only the position <b>along that line</b>, one number per CCD, with its time, ψ and <button type="button" class="term" data-g="pf">parallax factor</button>. Any search or fit must carry ψ for every point.</p>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <svg class="vis plot" id="scanVis" viewBox="0 0 480 420" role="img" aria-label="Real data for HD 114762: the fitted orbit of the star, the scan line of each Gaia visit at its real scan angle, and the one-dimensional along-scan signal Gaia measured at each visit">
+      <defs><clipPath id="panelClip"><rect x="0" y="0" width="480" height="300"/></clipPath></defs>
+      <rect x="0" y="0" width="480" height="300" class="bgp"/>
+      <path id="hdOrbit" class="orb" d=""/>
+      <circle cx="240" cy="150" r="3" class="ctr"/>
+      <g id="hdScale"></g>
+      <g data-step="1" clip-path="url(#panelClip)"><line id="scanLine" class="scanl"/></g>
+      <g data-step="2"><line id="projLine" class="projl"/><circle id="projDot" r="6" class="meas"/></g>
+      <circle id="star" r="9" class="starp"/>
+      <text x="10" y="290" id="scanLabel">visit 1</text>
+      <g data-step="2"><text x="0" y="326">along-scan signal Gaia measured, visit by visit (mas)</text><line x1="0" y1="372" x2="480" y2="372" class="axl"/><g id="record"></g><text x="0" y="414" id="recT0"></text><text x="480" y="414" id="recT1" text-anchor="end"></text></g>
+    </svg>
+    <figcaption class="credit">HD 114762 and its real visits, with my orbit fit to ESA’s Gaia DR4 pre-release epoch astrometry, each visit at its real scan angle ψ.</figcaption>
+  </figure>
+</section>
+
+<!-- 04 -->
+<section class="slide two wide-r" data-title="Set up" data-notes="I set up a separate conda environment called gaia, cloned from my Lab 2 environment, so nothing I use for the lab could change. The only real problem was my laptop, because it is Windows on ARM and the standard package index has no pyarrow for it, so I took that one from conda. (click) All the tools are ESA's own, where gaiasupdate reproduces the DR4 single-star solution and ESA's Gaia BH3 notebook fits the orbits. (click) Inside that notebook kepmodel fits the orbit and pystrometry turns it into a mass. (click) And astroquery talks to the archive. I also want to be open about one thing. I used an AI coding agent to install the software and run ESA's notebooks, but I checked every number in this talk against the notebook outputs and the published papers, and the mistakes I show are ones I had to understand by myself.">
+  <div>
+    <p class="mode"><i>1</i>set up</p>
+    <h2 class="h">A separate environment, so my Lab 2 work stays untouched</h2>
+    <p class="say">Windows on ARM had no ready <b>pyarrow</b>, so it came from conda, the rest from pip, in an environment called <b>gaia</b>.</p>
+  </div>
+  <table>
+    <tr><th>tool</th><th>what it does</th></tr>
+    <tr data-step="1"><td><b>gaiasupdate</b> 1.1.0, ESA</td><td>Refits a source exactly like the <button type="button" class="term" data-g="agis">DR4 core solution</button></td></tr>
+    <tr data-step="1"><td><b>gaia-bhthree</b> notebook, ESA</td><td>Single-star fit, periodogram with false-alarm probability, Keplerian orbit</td></tr>
+    <tr data-step="2"><td><b>kepmodel</b>, Delisle and Ségransan 2022</td><td>Fits the astrometric parameters and the orbit together</td></tr>
+    <tr data-step="2"><td><b>pystrometry</b></td><td>Turns orbit size and parallax into a companion mass</td></tr>
+    <tr data-step="3"><td><b>astroquery</b></td><td>Gaia archive and DataLink, logged in</td></tr>
+  </table>
+</section>
+
+<!-- 05 -->
+<section class="slide two" data-title="A single-star fit flags the three binaries" data-notes="First I fitted every source as a single star moving in a straight line with the yearly parallax wobble on top, the same 6-parameter model as the DR4 core solution. If a star is really alone, what is left over is only noise, and F2 stays near zero. (click) Nine sources fit well, three at the same distance with different brightness, three at the same brightness at different distances, and three quasars. (click) Three do not, and they are exactly the three that ESA lists as known orbits, Gaia BH3 the dormant black hole, HD 114762 the probable brown dwarf from 1989, and Gaia-4 a recently confirmed astrometric planet. So this simple test already tells the single stars apart from the ones with companions.">
+  <div>
+    <p class="mode"><i>2</i>practise · who is not alone?</p>
+    <h2 class="h">A single-star fit flags the three binaries</h2>
+    <p class="say">The model has a position, a parallax, two proper motions and a colour term. A star that is really alone leaves only noise, <button type="button" class="term" data-g="f2">F2</button> <b>near 0</b>.</p>
+    <p class="credit">My refit with gaiasupdate on the DR4 pre-release epoch astrometry, ESA, release tag Gaia DR4_RC3, 12 sources. Bars on a log scale.</p>
+  </div>
+  <div class="bars">
+    <p class="kicker" style="margin:0">goodness of fit F2</p>
+    <div class="bar-row ctl" data-step="1" style="--w:13%"><span>9 controls</span><div class="track"><div class="fill"></div></div><span class="v">≤ 1.6</span></div>
+    <div class="bar-row" data-step="2" style="--w:51%"><span>Gaia-4</span><div class="track"><div class="fill"></div></div><span class="v">31.6</span></div>
+    <div class="bar-row" data-step="2" style="--w:76%"><span>HD 114762</span><div class="track"><div class="fill"></div></div><span class="v">187</span></div>
+    <div class="bar-row" data-step="2" style="--w:98%"><span>Gaia BH3</span><div class="track"><div class="fill"></div></div><span class="v">894</span></div>
+    <p class="say" data-step="2" style="margin-top:10px">Exactly the three that ESA lists as <b>known orbits</b>.</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="slide two" data-title="The period appears only with the scan angle" data-notes="Next I searched what was left after the single-star fit for a signal that repeats. (click) The ordinary Lomb-Scargle periodogram, the script anyone would write first, gives HD 114762 a period of 244 days. The peak looks clean and it is wrong, because it treats every measurement as if it pointed in the same direction. (click) When I project each residual on its own scan angle, the peak moves to 83.55 days, right next to the published 83.9 days. Gaia-4 comes out at 568 days, while Gaia BH3's true period of 4253 days is longer than the data, so its peak sits at the edge, and the control star shows only noise. You can flip between the two with the buttons or let them blink. What I took from it is that I should never run a periodogram on Gaia residuals without the scan angle.">
+  <div>
+    <p class="mode"><i>2</i>practise · finding the period</p>
+    <h2 class="h">The period appears only with the scan angle</h2>
+    <div class="stack">
+      <p class="say" data-step="0" data-until="1">I search the leftovers of the single-star fit for a repeating signal.</p>
+      <p class="say" data-step="1" data-until="2">Plain <button type="button" class="term" data-g="ls">Lomb-Scargle</button> puts HD 114762 at <b>244 d</b>. A clean peak, and wrong.</p>
+      <p class="say" data-step="2">With ψ for every point it moves to <b>83.55 d</b>, and the published value is 83.9 d. Gaia-4 at 568 d. BH3’s 4,253 d is longer than the data.</p>
+    </div>
+    <div class="flip" data-step="1">
+      <button type="button" data-show="plain" aria-pressed="true">plain Lomb-Scargle</button>
+      <button type="button" data-show="scan" aria-pressed="false">with scan angle</button>
+      <button type="button" data-show="blink" aria-pressed="false">blink</button>
+    </div>
+  </div>
+  <div data-step="1">
+    <div class="blink" id="blink">
+      <img src="img/periodogram_plain.png" alt="Plain Lomb-Scargle periodograms of four sources: HD 114762 peaks at 244 days, Gaia-4 at 1003 days" id="pgPlain">
+      <img src="img/periodogram_scan.png" alt="Periodograms with the scan angle in the model: HD 114762 peaks at 83.6 days next to the 83.9-day literature value, Gaia-4 at 567.8 days" id="pgScan" style="opacity:0">
+      <span class="tag" id="pgTag">plain Lomb-Scargle</span>
+    </div>
+    <p class="credit" style="text-align:center">My notebook prerelease_summary.ipynb. Panels from top to bottom are Gaia BH3, HD 114762, Gaia-4, a control star.</p>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="slide two" data-title="Full orbits and masses" data-notes="Then I used ESA's own Gaia BH3 notebook, which fits the motion of the star and a full Keplerian orbit together and then turns the size of the orbit into a companion mass with the parallax and Kepler's third law. I first reproduced ESA's black hole result on my laptop and only then ran the same notebook on the other two. (click) HD 114762 was called a probable brown dwarf in 1989 from radial velocity, which only gives M sin i. Gaia measures the inclination directly and the orbit is almost face-on, so the companion turns out to be a star of 0.23 solar masses. (click) Gaia-4 b is about 11 Jupiter masses, a planet we see only through the wobble of its star, a quarter of a milliarcsecond, which is about three times the noise of a single transit. (click) For BH3 I get 34.7 solar masses from astrometry alone, against 32.7 when the radial velocities are added. All three masses agree with the published values within about 1 to 1.5 sigma.">
+  <div>
+    <p class="mode"><i>2</i>practise · orbits and masses</p>
+    <h2 class="h">Full <button type="button" class="term" data-g="kep">Keplerian</button> orbits, astrometry only</h2>
+    <p class="say">Star motion and orbit fitted together. Orbit size and parallax then give the <button type="button" class="term" data-g="mass">companion mass</button> through Kepler’s third law.</p>
+    <p class="credit">kepmodel in ESA’s gaia-bhthree notebook, published values from Winn 2022, Stefansson et al. 2025, Gaia Collaboration 2024.</p>
+  </div>
+  <div class="stack">
+    <div class="num" data-step="1"><div><b>0.230 M☉</b><span>HD 114762 B · P 83.84 d · <button type="button" class="term" data-g="incl">almost face-on</button> · a small star, not a planet · published 0.215 ± 0.013</span></div></div>
+    <div class="num" data-step="2"><div><b>10.9 M<sub>J</sub></b><span>Gaia-4 b · P 579 d · <button type="button" class="term" data-g="a0">a0</button> 0.26 mas · a planet from astrometry alone · published 11.8 ± 0.7</span></div></div>
+    <div class="num" data-step="3"><div><b>34.7 M☉</b><span>Gaia BH3 · P 4,184 d · reproduces ESA · published 32.7 ± 0.8 with RV</span></div></div>
+  </div>
+</section>
+<!-- 08 -->
+<section class="slide" data-title="Gaia-4 b, a planet from astrometry alone" data-notes="This is the summary figure of my Gaia-4 fit. (click) Top left is the path of the star on the sky over five years, the straight proper motion with the yearly parallax loops. (click) Bottom left is what is left once that motion is removed, the orbit itself, about half a milliarcsecond across, where each black point is a Gaia visit and the short lines show the scan direction. (click) On the right are the residuals, and they stay flat within about plus or minus 0.05 milliarcseconds, so the model describes the data down to the noise, with a frame O minus C of 0.101 mas against a per-transit noise of 0.085 mas.">
+  <div class="fig-layout">
+    <figure style="margin:0">
+      <div class="kfig">
+        <img src="img/gaia4_orbit.png" alt="Five-panel fit of Gaia-4: the star's path on the sky with parallax loops, the orbit of about half a milliarcsecond, along-scan offsets, and flat residuals" width="2529" height="1456">
+        <div class="kbox below" data-step="1" data-until="2" style="left:5%;top:2%;width:45%;height:30%"><span>the path on the sky</span></div>
+        <div class="kbox" data-step="2" data-until="3" style="left:0%;top:36%;width:50%;height:58%"><span>the orbit, about 0.5 mas</span></div>
+        <div class="kbox" data-step="3" style="left:54%;top:36%;width:45.5%;height:27%"><span>residuals, flat to ±0.05 mas</span></div>
+      </div>
+      <figcaption class="kcap">My fit of Gaia-4 (DR4 source_id 1457486023639239296) with ESA’s gaia-bhthree notebook, kepmodel and pystrometry, DR4 pre-release epoch astrometry.</figcaption>
+    </figure>
+    <div>
+      <p class="mode"><i>2</i>gaia-4 b</p>
+      <h2 class="h sm">A planet from astrometry alone</h2>
+      <p class="say" data-step="0" data-until="1">Five years of one star, fitted with one orbit.</p>
+      <p class="say" data-step="1" data-until="2">Straight motion plus the yearly <b>parallax loops</b>.</p>
+      <p class="say" data-step="2" data-until="3">Take that away and the <b>orbit</b> is left, half a milliarcsecond across.</p>
+      <p class="say" data-step="3">Residuals stay <b>flat</b>, with frame <button type="button" class="term" data-g="oc">O−C</button> 0.101 mas against 0.085 mas per-transit noise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="slide" data-title="Two mistakes on HD 114762" data-notes="Here is what went wrong. (click) The first mistake you have already seen, because without the scan angle I got 244 days instead of 83.9. (click) The second one was harder to see, because it looked finished. My orbit gave 83.838 plus or minus 0.013 days, which is six sigma away from the radial velocity period, and my first excuse was the short five-year baseline. That excuse was wrong too. (click) Hobbs 2026 refit the same three stars, and with Gaussian errors astrometry alone gives exactly my answer, 83.850 days. With a Student-t likelihood, which allows heavy tails, the same data give 83.915, right on the RV orbit. Single-CCD measurements of a bright star like this one, at G of 7.2, have many more outliers than a Gaussian expects, and I could see them in my own residuals, two early transits and frame outliers down to minus 5.5 mas. So in the end it was the noise model that decided whether the period came out right.">
+  <div class="fig-layout">
+    <figure style="margin:0">
+      <div class="kfig">
+        <img src="img/hd114762_two_mistakes.png" alt="Two-panel chart. Top: plain periodogram at 244 days versus the scan-angle periodogram at 83.55 days next to the true 83.9 days. Bottom: the Gaussian fit at 83.838 days, 6 sigma from the radial velocity period, while the heavy-tailed noise model lands on it" width="2424" height="1512">
+        <div class="kbox below" data-step="1" data-until="2" style="left:2%;top:2%;width:96%;height:44%"><span>mistake 1 · no scan angle</span></div>
+        <div class="kbox" data-step="2" style="left:2%;top:49%;width:96%;height:47%"><span>mistake 2 · Gaussian noise</span></div>
+      </div>
+      <figcaption class="kcap">Figure from my notes. Hobbs 2026, ExoPlanetLab, arXiv:2611.13770, Table 5 and p. 11. RV period Kane et al. 2011.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">what went wrong, and how i found out</p>
+      <h2 class="h sm">Two mistakes on HD 114762</h2>
+      <div class="stack">
+        <p class="say" data-step="1"><b>1.</b> Without the scan angle I got 244&nbsp;d instead of 83.9&nbsp;d.</p>
+        <p class="say" data-step="2"><b>2.</b> With Gaussian noise I got 83.838 ± 0.013 d, <b>6σ</b> from the radial velocity period.</p>
+        <p class="say" data-step="3">Bright-star CCD noise is <b>heavy-tailed</b>. A <button type="button" class="term" data-g="st">Student-t likelihood</button> puts the same data on the RV orbit (Hobbs 2026).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Sanity checks" data-notes="I checked the pipeline against things that have to be true. (click) Quasars are so far away that their parallax must be zero, and my three are all within a quarter of a sigma of zero, so now I know what zero looks like in these data. (click) The independent refit by Hobbs with his ExoPlanetLab code agrees with my Gaia-4 and BH3 orbits, and it reproduces my HD 114762 result when he makes the same Gaussian assumption. (click) And there is one warning I learned the hard way, because the parallax of a binary from a single-star fit is wrong. For Gaia BH3 it came out at 0.98 or 1.97 mas depending on the method, against 1.66 mas when the orbit is fitted at the same time, so the orbit and the parallax have to be fitted together.">
+  <div>
+    <p class="mode"><i>3</i>check</p>
+    <h2 class="h">Things that must be true, and were</h2>
+    <div class="num">
+      <div data-step="1"><b>within 0.25σ</b><span><button type="button" class="term" data-g="qso">quasar</button> parallaxes 0.001 ± 0.355, 0.079 ± 0.484, −0.081 ± 0.320 mas, all at zero</span></div>
+      <div data-step="2"><b>agrees</b><span>Hobbs 2026 matches my Gaia-4 and BH3 orbits, and my Gaussian HD 114762 result</span></div>
+      <div data-step="3"><b>1.66 mas</b><span>Gaia BH3 parallax with the orbit, against 0.98 or 1.97 from a single-star fit</span></div>
+    </div>
+    <p class="say" data-step="3" style="margin-top:24px;max-width:60ch">The rule I follow now is that for any star with a companion, <b>fit the orbit and the parallax together</b>.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="What the DR4 papers say" data-notes="Next to the practice I read the DR4 papers that matter for exoplanets. (click) The candidate catalogue, DPACP-292, lists 8,230 astrometric candidates, 1,007 transit candidates and 60 radial velocity candidates. (click) ESA's summary splits the astrometric ones into about 2,300 high-confidence objects below 13 Jupiter masses and about 550 that are as good as confirmed. Prof. Piotto reminded us in class on 7 December that the rest stay candidates until radial velocity gives a dynamical mass. (click) DPACP-248 places the edge of the brown dwarf desert near 23 Jupiter masses, and it finds four new outer giants around stars that already host transiting planets, all of them nearly edge-on. The figure shows why astrometry complements the other methods, because the candidates sit at hundreds to thousands of days, where transits and RV find few planets. Along the way I made notes on 48 DR4 papers and the 15 documentation chapters.">
+  <div class="fig-layout">
+    <figure style="margin:0">
+      <div class="kfig"><img src="img/dpacp292_mass_period.png" alt="Companion mass against orbital period: Gaia DR4 astrometric candidates crowd between about 300 and 3,000 days and 1 to 30 Jupiter masses, while known planets in grey cluster at short periods" width="600" height="440"></div>
+      <figcaption class="kcap">Fig. 8 of DPACP-292, the Gaia DR4 exoplanet candidate catalogue, with known planets in grey from the NASA Exoplanet Archive.</figcaption>
+    </figure>
+    <div>
+      <p class="mode"><i>4</i>prepare · reading the release</p>
+      <h2 class="h sm">What the DR4 papers say</h2>
+      <div class="num" data-step="1"><div><b>8,230</b><span>astrometric</span></div><div><b>1,007</b><span>transit</span></div><div><b>60</b><span>RV candidates</span></div></div>
+      <div class="num" data-step="2"><div><b>~2,300</b><span>high confidence, below 13 M<sub>J</sub></span></div><div><b>~550</b><span>as good as confirmed</span></div></div>
+      <p class="say" data-step="3" style="margin-top:14px"><button type="button" class="term" data-g="desert">Desert</button> edge near <b>23 M<sub>J</sub></b>, and 4 new edge-on outer giants around known transiting-planet hosts (DPACP-248).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="slide two" data-title="Where it stands" data-notes="This is honestly where things stand. The notebook for real DR4 data is built, and it maps my targets from DR3 to DR4, reads the flags, the non-single-star orbits and the candidate table, downloads the epoch astrometry and runs the same refit and scan-angle periodogram. My first targets are HIP 67522, the young planet host I worked on in Computational Astrophysics, then GJ 725A, Barnard's star, and HD 114762 as a known check. On 3 December the archive refused anonymous queries, so I still need to run it logged in. (click) From my mistakes I take two rules into any real analysis, to use a heavy-tailed noise model and to always report how many stars were searched, with a proper false-alarm probability.">
+  <div>
+    <p class="kicker">where it stands</p>
+    <h2 class="h">Built and ready, not yet run on real DR4 data</h2>
+    <p class="say">My first targets are <b>HIP 67522</b>, <b>GJ 725A</b>, <b>Barnard’s star</b>, and HD 114762 as a known check.</p>
+  </div>
+  <ol class="tl">
+    <li><b>Done</b><span>Hipparcos crossmatch, DR3 to DR4 ids, flags, <button type="button" class="term" data-g="nss">NSS orbits</button>, candidate table, DataLink, refit, scan-angle periodogram.</span></li>
+    <li><b>Waiting</b><span>A logged-in run. The archive refused anonymous queries on 3 December.</span></li>
+    <li data-step="1"><b>Next</b><span>A heavy-tailed likelihood in my fits, and a <button type="button" class="term" data-g="fap">false-alarm probability</button> that counts the whole search.</span></li>
+  </ol>
+</section>
+
+<!-- 13 -->
+<section class="slide two" data-title="Questions for you" data-notes="These are the directions I can see, but I would really like to hear the ideas you mentioned first. (click) Prof. Piotto, after class on 7 December you talked about the synergy between Gaia and PLATO, where Gaia giants seen nearly edge-on in the PLATO field are good places to look for inner transiting planets, and that tests whether a layout like our Solar System is common. (click) Prof. Nardiello, your work on young stars and clusters with PATHOS and GAPS makes me think of another angle, with DR4 orbits around young or cluster stars combined with their light curves. (click) I would like to understand which sample makes sense, which follow-up data the group can use, and what a realistic scope for a master thesis is. Meanwhile I will keep reading and practising on the DR4 data.">
+  <div>
+    <p class="kicker">for the thesis · questions for you</p>
+    <h2 class="h">Where I would like your guidance</h2>
+    <p class="say">I would like to hear your ideas first. Meanwhile I will keep reading and practising on the DR4 data.</p>
+  </div>
+  <ol class="tl">
+    <li data-step="1"><b>Gaia and PLATO</b><span>Edge-on Gaia giants in the <button type="button" class="term" data-g="plato">PLATO</button> field as hosts of inner transiting planets. Is the Solar System’s layout common?</span></li>
+    <li data-step="2"><b>Young and cluster stars</b><span>DR4 orbits and candidates around young stars and cluster members, with the light curves of <button type="button" class="term" data-g="pathos">PATHOS</button> and <button type="button" class="term" data-g="gaps">GAPS</button>.</span></li>
+    <li data-step="3"><b>Your ideas</b><span>Which sample, which follow-up data, and a realistic scope for a master thesis.</span></li>
+  </ol>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="In short" data-notes="So, to sum up, I can now take a star from raw DR4 epoch astrometry to a detection, a period, a full orbit and a companion mass, and I checked the results against published orbits, quasars and an independent refit. I also learned two ways it can go wrong, by ignoring the scan angle and by assuming Gaussian noise for bright stars. Thank you so much, and I am happy to go through any of the notebooks in detail.">
+  <div>
+    <p class="kicker">in short</p>
+    <p class="close-q">I can take a star from raw DR4 epoch astrometry to an orbit and a companion mass, and I know two ways it goes wrong.</p>
+    <p class="say" style="margin-top:28px">Thank you. I look forward to your ideas.</p>
+    <p class="credit" style="margin-top:28px">Data ESA/Gaia/DPAC, DR4 pre-release epoch astrometry · tools gaiasupdate, gaia-bhthree, kepmodel, pystrometry · comparison Hobbs 2026, arXiv:2611.13770 · figure DPACP-292 Fig. 8 · page built with Claude (Anthropic), every number checked by me</p>
+  </div>
+</section>
+
+<nav class="nav" aria-label="slides">
+  <button type="button" id="prev" aria-label="Back one step">←</button>
+  <span id="num">01 / 15</span>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <button type="button" class="opt" id="presBtn" title="Presenter view (p)">presenter</button>
+  <button type="button" id="notesBtn" aria-pressed="false" title="Speaker notes (n)">notes</button>
+  <button type="button" class="opt" id="fsBtn" title="Full screen (f)">full screen</button>
+  <button type="button" id="next" aria-label="Next step">→</button>
+</nav>
+<aside class="notes" id="notes" hidden><b>the explanation</b><p id="notesText"></p></aside>
+<button type="button" class="explain pulse" id="explainBtn" aria-pressed="false">explain this slide</button>
+<div class="gloss" id="gloss" role="dialog" aria-labelledby="glossT" hidden><button type="button" class="x" id="glossX" aria-label="Close">×</button><h4 id="glossT"></h4><p id="glossP"></p></div>
+</main>
+<div class="black" id="black" hidden></div>
+<div class="presenter" id="presenter" hidden>
+  <div class="p-top"><span id="pPos"></span><span class="p-clock" id="pClock">00:00</span></div>
+  <div class="p-title" id="pTitle"></div>
+  <div class="p-notes" id="pNotes"></div>
+  <div><p class="p-next" id="pNext"></p><div class="p-btns"><button type="button" id="pPrev">← back</button><button type="button" id="pGo">next →</button><button type="button" id="pReset">reset clock</button><button type="button" id="pClose">close presenter</button></div></div>
+</div>
+<script type="application/json" id="gdata">{"gaia4":{"name":"Gaia-4","source_id":1457486023639239296,"P":578.96,"e":0.415,"plx":13.623,"pmra":-75.532,"pmdec":17.966,"t0_year":2015.042,"t1_year":2019.983,"pm":[[185.564,184.319,183.074,181.829,180.585,179.34,178.095,176.851,175.606,174.361,173.116,171.872,170.627,169.382,168.137,166.893,165.648,164.403,163.158,161.914,160.669,159.424,158.18,156.935,155.69,154.445,153.201,151.956,150.711,149.466,148.222,146.977,145.732,144.487,143.243,141.998,140.753,139.508,138.264,137.019,135.774,134.53,133.285,132.04,130.795,129.551,128.306,127.061,125.816,124.572,123.327,122.082,120.837,119.593,118.348,117.103,115.858,114.614,113.369,112.124,110.88,109.635,108.39,107.145,105.901,104.656,103.411,102.166,100.922,99.677,98.432,97.187,95.943,94.698,93.453,92.209,90.964,89.719,88.474,87.23,85.985,84.74,83.495,82.251,81.006,79.761,78.516,77.272,76.027,74.782,73.537,72.293,71.048,69.803,68.559,67.314,66.069,64.824,63.58,62.335,61.09,59.845,58.601,57.356,56.111,54.866,53.622,52.377,51.132,49.887,48.643,47.398,46.153,44.909,43.664,42.419,41.174,39.93,38.685,37.44,36.195,34.951,33.706,32.461,31.216,29.972,28.727,27.482,26.238,24.993,23.748,22.503,21.259,20.014,18.769,17.524,16.28,15.035,13.79,12.545,11.301,10.056,8.811,7.566,6.322,5.077,3.832,2.588,1.343,0.098,-1.147,-2.391,-3.636,-4.881,-6.126,-7.37,-8.615,-9.86,-11.105,-12.349,-13.594,-14.839,-16.084,-17.328,-18.573,-19.818,-21.062,-22.307,-23.552,-24.797,-26.041,-27.286,-28.531,-29.776,-31.02,-32.265,-33.51,-34.755,-35.999,-37.244,-38.489,-39.733,-40.978,-42.223,-43.468,-44.712,-45.957,-47.202,-48.447,-49.691,-50.936,-52.181,-53.426,-54.67,-55.915,-57.16,-58.405,-59.649,-60.894,-62.139,-63.383,-64.628,-65.873,-67.118,-68.362,-69.607,-70.852,-72.097,-73.341,-74.586,-75.831,-77.076,-78.32,-79.565,-80.81,-82.055,-83.299,-84.544,-85.789,-87.033,-88.278,-89.523,-90.768,-92.012,-93.257,-94.502,-95.747,-96.991,-98.236,-99.481,-100.726,-101.97,-103.215,-104.46,-105.705,-106.949,-108.194,-109.439,-110.683,-111.928,-113.173,-114.418,-115.662,-116.907,-118.152,-119.397,-120.641,-121.886,-123.131,-124.376,-125.62,-126.865,-128.11,-129.354,-130.599,-131.844,-133.089,-134.333,-135.578,-136.823,-138.068,-139.312,-140.557,-141.802,-143.047,-144.291,-145.536,-146.781,-148.026,-149.27,-150.515,-151.76,-153.004,-154.249,-155.494,-156.739,-157.983,-159.228,-160.473,-161.718,-162.962,-164.207,-165.452,-166.697,-167.941,-169.186,-170.431,-171.676,-172.92,-174.165,-175.41,-176.654,-177.899,-179.144,-180.389,-181.633,-182.878,-184.123,-185.368,-186.612],[-44.012,-43.716,-43.419,-43.123,-42.827,-42.531,-42.235,-41.939,-41.643,-41.347,-41.051,-40.755,-40.459,-40.163,-39.867,-39.571,-39.275,-38.978,-38.682,-38.386,-38.09,-37.794,-37.498,-37.202,-36.906,-36.61,-36.314,-36.018,-35.722,-35.426,-35.13,-34.834,-34.538,-34.241,-33.945,-33.649,-33.353,-33.057,-32.761,-32.465,-32.169,-31.873,-31.577,-31.281,-30.985,-30.689,-30.393,-30.097,-29.8,-29.504,-29.208,-28.912,-28.616,-28.32,-28.024,-27.728,-27.432,-27.136,-26.84,-26.544,-26.248,-25.952,-25.656,-25.359,-25.063,-24.767,-24.471,-24.175,-23.879,-23.583,-23.287,-22.991,-22.695,-22.399,-22.103,-21.807,-21.511,-21.215,-20.919,-20.622,-20.326,-20.03,-19.734,-19.438,-19.142,-18.846,-18.55,-18.254,-17.958,-17.662,-17.366,-17.07,-16.774,-16.478,-16.181,-15.885,-15.589,-15.293,-14.997,-14.701,-14.405,-14.109,-13.813,-13.517,-13.221,-12.925,-12.629,-12.333,-12.037,-11.741,-11.444,-11.148,-10.852,-10.556,-10.26,-9.964,-9.668,-9.372,-9.076,-8.78,-8.484,-8.188,-7.892,-7.596,-7.3,-7.003,-6.707,-6.411,-6.115,-5.819,-5.523,-5.227,-4.931,-4.635,-4.339,-4.043,-3.747,-3.451,-3.155,-2.859,-2.563,-2.266,-1.97,-1.674,-1.378,-1.082,-0.786,-0.49,-0.194,0.102,0.398,0.694,0.99,1.286,1.582,1.878,2.175,2.471,2.767,3.063,3.359,3.655,3.951,4.247,4.543,4.839,5.135,5.431,5.727,6.023,6.319,6.616,6.912,7.208,7.504,7.8,8.096,8.392,8.688,8.984,9.28,9.576,9.872,10.168,10.464,10.76,11.056,11.353,11.649,11.945,12.241,12.537,12.833,13.129,13.425,13.721,14.017,14.313,14.609,14.905,15.201,15.497,15.794,16.09,16.386,16.682,16.978,17.274,17.57,17.866,18.162,18.458,18.754,19.05,19.346,19.642,19.938,20.234,20.531,20.827,21.123,21.419,21.715,22.011,22.307,22.603,22.899,23.195,23.491,23.787,24.083,24.379,24.675,24.972,25.268,25.564,25.86,26.156,26.452,26.748,27.044,27.34,27.636,27.932,28.228,28.524,28.82,29.116,29.412,29.709,30.005,30.301,30.597,30.893,31.189,31.485,31.781,32.077,32.373,32.669,32.965,33.261,33.557,33.853,34.15,34.446,34.742,35.038,35.334,35.63,35.926,36.222,36.518,36.814,37.11,37.406,37.702,37.998,38.294,38.591,38.887,39.183,39.479,39.775,40.071,40.367,40.663,40.959,41.255,41.551,41.847,42.143,42.439,42.735,43.031,43.328,43.624,43.92,44.216,44.512]],"plxpath":[[198.172,196.997,195.678,194.217,192.619,190.886,189.024,187.04,184.944,182.746,180.456,178.084,175.646,173.154,170.621,168.061,165.488,162.917,160.362,157.836,155.351,152.921,150.558,148.274,146.078,143.98,141.989,140.113,138.357,136.726,135.225,133.857,132.623,131.522,130.553,129.716,129.005,128.415,127.94,127.572,127.304,127.125,127.023,126.987,127.006,127.065,127.151,127.249,127.344,127.424,127.472,127.473,127.414,127.282,127.065,126.75,126.325,125.783,125.116,124.316,123.379,122.3,121.079,119.716,118.212,116.57,114.794,112.893,110.874,108.745,106.515,104.198,101.805,99.349,96.842,94.298,91.733,89.161,86.593,84.045,81.53,79.063,76.654,74.315,72.057,69.891,67.827,65.872,64.033,62.316,60.727,59.269,57.943,56.75,55.692,54.766,53.97,53.297,52.745,52.305,51.971,51.731,51.577,51.498,51.482,51.516,51.584,51.675,51.775,51.868,51.938,51.973,51.956,51.877,51.72,51.472,51.123,50.662,50.082,49.373,48.53,47.548,46.425,45.159,43.751,42.202,40.517,38.702,36.763,34.707,32.544,30.287,27.945,25.53,23.055,20.536,17.985,15.416,12.843,10.28,7.742,5.241,2.79,0.401,-1.913,-4.141,-6.275,-8.306,-10.226,-12.026,-13.702,-15.25,-16.667,-17.951,-19.099,-20.115,-21.0,-21.757,-22.39,-22.905,-23.311,-23.615,-23.825,-23.954,-24.011,-24.011,-23.965,-23.887,-23.791,-23.692,-23.606,-23.545,-23.524,-23.559,-23.662,-23.848,-24.126,-24.509,-25.006,-25.628,-26.379,-27.265,-28.291,-29.46,-30.772,-32.225,-33.817,-35.543,-37.4,-39.377,-41.468,-43.661,-45.947,-48.315,-50.75,-53.239,-55.77,-58.329,-60.901,-63.472,-66.028,-68.556,-71.043,-73.476,-75.841,-78.129,-80.329,-82.432,-84.428,-86.309,-88.071,-89.708,-91.215,-92.589,-93.829,-94.936,-95.911,-96.754,-97.471,-98.066,-98.547,-98.919,-99.191,-99.375,-99.48,-99.518,-99.502,-99.444,-99.359,-99.261,-99.165,-99.085,-99.035,-99.031,-99.087,-99.214,-99.427,-99.738,-100.157,-100.693,-101.354,-102.148,-103.079,-104.151,-105.365,-106.721,-108.219,-109.855,-111.624,-113.519,-115.533,-117.658,-119.883,-122.196,-124.586,-127.04,-129.545,-132.087,-134.651,-137.224,-139.792,-142.342,-144.858,-147.329,-149.741,-152.084,-154.346,-156.516,-158.585,-160.545,-162.39,-164.113,-165.708,-167.173,-168.506,-169.704,-170.769,-171.701,-172.504,-173.182,-173.741,-174.185,-174.525,-174.769,-174.927,-175.009,-175.028,-174.998,-174.931,-174.84,-174.741,-174.648,-174.577,-174.541,-174.554,-174.631,-174.785,-175.028,-175.373,-175.827],[-48.322,-47.045,-45.731,-44.392,-43.038,-41.682,-40.335,-39.01,-37.717,-36.468,-35.271,-34.138,-33.077,-32.095,-31.2,-30.397,-29.691,-29.087,-28.587,-28.193,-27.904,-27.721,-27.643,-27.667,-27.788,-28.002,-28.306,-28.691,-29.151,-29.677,-30.264,-30.9,-31.576,-32.282,-33.009,-33.747,-34.483,-35.208,-35.91,-36.58,-37.208,-37.782,-38.294,-38.736,-39.098,-39.373,-39.555,-39.637,-39.616,-39.488,-39.25,-38.901,-38.442,-37.874,-37.2,-36.423,-35.549,-34.584,-33.536,-32.412,-31.223,-29.978,-28.688,-27.365,-26.019,-24.663,-23.309,-21.968,-20.652,-19.371,-18.137,-16.96,-15.849,-14.812,-13.857,-12.99,-12.218,-11.545,-10.973,-10.506,-10.145,-9.891,-9.741,-9.695,-9.75,-9.901,-10.145,-10.474,-10.884,-11.366,-11.913,-12.515,-13.165,-13.851,-14.566,-15.297,-16.035,-16.768,-17.487,-18.181,-18.839,-19.45,-20.005,-20.496,-20.913,-21.248,-21.494,-21.645,-21.695,-21.64,-21.477,-21.204,-20.82,-20.327,-19.724,-19.016,-18.208,-17.304,-16.312,-15.238,-14.093,-12.885,-11.625,-10.323,-8.99,-7.64,-6.284,-4.932,-3.598,-2.291,-1.025,0.192,1.349,2.439,3.451,4.378,5.215,5.957,6.599,7.138,7.571,7.898,8.12,8.236,8.25,8.164,7.983,7.712,7.356,6.922,6.419,5.854,5.236,4.573,3.877,3.156,2.422,1.685,0.954,0.243,-0.44,-1.084,-1.679,-2.215,-2.682,-3.073,-3.381,-3.597,-3.716,-3.733,-3.644,-3.446,-3.138,-2.719,-2.189,-1.553,-0.813,0.026,0.96,1.979,3.076,4.243,5.469,6.744,8.057,9.396,10.75,12.107,13.454,14.781,16.076,17.328,18.528,19.664,20.729,21.715,22.616,23.424,24.134,24.743,25.249,25.649,25.943,26.131,26.214,26.196,26.08,25.87,25.571,25.19,24.734,24.211,23.628,22.994,22.32,21.616,20.89,20.153,19.417,18.692,17.989,17.318,16.688,16.112,15.597,15.153,14.787,14.508,14.323,14.236,14.253,14.376,14.609,14.953,15.408,15.971,16.641,17.414,18.284,19.245,20.29,21.411,22.599,23.842,25.13,26.452,27.798,29.155,30.51,31.852,33.17,34.453,35.69,36.87,37.985,39.027,39.987,40.858,41.635,42.314,42.891,43.364,43.73,43.99,44.145,44.196,44.147,44.0,43.761,43.436,43.031,42.553,42.009,41.41,40.763,40.078,39.365,38.635,37.899,37.165,36.446,35.752,35.093,34.48,33.922,33.429,33.009,32.671,32.421,32.266,32.212,32.262,32.421,32.689,33.068,33.557,34.156,34.859,35.663,36.563]],"full":[[198.234,197.065,195.752,194.297,192.705,190.977,189.12,187.142,185.051,182.858,180.572,178.205,175.771,173.283,170.755,168.199,165.629,163.062,160.509,157.986,155.504,153.076,150.716,148.434,146.239,144.142,142.153,140.277,138.522,136.891,135.39,134.021,132.787,131.685,130.715,129.875,129.162,128.57,128.092,127.72,127.448,127.264,127.158,127.117,127.129,127.182,127.261,127.352,127.439,127.509,127.548,127.54,127.47,127.327,127.098,126.771,126.335,125.78,125.1,124.289,123.34,122.25,121.02,119.648,118.137,116.49,114.71,112.806,110.786,108.656,106.428,104.112,101.722,99.269,96.766,94.227,91.667,89.1,86.538,83.996,81.487,79.026,76.623,74.291,72.04,69.881,67.823,65.875,64.043,62.332,60.75,59.298,57.979,56.793,55.741,54.821,54.031,53.365,52.818,52.384,52.055,51.822,51.673,51.599,51.588,51.626,51.7,51.796,51.899,51.996,52.071,52.109,52.097,52.02,51.866,51.622,51.275,50.817,50.239,49.532,48.691,47.71,46.588,45.324,43.916,42.367,40.683,38.867,36.927,34.87,32.706,30.447,28.102,25.685,23.208,20.685,18.13,15.557,12.979,10.411,7.867,5.36,2.902,0.506,-1.817,-4.054,-6.197,-8.238,-10.168,-11.979,-13.666,-15.226,-16.656,-17.951,-19.112,-20.14,-21.037,-21.804,-22.447,-22.971,-23.384,-23.694,-23.909,-24.04,-24.099,-24.099,-24.053,-23.973,-23.874,-23.772,-23.682,-23.617,-23.591,-23.621,-23.719,-23.898,-24.17,-24.547,-25.038,-25.653,-26.397,-27.277,-28.297,-29.459,-30.764,-32.21,-33.795,-35.515,-37.365,-39.336,-41.42,-43.607,-45.887,-48.249,-50.678,-53.161,-55.686,-58.24,-60.807,-63.372,-65.923,-68.446,-70.929,-73.356,-75.717,-78.001,-80.197,-82.296,-84.288,-86.167,-87.925,-89.559,-91.063,-92.434,-93.673,-94.778,-95.75,-96.592,-97.307,-97.902,-98.382,-98.754,-99.026,-99.21,-99.316,-99.355,-99.34,-99.283,-99.201,-99.106,-99.012,-98.935,-98.889,-98.889,-98.95,-99.083,-99.301,-99.618,-100.044,-100.588,-101.257,-102.059,-102.999,-104.081,-105.305,-106.672,-108.181,-109.829,-111.61,-113.517,-115.544,-117.681,-119.918,-122.242,-124.642,-127.104,-129.617,-132.165,-134.734,-137.31,-139.88,-142.43,-144.946,-147.415,-149.825,-152.165,-154.423,-156.588,-158.653,-160.608,-162.448,-164.164,-165.754,-167.212,-168.538,-169.731,-170.788,-171.714,-172.51,-173.182,-173.733,-174.171,-174.504,-174.742,-174.893,-174.969,-174.982,-174.945,-174.872,-174.775,-174.67,-174.571,-174.494,-174.453,-174.461,-174.532,-174.681,-174.919,-175.259,-175.709],[-48.653,-47.377,-46.062,-44.722,-43.366,-42.008,-40.659,-39.33,-38.034,-36.781,-35.58,-34.441,-33.375,-32.387,-31.485,-30.675,-29.963,-29.351,-28.843,-28.44,-28.142,-27.951,-27.863,-27.876,-27.987,-28.191,-28.484,-28.858,-29.306,-29.821,-30.395,-31.019,-31.682,-32.376,-33.09,-33.814,-34.537,-35.248,-35.937,-36.593,-37.207,-37.768,-38.266,-38.694,-39.042,-39.305,-39.473,-39.543,-39.51,-39.371,-39.123,-38.765,-38.297,-37.723,-37.043,-36.263,-35.387,-34.424,-33.38,-32.263,-31.083,-29.851,-28.577,-27.271,-25.945,-24.61,-23.278,-21.96,-20.666,-19.408,-18.196,-17.041,-15.951,-14.933,-13.997,-13.148,-12.393,-11.736,-11.179,-10.726,-10.378,-10.136,-9.998,-9.962,-10.026,-10.186,-10.438,-10.774,-11.189,-11.677,-12.229,-12.836,-13.488,-14.178,-14.895,-15.628,-16.366,-17.1,-17.818,-18.511,-19.167,-19.777,-20.33,-20.817,-21.231,-21.562,-21.803,-21.949,-21.994,-21.933,-21.764,-21.484,-21.093,-20.592,-19.982,-19.265,-18.448,-17.536,-16.534,-15.45,-14.294,-13.076,-11.805,-10.491,-9.148,-7.786,-6.417,-5.054,-3.706,-2.387,-1.107,0.122,1.293,2.396,3.421,4.363,5.213,5.969,6.625,7.177,7.623,7.964,8.199,8.328,8.353,8.278,8.108,7.847,7.5,7.073,6.575,6.014,5.398,4.734,4.034,3.307,2.564,1.814,1.069,0.34,-0.362,-1.027,-1.644,-2.202,-2.693,-3.106,-3.436,-3.674,-3.814,-3.85,-3.78,-3.6,-3.31,-2.906,-2.392,-1.77,-1.044,-0.216,0.705,1.715,2.802,3.96,5.178,6.446,7.753,9.086,10.434,11.787,13.131,14.455,15.747,16.998,18.197,19.333,20.398,21.385,22.287,23.096,23.809,24.421,24.93,25.334,25.633,25.825,25.914,25.902,25.792,25.589,25.297,24.924,24.476,23.96,23.386,22.762,22.097,21.402,20.686,19.96,19.235,18.521,17.83,17.17,16.552,15.988,15.486,15.055,14.702,14.436,14.264,14.191,14.221,14.358,14.605,14.963,15.431,16.008,16.691,17.477,18.361,19.335,20.392,21.524,22.722,23.975,25.272,26.602,27.954,29.314,30.671,32.013,33.328,34.605,35.833,37.002,38.103,39.127,40.068,40.919,41.674,42.331,42.885,43.335,43.679,43.917,44.051,44.082,44.014,43.849,43.593,43.251,42.831,42.338,41.781,41.169,40.511,39.816,39.093,38.354,37.609,36.868,36.142,35.442,34.778,34.161,33.6,33.103,32.681,32.341,32.09,31.935,31.88,31.932,32.092,32.362,32.743,33.235,33.836,34.544,35.352,36.257]],"orbit":[[0.0623,0.0683,0.0742,0.08,0.0857,0.0912,0.0966,0.1018,0.1068,0.1117,0.1165,0.121,0.1254,0.1295,0.1335,0.1373,0.1408,0.1442,0.1473,0.1502,0.1529,0.1553,0.1575,0.1594,0.1611,0.1625,0.1636,0.1645,0.165,0.1652,0.1651,0.1647,0.164,0.1629,0.1614,0.1596,0.1573,0.1547,0.1516,0.1482,0.1442,0.1398,0.135,0.1296,0.1237,0.1172,0.1102,0.1027,0.0945,0.0858,0.0765,0.0665,0.056,0.045,0.0335,0.0216,0.0094,-0.003,-0.0153,-0.0273,-0.0388,-0.0495,-0.0591,-0.0675,-0.0745,-0.08,-0.0841,-0.0868,-0.0881,-0.0883,-0.0874,-0.0856,-0.0829,-0.0795,-0.0755,-0.071,-0.0661,-0.0607,-0.0551,-0.0492,-0.0431,-0.0368,-0.0304,-0.0238,-0.0172,-0.0106,-0.0039,0.0028,0.0095,0.0162,0.0228,0.0294,0.0359,0.0424,0.0487,0.055,0.0612,0.0672,0.0732,0.079,0.0846,0.0902,0.0956,0.1008,0.1059,0.1108,0.1156,0.1202,0.1246,0.1288,0.1328,0.1366,0.1402,0.1436,0.1468,0.1497,0.1524,0.1549,0.1571,0.1591,0.1608,0.1623,0.1634,0.1643,0.1649,0.1652,0.1652,0.1648,0.1641,0.1631,0.1617,0.1599,0.1578,0.1552,0.1522,0.1488,0.145,0.1407,0.1359,0.1306,0.1248,0.1185,0.1116,0.1041,0.0961,0.0875,0.0782,0.0684,0.058,0.0471,0.0357,0.0238,0.0116,-0.0007,-0.013,-0.0251,-0.0367,-0.0475,-0.0574,-0.066,-0.0733,-0.0791,-0.0834,-0.0864,-0.088,-0.0883,-0.0876,-0.086,-0.0834,-0.0802,-0.0763,-0.0719,-0.067,-0.0617,-0.0562,-0.0503,-0.0442,-0.038,-0.0316,-0.0251,-0.0185,-0.0118,-0.0051,0.0016,0.0083,0.0149,0.0216,0.0282,0.0347,0.0412,0.0475,0.0538,0.06,0.0661,0.0721,0.0779,0.0836,0.0892,0.0946,0.0999,0.105,0.1099,0.1147,0.1193,0.1238,0.128,0.132,0.1359,0.1395,0.143,0.1462,0.1492,0.1519,0.1545,0.1567,0.1588,0.1605,0.162,0.1632,0.1642,0.1648,0.1652,0.1652,0.1649,0.1643,0.1633,0.162,0.1603,0.1582,0.1557,0.1528,0.1495,0.1457,0.1415,0.1368,0.1316,0.1259,0.1197,0.1129,0.1056,0.0976,0.0891,0.08,0.0703,0.06,0.0492,0.0378,0.0261,0.0139,0.0016,-0.0107,-0.0229,-0.0346,-0.0456,-0.0556,-0.0645,-0.072,-0.0781,-0.0827,-0.0859,-0.0878,-0.0884,-0.0878,-0.0863,-0.084,-0.0808,-0.0771,-0.0728,-0.068,-0.0628,-0.0572,-0.0514,-0.0454,-0.0391,-0.0328,-0.0263,-0.0197,-0.0131,-0.0064,0.0003,0.007,0.0137,0.0203,0.027,0.0335,0.04,0.0464,0.0527,0.0589,0.065,0.071,0.0768,0.0825,0.0881,0.0936,0.0989,0.104,0.109,0.1138,0.1185],[-0.3311,-0.3313,-0.3309,-0.3299,-0.3284,-0.3263,-0.3237,-0.3206,-0.317,-0.313,-0.3084,-0.3033,-0.2978,-0.2919,-0.2855,-0.2787,-0.2715,-0.2638,-0.2558,-0.2473,-0.2385,-0.2293,-0.2197,-0.2098,-0.1995,-0.1889,-0.178,-0.1667,-0.1552,-0.1434,-0.1313,-0.1189,-0.1063,-0.0935,-0.0804,-0.0672,-0.0538,-0.0403,-0.0266,-0.0129,0.0008,0.0146,0.0283,0.0419,0.0553,0.0685,0.0813,0.0938,0.1057,0.1169,0.1273,0.1368,0.145,0.1519,0.1571,0.1604,0.1615,0.1602,0.1561,0.1493,0.1395,0.1268,0.1114,0.0937,0.074,0.0529,0.0309,0.0083,-0.0145,-0.037,-0.0591,-0.0806,-0.1012,-0.1211,-0.14,-0.1579,-0.1748,-0.1908,-0.2058,-0.2198,-0.2329,-0.245,-0.2562,-0.2665,-0.276,-0.2847,-0.2925,-0.2995,-0.3058,-0.3114,-0.3162,-0.3203,-0.3237,-0.3265,-0.3286,-0.3301,-0.331,-0.3313,-0.331,-0.3301,-0.3287,-0.3267,-0.3243,-0.3213,-0.3177,-0.3137,-0.3093,-0.3043,-0.2989,-0.293,-0.2867,-0.28,-0.2728,-0.2653,-0.2573,-0.2489,-0.2401,-0.231,-0.2215,-0.2117,-0.2014,-0.1909,-0.18,-0.1689,-0.1574,-0.1456,-0.1335,-0.1212,-0.1087,-0.0959,-0.0829,-0.0697,-0.0563,-0.0428,-0.0292,-0.0155,-0.0017,0.012,0.0257,0.0394,0.0528,0.066,0.079,0.0915,0.1035,0.1149,0.1255,0.1351,0.1436,0.1507,0.1563,0.1599,0.1615,0.1606,0.1571,0.1508,0.1415,0.1293,0.1145,0.0971,0.0778,0.057,0.035,0.0125,-0.0102,-0.0328,-0.055,-0.0766,-0.0975,-0.1174,-0.1365,-0.1546,-0.1718,-0.1879,-0.2031,-0.2173,-0.2305,-0.2428,-0.2542,-0.2647,-0.2743,-0.2831,-0.2911,-0.2983,-0.3047,-0.3104,-0.3153,-0.3196,-0.3231,-0.326,-0.3283,-0.3299,-0.3309,-0.3313,-0.3311,-0.3303,-0.329,-0.3271,-0.3248,-0.3218,-0.3184,-0.3145,-0.3101,-0.3053,-0.2999,-0.2942,-0.2879,-0.2813,-0.2742,-0.2667,-0.2588,-0.2505,-0.2418,-0.2327,-0.2233,-0.2135,-0.2034,-0.1929,-0.1821,-0.171,-0.1595,-0.1478,-0.1358,-0.1235,-0.111,-0.0983,-0.0853,-0.0721,-0.0588,-0.0453,-0.0317,-0.018,-0.0043,0.0095,0.0232,0.0368,0.0503,0.0636,0.0766,0.0892,0.1013,0.1128,0.1236,0.1334,0.1421,0.1495,0.1554,0.1594,0.1614,0.161,0.158,0.1522,0.1435,0.1318,0.1174,0.1005,0.0816,0.0609,0.0392,0.0167,-0.006,-0.0286,-0.0509,-0.0726,-0.0936,-0.1138,-0.133,-0.1513,-0.1686,-0.185,-0.2003,-0.2147,-0.2281,-0.2406,-0.2521,-0.2628,-0.2726,-0.2815,-0.2897,-0.297,-0.3036,-0.3094,-0.3145,-0.3188,-0.3225,-0.3255,-0.3279,-0.3296,-0.3307,-0.3312,-0.3312,-0.3305,-0.3293,-0.3275,-0.3252,-0.3224,-0.3191,-0.3153,-0.311,-0.3062]],"transits":[{"t":-897.74,"psi":154.6,"al":0.283,"err":0.0241,"oa":0.0623,"od":-0.3311,"pa":198.234,"pd":-48.653},{"t":-897.67,"psi":154.63,"al":0.3549,"err":0.0442,"oa":0.0624,"od":-0.3311,"pa":198.222,"pd":-48.639},{"t":-876.74,"psi":-137.76,"al":0.1955,"err":0.0306,"oa":0.0828,"od":-0.3292,"pa":193.536,"pd":-44.06},{"t":-780.62,"psi":36.32,"al":-0.1251,"err":0.0279,"oa":0.1515,"od":-0.2433,"pa":156.843,"pd":-28.29},{"t":-780.54,"psi":36.52,"al":-0.0897,"err":0.0318,"oa":0.1515,"od":-0.2432,"pa":156.81,"pd":-28.286},{"t":-765.54,"psi":90.08,"al":0.1676,"err":0.027,"oa":0.1574,"od":-0.2201,"pa":150.801,"pd":-27.865},{"t":-727.15,"psi":-18.14,"al":-0.1878,"err":0.0284,"oa":0.1651,"od":-0.1512,"pa":137.951,"pd":-29.474},{"t":-727.08,"psi":-18.18,"al":-0.2185,"err":0.0299,"oa":0.1651,"od":-0.151,"pa":137.932,"pd":-29.48},{"t":-691.35,"psi":41.71,"al":0.0042,"err":0.0296,"oa":0.1609,"od":-0.0766,"pa":130.459,"pd":-33.298},{"t":-691.1,"psi":40.93,"al":0.0524,"err":0.0304,"oa":0.1608,"od":-0.0761,"pa":130.423,"pd":-33.329},{"t":-670.16,"psi":-40.49,"al":-0.1809,"err":0.0218,"oa":0.1523,"od":-0.0292,"pa":128.174,"pd":-35.808},{"t":-670.09,"psi":-40.75,"al":-0.1169,"err":0.0296,"oa":0.1522,"od":-0.0291,"pa":128.169,"pd":-35.816},{"t":-669.91,"psi":-41.39,"al":-0.0622,"err":0.0207,"oa":0.1521,"od":-0.0287,"pa":128.156,"pd":-35.836},{"t":-669.84,"psi":-41.66,"al":-0.1939,"err":0.0285,"oa":0.1521,"od":-0.0285,"pa":128.151,"pd":-35.844},{"t":-606.84,"psi":-84.23,"al":-0.0782,"err":0.0278,"oa":0.0917,"od":0.1095,"pa":127.465,"pd":-39.476},{"t":-606.67,"psi":-84.94,"al":-0.0317,"err":0.0208,"oa":0.0915,"od":0.1098,"pa":127.467,"pd":-39.473},{"t":-606.59,"psi":-85.23,"al":-0.0734,"err":0.027,"oa":0.0914,"od":0.1099,"pa":127.468,"pd":-39.471},{"t":-606.42,"psi":-85.94,"al":-0.1087,"err":0.0231,"oa":0.0911,"od":0.1102,"pa":127.47,"pd":-39.468},{"t":-591.16,"psi":-149.43,"al":-0.1417,"err":0.0238,"oa":0.0672,"od":0.1362,"pa":127.542,"pd":-38.791},{"t":-591.09,"psi":-149.72,"al":-0.1565,"err":0.0298,"oa":0.0671,"od":0.1363,"pa":127.542,"pd":-38.787},{"t":-590.91,"psi":-150.4,"al":-0.2128,"err":0.0245,"oa":0.0668,"od":0.1366,"pa":127.541,"pd":-38.775},{"t":-553.1,"psi":-102.78,"al":-0.0111,"err":0.0304,"oa":-0.0062,"od":0.1594,"pa":125.617,"pd":-34.162},{"t":-552.93,"psi":-103.0,"al":-0.0453,"err":0.0254,"oa":-0.0065,"od":0.1593,"pa":125.599,"pd":-34.133},{"t":-518.95,"psi":148.01,"al":-0.0943,"err":0.0221,"oa":-0.0669,"od":0.095,"pa":119.747,"pd":-27.362},{"t":-501.87,"psi":-151.36,"al":0.0066,"err":0.0295,"oa":-0.0833,"od":0.036,"pa":115.133,"pd":-23.585},{"t":-501.7,"psi":-150.93,"al":0.0128,"err":0.0222,"oa":-0.0834,"od":0.0354,"pa":115.082,"pd":-23.548},{"t":-405.33,"psi":21.31,"al":-0.2501,"err":0.0246,"oa":-0.0316,"od":-0.2541,"pa":77.081,"pd":-10.016},{"t":-405.25,"psi":21.46,"al":-0.2346,"err":0.0314,"oa":-0.0315,"od":-0.2543,"pa":77.049,"pd":-10.015},{"t":-386.0,"psi":84.49,"al":-0.078,"err":0.0285,"oa":-0.0104,"od":-0.2848,"pa":69.841,"pd":-10.19},{"t":-294.62,"psi":-38.89,"al":-0.2702,"err":0.022,"oa":0.0858,"od":-0.3283,"pa":52.001,"pd":-19.293},{"t":-294.54,"psi":-39.18,"al":-0.3333,"err":0.0289,"oa":0.0858,"od":-0.3283,"pa":51.998,"pd":-19.302},{"t":-294.37,"psi":-39.88,"al":-0.3053,"err":0.0242,"oa":0.086,"od":-0.3283,"pa":51.99,"pd":-19.319},{"t":-294.29,"psi":-40.18,"al":-0.3723,"err":0.0261,"oa":0.0861,"od":-0.3282,"pa":51.987,"pd":-19.328},{"t":-231.12,"psi":-85.01,"al":-0.1416,"err":0.0236,"oa":0.1357,"od":-0.2817,"pa":52.104,"pd":-21.564},{"t":-230.87,"psi":-85.93,"al":-0.1885,"err":0.0253,"oa":0.1358,"od":-0.2814,"pa":52.105,"pd":-21.551},{"t":-177.13,"psi":-109.62,"al":-0.0784,"err":0.022,"oa":0.1604,"od":-0.2043,"pa":48.94,"pd":-14.625},{"t":-177.05,"psi":-109.65,"al":-0.0796,"err":0.0325,"oa":0.1604,"od":-0.2042,"pa":48.929,"pd":-14.609},{"t":-140.35,"psi":142.38,"al":0.1915,"err":0.0252,"oa":0.1652,"od":-0.1356,"pa":40.978,"pd":-6.649},{"t":-140.28,"psi":142.58,"al":0.1853,"err":0.0346,"oa":0.1652,"od":-0.1355,"pa":40.958,"pd":-6.633},{"t":-127.1,"psi":-167.16,"al":0.0681,"err":0.0216,"oa":0.1641,"od":-0.1083,"pa":36.864,"pd":-3.664},{"t":-127.02,"psi":-166.93,"al":0.0728,"err":0.0301,"oa":0.1641,"od":-0.1081,"pa":36.837,"pd":-3.646},{"t":-29.73,"psi":8.66,"al":0.1323,"err":0.0282,"oa":0.0943,"od":0.1059,"pa":-2.29,"pd":8.346},{"t":-29.65,"psi":8.77,"al":0.1352,"err":0.0376,"oa":0.0942,"od":0.1061,"pa":-2.32,"pd":8.345},{"t":-6.41,"psi":77.46,"al":0.1172,"err":0.0336,"oa":0.0572,"od":0.1442,"pa":-10.322,"pd":7.467},{"t":-6.23,"psi":77.48,"al":0.0893,"err":0.0287,"oa":0.0568,"od":0.1445,"pa":-10.377,"pd":7.456},{"t":26.25,"psi":-30.04,"al":0.1457,"err":0.0246,"oa":-0.007,"od":0.1592,"pa":-18.559,"pd":4.382},{"t":26.33,"psi":-30.19,"al":0.1269,"err":0.03,"oa":-0.0071,"od":0.1591,"pa":-18.574,"pd":4.372},{"t":144.99,"psi":-88.08,"al":0.0533,"err":0.0252,"oa":-0.0605,"od":-0.1916,"pa":-23.637,"pd":-2.795},{"t":145.06,"psi":-88.31,"al":0.0762,"err":0.0313,"oa":-0.0604,"od":-0.1917,"pa":-23.638,"pd":-2.79},{"t":198.55,"psi":-117.53,"al":0.1039,"err":0.0304,"oa":-0.0042,"od":-0.2921,"pa":-28.444,"pd":5.345},{"t":247.01,"psi":172.8,"al":0.3518,"err":0.0287,"oa":0.0487,"od":-0.3286,"pa":-41.817,"pd":15.982},{"t":247.19,"psi":173.45,"al":0.3556,"err":0.0237,"oa":0.0489,"od":-0.3287,"pa":-41.881,"pd":16.02},{"t":297.37,"psi":79.49,"al":0.0512,"err":0.0367,"oa":0.0975,"od":-0.3232,"pa":-62.223,"pd":24.159},{"t":297.44,"psi":79.79,"al":0.0608,"err":0.0296,"oa":0.0976,"od":-0.3232,"pa":-62.253,"pd":24.166},{"t":297.62,"psi":80.49,"al":0.0164,"err":0.0212,"oa":0.0977,"od":-0.3231,"pa":-62.329,"pd":24.184},{"t":297.69,"psi":80.79,"al":0.0011,"err":0.0268,"oa":0.0978,"od":-0.3231,"pa":-62.359,"pd":24.191},{"t":297.94,"psi":81.8,"al":0.076,"err":0.026,"oa":0.098,"od":-0.3229,"pa":-62.466,"pd":24.216},{"t":298.19,"psi":82.82,"al":0.1082,"err":0.0257,"oa":0.0982,"od":-0.3228,"pa":-62.572,"pd":24.241},{"t":300.44,"psi":92.04,"al":0.0986,"err":0.0289,"oa":0.1002,"od":-0.3217,"pa":-63.53,"pd":24.455},{"t":300.62,"psi":92.75,"al":0.1525,"err":0.0207,"oa":0.1003,"od":-0.3216,"pa":-63.606,"pd":24.472},{"t":300.69,"psi":93.05,"al":0.1703,"err":0.0306,"oa":0.1004,"od":-0.3215,"pa":-63.636,"pd":24.478},{"t":300.87,"psi":93.76,"al":0.1802,"err":0.0215,"oa":0.1006,"od":-0.3214,"pa":-63.713,"pd":24.495},{"t":300.94,"psi":94.06,"al":0.0934,"err":0.0293,"oa":0.1006,"od":-0.3214,"pa":-63.742,"pd":24.501},{"t":301.12,"psi":94.76,"al":0.1236,"err":0.0221,"oa":0.1008,"od":-0.3213,"pa":-63.819,"pd":24.517},{"t":301.19,"psi":95.06,"al":0.0543,"err":0.0287,"oa":0.1008,"od":-0.3213,"pa":-63.849,"pd":24.524},{"t":301.37,"psi":95.76,"al":0.0943,"err":0.0267,"oa":0.101,"od":-0.3212,"pa":-63.925,"pd":24.54},{"t":346.32,"psi":-1.78,"al":-0.2752,"err":0.0271,"oa":0.1347,"od":-0.2834,"pa":-81.644,"pd":25.663},{"t":346.39,"psi":-1.72,"al":-0.2557,"err":0.0309,"oa":0.1347,"od":-0.2834,"pa":-81.668,"pd":25.66},{"t":373.56,"psi":68.69,"al":0.0456,"err":0.0237,"oa":0.1498,"od":-0.2487,"pa":-89.885,"pd":23.845},{"t":373.63,"psi":68.61,"al":0.0301,"err":0.0317,"oa":0.1498,"od":-0.2486,"pa":-89.903,"pd":23.838},{"t":403.05,"psi":-34.74,"al":-0.2335,"err":0.0254,"oa":0.1607,"od":-0.2023,"pa":-95.848,"pd":20.608},{"t":403.12,"psi":-34.94,"al":-0.2529,"err":0.0397,"oa":0.1607,"od":-0.2021,"pa":-95.859,"pd":20.599},{"t":521.11,"psi":-92.1,"al":-0.1287,"err":0.0296,"oa":0.1276,"od":0.0466,"pa":-99.232,"pd":16.491},{"t":549.6,"psi":162.93,"al":-0.0276,"err":0.0319,"oa":0.0938,"od":0.1066,"pa":-101.606,"pd":20.899},{"t":574.1,"psi":-126.88,"al":-0.0992,"err":0.0265,"oa":0.0544,"od":0.1462,"pa":-106.007,"pd":25.969},{"t":574.27,"psi":-126.7,"al":-0.1481,"err":0.0264,"oa":0.0541,"od":0.1464,"pa":-106.046,"pd":26.007},{"t":670.9,"psi":54.65,"al":-0.0533,"err":0.0269,"oa":-0.0883,"od":-0.0198,"pa":-141.435,"pd":43.171},{"t":670.98,"psi":54.9,"al":-0.1146,"err":0.0313,"oa":-0.0883,"od":-0.0201,"pa":-141.469,"pd":43.177},{"t":671.15,"psi":55.5,"al":-0.0594,"err":0.0256,"oa":-0.0883,"od":-0.0207,"pa":-141.541,"pd":43.19},{"t":671.23,"psi":55.76,"al":-0.1008,"err":0.0267,"oa":-0.0883,"od":-0.021,"pa":-141.575,"pd":43.195},{"t":681.16,"psi":94.01,"al":-0.1022,"err":0.023,"oa":-0.0875,"od":-0.0578,"pa":-145.725,"pd":43.765},{"t":681.23,"psi":94.26,"al":-0.0934,"err":0.0291,"oa":-0.0875,"od":-0.058,"pa":-145.754,"pd":43.768},{"t":681.41,"psi":94.83,"al":-0.0833,"err":0.0272,"oa":-0.0874,"od":-0.0587,"pa":-145.828,"pd":43.775},{"t":722.61,"psi":-10.62,"al":-0.1898,"err":0.0309,"oa":-0.0617,"od":-0.1881,"pa":-160.984,"pd":43.174},{"t":722.69,"psi":-10.61,"al":-0.1637,"err":0.029,"oa":-0.0616,"od":-0.1883,"pa":-161.009,"pd":43.168},{"t":759.19,"psi":52.54,"al":-0.1709,"err":0.0249,"oa":-0.0245,"od":-0.2656,"pa":-170.037,"pd":39.618},{"t":857.52,"psi":-126.72,"al":0.0766,"err":0.0286,"oa":0.0803,"od":-0.3298,"pa":-174.521,"pd":32.017},{"t":857.69,"psi":-126.11,"al":0.1707,"err":0.0259,"oa":0.0805,"od":-0.3298,"pa":-174.518,"pd":32.022},{"t":857.77,"psi":-125.85,"al":0.1688,"err":0.0334,"oa":0.0806,"od":-0.3298,"pa":-174.517,"pd":32.024},{"t":867.7,"psi":-86.24,"al":-0.1079,"err":0.0249,"oa":0.0898,"od":-0.3269,"pa":-174.449,"pd":32.466},{"t":867.78,"psi":-85.99,"al":-0.1051,"err":0.0289,"oa":0.0899,"od":-0.3269,"pa":-174.449,"pd":32.471},{"t":906.62,"psi":168.81,"al":0.3668,"err":0.0304,"oa":0.1219,"od":-0.3022,"pa":-176.137,"pd":37.015},{"t":906.8,"psi":168.82,"al":0.2736,"err":0.0283,"oa":0.1221,"od":-0.3021,"pa":-176.155,"pd":37.046}]},"hd114762":{"name":"HD 114762","source_id":3937211745905473024,"P":83.84,"e":0.305,"plx":25.309,"pmra":-582.468,"pmdec":-0.552,"t0_year":2015.052,"t1_year":2019.974,"pm":[[1425.835,1416.273,1406.711,1397.149,1387.587,1378.025,1368.463,1358.901,1349.339,1339.777,1330.216,1320.654,1311.092,1301.53,1291.968,1282.406,1272.844,1263.282,1253.72,1244.158,1234.596,1225.034,1215.472,1205.91,1196.348,1186.786,1177.224,1167.663,1158.101,1148.539,1138.977,1129.415,1119.853,1110.291,1100.729,1091.167,1081.605,1072.043,1062.481,1052.919,1043.357,1033.795,1024.233,1014.672,1005.11,995.548,985.986,976.424,966.862,957.3,947.738,938.176,928.614,919.052,909.49,899.928,890.366,880.804,871.242,861.68,852.119,842.557,832.995,823.433,813.871,804.309,794.747,785.185,775.623,766.061,756.499,746.937,737.375,727.813,718.251,708.689,699.127,689.566,680.004,670.442,660.88,651.318,641.756,632.194,622.632,613.07,603.508,593.946,584.384,574.822,565.26,555.698,546.136,536.574,527.013,517.451,507.889,498.327,488.765,479.203,469.641,460.079,450.517,440.955,431.393,421.831,412.269,402.707,393.145,383.583,374.022,364.46,354.898,345.336,335.774,326.212,316.65,307.088,297.526,287.964,278.402,268.84,259.278,249.716,240.154,230.592,221.03,211.469,201.907,192.345,182.783,173.221,163.659,154.097,144.535,134.973,125.411,115.849,106.287,96.725,87.163,77.601,68.039,58.477,48.916,39.354,29.792,20.23,10.668,1.106,-8.456,-18.018,-27.58,-37.142,-46.704,-56.266,-65.828,-75.39,-84.952,-94.514,-104.076,-113.637,-123.199,-132.761,-142.323,-151.885,-161.447,-171.009,-180.571,-190.133,-199.695,-209.257,-218.819,-228.381,-237.943,-247.505,-257.067,-266.629,-276.19,-285.752,-295.314,-304.876,-314.438,-324.0,-333.562,-343.124,-352.686,-362.248,-371.81,-381.372,-390.934,-400.496,-410.058,-419.62,-429.181,-438.743,-448.305,-457.867,-467.429,-476.991,-486.553,-496.115,-505.677,-515.239,-524.801,-534.363,-543.925,-553.487,-563.049,-572.611,-582.173,-591.734,-601.296,-610.858,-620.42,-629.982,-639.544,-649.106,-658.668,-668.23,-677.792,-687.354,-696.916,-706.478,-716.04,-725.602,-735.164,-744.726,-754.287,-763.849,-773.411,-782.973,-792.535,-802.097,-811.659,-821.221,-830.783,-840.345,-849.907,-859.469,-869.031,-878.593,-888.155,-897.717,-907.279,-916.84,-926.402,-935.964,-945.526,-955.088,-964.65,-974.212,-983.774,-993.336,-1002.898,-1012.46,-1022.022,-1031.584,-1041.146,-1050.708,-1060.27,-1069.831,-1079.393,-1088.955,-1098.517,-1108.079,-1117.641,-1127.203,-1136.765,-1146.327,-1155.889,-1165.451,-1175.013,-1184.575,-1194.137,-1203.699,-1213.261,-1222.823,-1232.384,-1241.946,-1251.508,-1261.07,-1270.632,-1280.194,-1289.756,-1299.318,-1308.88,-1318.442,-1328.004,-1337.566,-1347.128,-1356.69,-1366.252,-1375.814,-1385.376,-1394.937,-1404.499,-1414.061,-1423.623,-1433.185],[2.281,2.272,2.263,2.254,2.245,2.236,2.226,2.217,2.208,2.199,2.19,2.181,2.172,2.163,2.154,2.145,2.136,2.127,2.118,2.109,2.1,2.091,2.082,2.072,2.063,2.054,2.045,2.036,2.027,2.018,2.009,2.0,1.991,1.982,1.973,1.964,1.955,1.946,1.937,1.928,1.918,1.909,1.9,1.891,1.882,1.873,1.864,1.855,1.846,1.837,1.828,1.819,1.81,1.801,1.792,1.783,1.774,1.764,1.755,1.746,1.737,1.728,1.719,1.71,1.701,1.692,1.683,1.674,1.665,1.656,1.647,1.638,1.629,1.62,1.61,1.601,1.592,1.583,1.574,1.565,1.556,1.547,1.538,1.529,1.52,1.511,1.502,1.493,1.484,1.475,1.466,1.456,1.447,1.438,1.429,1.42,1.411,1.402,1.393,1.384,1.375,1.366,1.357,1.348,1.339,1.33,1.321,1.312,1.302,1.293,1.284,1.275,1.266,1.257,1.248,1.239,1.23,1.221,1.212,1.203,1.194,1.185,1.176,1.167,1.158,1.148,1.139,1.13,1.121,1.112,1.103,1.094,1.085,1.076,1.067,1.058,1.049,1.04,1.031,1.022,1.013,1.004,0.994,0.985,0.976,0.967,0.958,0.949,0.94,0.931,0.922,0.913,0.904,0.895,0.886,0.877,0.868,0.859,0.85,0.84,0.831,0.822,0.813,0.804,0.795,0.786,0.777,0.768,0.759,0.75,0.741,0.732,0.723,0.714,0.705,0.696,0.686,0.677,0.668,0.659,0.65,0.641,0.632,0.623,0.614,0.605,0.596,0.587,0.578,0.569,0.56,0.551,0.542,0.532,0.523,0.514,0.505,0.496,0.487,0.478,0.469,0.46,0.451,0.442,0.433,0.424,0.415,0.406,0.397,0.388,0.378,0.369,0.36,0.351,0.342,0.333,0.324,0.315,0.306,0.297,0.288,0.279,0.27,0.261,0.252,0.243,0.234,0.224,0.215,0.206,0.197,0.188,0.179,0.17,0.161,0.152,0.143,0.134,0.125,0.116,0.107,0.098,0.089,0.08,0.07,0.061,0.052,0.043,0.034,0.025,0.016,0.007,-0.002,-0.011,-0.02,-0.029,-0.038,-0.047,-0.056,-0.065,-0.074,-0.084,-0.093,-0.102,-0.111,-0.12,-0.129,-0.138,-0.147,-0.156,-0.165,-0.174,-0.183,-0.192,-0.201,-0.21,-0.219,-0.228,-0.238,-0.247,-0.256,-0.265,-0.274,-0.283,-0.292,-0.301,-0.31,-0.319,-0.328,-0.337,-0.346,-0.355,-0.364,-0.373,-0.382,-0.392,-0.401,-0.41,-0.419,-0.428]],"plxpath":[[1448.715,1438.599,1428.233,1417.629,1406.798,1395.754,1384.513,1373.097,1361.526,1349.823,1338.009,1326.111,1314.155,1302.167,1290.171,1278.193,1266.259,1254.394,1242.622,1230.962,1219.438,1208.071,1196.877,1185.872,1175.069,1164.483,1154.123,1143.997,1134.11,1124.464,1115.063,1105.904,1096.983,1088.293,1079.828,1071.577,1063.526,1055.661,1047.963,1040.417,1033.002,1025.695,1018.472,1011.309,1004.183,997.068,989.935,982.758,975.514,968.176,960.719,953.118,945.352,937.402,929.248,920.875,912.266,903.414,894.31,884.949,875.326,865.443,855.307,844.923,834.299,823.448,812.387,801.132,789.704,778.12,766.405,754.585,742.683,730.723,718.732,706.736,694.763,682.835,670.977,659.212,647.564,636.054,624.701,613.521,602.532,591.748,581.182,570.841,560.734,550.867,541.243,531.863,522.723,513.821,505.152,496.706,488.472,480.436,472.585,464.903,457.37,449.963,442.663,435.447,428.29,421.166,414.049,406.913,399.734,392.483,385.136,377.666,370.053,362.274,354.308,346.136,337.742,329.116,320.244,311.118,301.733,292.089,282.187,272.03,261.624,250.98,240.113,229.036,217.766,206.322,194.727,183.004,171.176,159.267,147.303,135.312,123.318,111.347,99.423,87.571,75.817,64.18,52.682,41.341,30.177,19.207,8.441,-2.109,-12.43,-22.516,-32.362,-41.966,-51.328,-60.447,-69.327,-77.978,-86.407,-94.624,-102.642,-110.477,-118.147,-125.671,-133.067,-140.357,-147.567,-154.722,-161.845,-168.962,-176.099,-183.284,-190.544,-197.901,-205.38,-213.005,-220.801,-228.785,-236.974,-245.385,-254.033,-262.927,-272.075,-281.48,-291.145,-301.07,-311.25,-321.675,-332.337,-343.223,-354.318,-365.605,-377.061,-388.667,-400.4,-412.238,-424.152,-436.117,-448.11,-460.104,-472.074,-483.992,-495.835,-507.581,-519.209,-530.695,-542.02,-553.168,-564.124,-574.873,-585.403,-595.704,-605.771,-615.598,-625.182,-634.522,-643.62,-652.483,-661.116,-669.526,-677.725,-685.728,-693.55,-701.208,-708.718,-716.104,-723.389,-730.595,-737.746,-744.866,-751.984,-759.126,-766.317,-773.583,-780.948,-788.44,-796.081,-803.891,-811.89,-820.098,-828.53,-837.199,-846.113,-855.281,-864.709,-874.398,-884.345,-894.544,-904.99,-915.673,-926.578,-937.69,-948.99,-960.461,-972.08,-983.824,-995.668,-1007.587,-1019.558,-1031.553,-1043.546,-1055.51,-1067.424,-1079.262,-1091.0,-1102.615,-1114.088,-1125.4,-1136.534,-1147.472,-1158.202,-1168.714,-1178.997,-1189.045,-1198.851,-1208.414,-1217.735,-1226.815,-1235.658,-1244.271,-1252.663,-1260.847,-1268.836,-1276.643,-1284.286,-1291.787,-1299.166,-1306.444,-1313.643,-1320.79,-1327.912,-1335.032,-1342.176,-1349.372,-1356.646,-1364.023,-1371.527,-1379.18,-1387.005,-1395.022,-1403.25,-1411.701],[-4.306,-3.0,-1.636,-0.229,1.206,2.652,4.094,5.514,6.898,8.232,9.501,10.69,11.788,12.783,13.667,14.428,15.061,15.558,15.915,16.131,16.201,16.126,15.907,15.548,15.051,14.422,13.667,12.795,11.814,10.733,9.563,8.317,7.007,5.646,4.247,2.823,1.392,-0.034,-1.44,-2.812,-4.135,-5.394,-6.576,-7.67,-8.662,-9.543,-10.3,-10.927,-11.416,-11.761,-11.957,-12.002,-11.895,-11.638,-11.232,-10.68,-9.99,-9.17,-8.228,-7.175,-6.021,-4.782,-3.472,-2.104,-0.693,0.744,2.19,3.629,5.048,6.429,7.758,9.02,10.201,11.292,12.279,13.152,13.902,14.524,15.01,15.356,15.559,15.616,15.53,15.3,14.929,14.42,13.78,13.016,12.135,11.144,10.055,8.88,7.628,6.313,4.948,3.546,2.123,0.691,-0.734,-2.138,-3.506,-4.823,-6.076,-7.252,-8.338,-9.321,-10.191,-10.938,-11.554,-12.031,-12.363,-12.547,-12.58,-12.46,-12.19,-11.77,-11.207,-10.507,-9.675,-8.723,-7.66,-6.5,-5.255,-3.938,-2.565,-1.152,0.285,1.732,3.171,4.587,5.964,7.288,8.544,9.719,10.801,11.779,12.642,13.383,13.994,14.468,14.802,14.993,15.039,14.941,14.698,14.315,13.797,13.147,12.372,11.481,10.482,9.386,8.204,6.946,5.626,4.258,2.855,1.43,-0.002,-1.426,-2.826,-4.19,-5.503,-6.75,-7.918,-8.995,-9.969,-10.829,-11.566,-12.169,-12.634,-12.954,-13.125,-13.144,-13.011,-12.728,-12.297,-11.722,-11.009,-10.167,-9.205,-8.134,-6.966,-5.713,-4.391,-3.014,-1.598,-0.159,1.288,2.726,4.139,5.513,6.832,8.082,9.25,10.324,11.292,12.147,12.877,13.476,13.939,14.262,14.441,14.475,14.365,14.111,13.718,13.187,12.526,11.742,10.842,9.836,8.732,7.542,6.28,4.956,3.585,2.179,0.753,-0.678,-2.1,-3.498,-4.858,-6.165,-7.405,-8.566,-9.635,-10.6,-11.449,-12.174,-12.766,-13.219,-13.527,-13.684,-13.69,-13.545,-13.249,-12.805,-12.217,-11.493,-10.641,-9.669,-8.588,-7.412,-6.153,-4.826,-3.445,-2.025,-0.584,0.862,2.299,3.711,5.081,6.395,7.638,8.799,9.865,10.825,11.668,12.388,12.977,13.429,13.74,13.906,13.929,13.807,13.542,13.136,12.595,11.924,11.13,10.221,9.206,8.095,6.9,5.632,4.304,2.929,1.521,0.095,-1.335,-2.756,-4.151,-5.506,-6.807,-8.042,-9.196,-10.256,-11.21,-12.049,-12.764,-13.345,-13.784,-14.079,-14.224,-14.218,-14.059,-13.75,-13.293,-12.694]],"full":[[1450.454,1440.093,1429.292,1418.14,1406.714,1395.082,1383.32,1371.518,1359.792,1348.294,1337.172,1326.35,1315.352,1303.851,1291.907,1279.681,1267.308,1254.895,1242.526,1230.28,1218.236,1206.486,1195.143,1184.351,1174.249,1164.742,1155.333,1145.686,1135.844,1125.946,1116.103,1106.394,1096.877,1087.601,1078.618,1069.987,1061.793,1054.148,1047.16,1040.696,1034.225,1027.387,1020.204,1012.784,1005.215,997.548,989.818,982.056,974.295,966.581,958.985,951.613,944.565,937.7,930.484,922.571,913.996,904.883,895.332,885.418,875.198,864.731,854.08,843.323,832.566,821.952,811.617,801.451,790.952,779.821,768.132,756.047,743.696,731.183,718.594,706.014,693.528,681.231,669.244,657.723,646.812,636.392,625.961,615.225,604.256,593.204,582.186,571.29,560.585,550.135,540.001,530.254,520.991,512.341,504.417,497.064,489.745,482.144,474.307,466.352,458.365,450.402,442.504,434.705,427.039,419.553,412.318,405.442,399.017,392.86,386.421,379.378,371.772,363.716,355.294,346.564,337.573,328.364,318.985,309.5,300.003,290.627,281.488,272.427,262.921,252.695,241.829,230.471,218.742,206.739,194.546,182.242,169.909,157.644,145.574,133.859,122.637,111.763,100.731,89.289,77.53,65.608,53.649,41.748,29.986,18.435,7.166,-3.736,-14.159,-23.96,-33.026,-41.531,-50.008,-58.726,-67.617,-76.556,-85.449,-94.228,-102.844,-111.259,-119.43,-127.302,-134.794,-141.791,-148.213,-154.268,-160.514,-167.238,-174.392,-181.87,-189.595,-197.515,-205.592,-213.797,-222.091,-230.42,-238.699,-246.81,-254.66,-262.454,-270.732,-279.753,-289.441,-299.663,-310.311,-321.3,-332.56,-344.024,-355.617,-367.244,-378.785,-390.081,-401.009,-411.745,-422.798,-434.388,-446.409,-458.704,-471.144,-483.627,-496.069,-508.392,-520.515,-532.339,-543.742,-554.572,-564.714,-574.362,-584.037,-593.971,-604.073,-614.205,-624.262,-634.167,-643.865,-653.304,-662.429,-671.174,-679.446,-687.123,-694.122,-700.677,-707.342,-714.369,-721.695,-729.209,-736.835,-744.522,-752.239,-759.957,-767.639,-775.234,-782.667,-789.824,-796.634,-803.342,-810.503,-818.36,-826.839,-835.82,-845.212,-854.948,-864.975,-875.238,-885.673,-896.2,-906.707,-917.047,-927.113,-937.122,-947.593,-958.722,-970.393,-982.453,-994.776,-1007.265,-1019.834,-1032.403,-1044.882,-1057.17,-1069.138,-1080.625,-1091.516,-1102.029,-1112.68,-1123.658,-1134.85,-1146.109,-1157.32,-1168.402,-1179.284,-1189.904,-1200.195,-1210.077,-1219.447,-1228.168,-1236.155,-1243.666,-1251.246,-1259.104,-1267.156,-1275.286,-1283.414,-1291.486,-1299.464,-1307.312,-1314.994,-1322.457,-1329.621,-1336.374,-1342.654,-1348.749,-1355.218,-1362.277,-1369.851,-1377.831,-1386.142,-1394.731,-1403.558,-1412.579],[-5.171,-4.557,-3.691,-2.569,-1.202,0.396,2.207,4.207,6.355,8.554,10.56,11.955,12.569,12.737,12.787,12.86,12.999,13.214,13.509,13.879,14.323,14.831,15.379,15.885,16.12,15.684,14.435,12.733,10.921,9.154,7.494,5.971,4.601,3.399,2.377,1.541,0.878,0.318,-0.362,-1.553,-3.38,-5.471,-7.483,-9.259,-10.738,-11.892,-12.705,-13.169,-13.277,-13.032,-12.456,-11.635,-10.808,-10.383,-10.49,-10.773,-10.91,-10.77,-10.31,-9.527,-8.425,-7.019,-5.324,-3.362,-1.176,1.126,3.286,4.881,5.776,6.321,6.824,7.409,8.112,8.937,9.876,10.92,12.059,13.278,14.542,15.754,16.664,16.864,16.244,15.176,13.981,12.8,11.685,10.658,9.733,8.917,8.221,7.646,7.175,6.726,6.062,4.789,2.824,0.552,-1.695,-3.769,-5.608,-7.183,-8.477,-9.474,-10.164,-10.542,-10.629,-10.511,-10.432,-10.793,-11.676,-12.701,-13.554,-14.102,-14.298,-14.133,-13.606,-12.723,-11.492,-9.931,-8.083,-6.058,-4.124,-2.704,-1.892,-1.322,-0.703,0.08,1.056,2.222,3.566,5.076,6.736,8.524,10.394,12.236,13.781,14.612,14.653,14.282,13.8,13.331,12.918,12.573,12.302,12.109,11.998,11.964,11.98,11.953,11.629,10.61,8.85,6.745,4.612,2.587,0.727,-0.941,-2.397,-3.627,-4.616,-5.36,-5.88,-6.263,-6.764,-7.777,-9.337,-11.046,-12.594,-13.851,-14.768,-15.327,-15.519,-15.34,-14.792,-13.885,-12.659,-11.22,-9.847,-8.954,-8.587,-8.366,-8.007,-7.404,-6.531,-5.389,-3.99,-2.349,-0.482,1.582,3.793,6.029,8.002,9.289,9.854,10.077,10.238,10.446,10.731,11.099,11.549,12.078,12.68,13.344,14.033,14.642,14.894,14.388,13.116,11.48,9.774,8.125,6.58,5.163,3.891,2.778,1.833,1.06,0.437,-0.132,-0.916,-2.303,-4.283,-6.443,-8.486,-10.287,-11.793,-12.982,-13.836,-14.347,-14.509,-14.325,-13.827,-13.124,-12.5,-12.357,-12.688,-13.098,-13.311,-13.223,-12.805,-12.053,-10.973,-9.579,-7.886,-5.919,-3.73,-1.45,0.612,2.044,2.846,3.403,3.974,4.655,5.468,6.413,7.482,8.664,9.945,11.308,12.707,14.018,14.942,15.081,14.461,13.484,12.422,11.387,10.419,9.537,8.75,8.066,7.492,7.028,6.646,6.236,5.513,4.096,2.039,-0.243,-2.467,-4.514,-6.332,-7.895,-9.186,-10.191,-10.899,-11.309,-11.449,-11.432,-11.549,-12.184,-13.281,-14.432,-15.369,-15.986,-16.246,-16.141,-15.67,-14.838]],"orbit":[[1.7384,1.4945,1.0584,0.5111,-0.0844,-0.672,-1.1937,-1.5792,-1.7341,-1.5289,-0.8373,0.2393,1.1967,1.6838,1.7364,1.4882,1.0494,0.5007,-0.0951,-0.6821,-1.202,-1.5843,-1.734,-1.5211,-0.8205,0.2591,1.2098,1.6882,1.7342,1.4817,1.0404,0.4903,-0.1058,-0.6921,-1.2102,-1.5894,-1.7338,-1.5131,-0.8036,0.2789,1.2227,1.6924,1.7319,1.4752,1.0313,0.4799,-0.1165,-0.7021,-1.2184,-1.5943,-1.7335,-1.505,-0.7865,0.2986,1.2355,1.6965,1.7296,1.4687,1.0223,0.4695,-0.1272,-0.7121,-1.2266,-1.5992,-1.7331,-1.4967,-0.7693,0.3183,1.2481,1.7004,1.7271,1.4621,1.0131,0.4591,-0.1379,-0.7221,-1.2347,-1.604,-1.7326,-1.4882,-0.7519,0.3379,1.2605,1.7042,1.7246,1.4554,1.004,0.4487,-0.1486,-0.7321,-1.2428,-1.6088,-1.7319,-1.4796,-0.7344,0.3575,1.2728,1.7079,1.722,1.4487,0.9948,0.4382,-0.1593,-0.742,-1.2509,-1.6134,-1.7311,-1.4708,-0.7168,0.377,1.2849,1.7114,1.7192,1.4419,0.9856,0.4278,-0.17,-0.7519,-1.2588,-1.618,-1.7302,-1.4619,-0.6991,0.3964,1.2969,1.7148,1.7164,1.4351,0.9763,0.4173,-0.1806,-0.7618,-1.2668,-1.6225,-1.7292,-1.4528,-0.6813,0.4158,1.3086,1.7181,1.7135,1.4282,0.967,0.4068,-0.1913,-0.7716,-1.2747,-1.6269,-1.7281,-1.4435,-0.6633,0.435,1.3203,1.7212,1.7105,1.4213,0.9577,0.3963,-0.202,-0.7815,-1.2825,-1.6313,-1.7268,-1.4341,-0.6452,0.4542,1.3317,1.7242,1.7074,1.4143,0.9484,0.3858,-0.2126,-0.7913,-1.2903,-1.6356,-1.7255,-1.4245,-0.6271,0.4733,1.343,1.7271,1.7043,1.4072,0.939,0.3753,-0.2233,-0.801,-1.2981,-1.6398,-1.724,-1.4147,-0.6088,0.4924,1.3542,1.7298,1.701,1.4001,0.9296,0.3648,-0.2339,-0.8108,-1.3058,-1.6439,-1.7223,-1.4048,-0.5903,0.5113,1.3651,1.7324,1.6977,1.393,0.9202,0.3542,-0.2445,-0.8205,-1.3134,-1.6479,-1.7206,-1.3946,-0.5718,0.5301,1.3759,1.7349,1.6943,1.3858,0.9107,0.3437,-0.2552,-0.8302,-1.321,-1.6518,-1.7187,-1.3844,-0.5532,0.5489,1.3866,1.7372,1.6908,1.3785,0.9012,0.3331,-0.2658,-0.8399,-1.3286,-1.6557,-1.7167,-1.3739,-0.5345,0.5675,1.3971,1.7395,1.6872,1.3712,0.8917,0.3226,-0.2764,-0.8496,-1.3361,-1.6595,-1.7146,-1.3633,-0.5157,0.5861,1.4074,1.7416,1.6835,1.3638,0.8821,0.312,-0.287,-0.8592,-1.3435,-1.6632,-1.7123,-1.3526,-0.4968,0.6046,1.4175,1.7436,1.6798,1.3564,0.8726,0.3014,-0.2976,-0.8688,-1.351,-1.6668,-1.7099,-1.3416,-0.4778,0.6229,1.4275,1.7454,1.6759,1.3489,0.8629,0.2908,-0.3082,-0.8784],[-0.8654,-1.5577,-2.055,-2.34,-2.4075,-2.2561,-1.8869,-1.307,-0.543,0.3216,1.0593,1.2652,0.7808,-0.0465,-0.8792,-1.5684,-2.062,-2.3431,-2.4067,-2.2514,-1.8783,-1.2949,-0.5281,0.3369,1.0689,1.2621,0.7677,-0.062,-0.893,-1.579,-2.0689,-2.3462,-2.4059,-2.2467,-1.8697,-1.2827,-0.5131,0.3521,1.0783,1.2588,0.7546,-0.0774,-0.9067,-1.5895,-2.0757,-2.3492,-2.405,-2.2418,-1.8611,-1.2704,-0.4981,0.3673,1.0875,1.2552,0.7413,-0.0929,-0.9204,-1.5999,-2.0825,-2.3521,-2.404,-2.237,-1.8523,-1.2581,-0.4831,0.3824,1.0966,1.2514,0.7279,-0.1083,-0.934,-1.6103,-2.0892,-2.3549,-2.4029,-2.232,-1.8435,-1.2457,-0.468,0.3975,1.1054,1.2474,0.7145,-0.1238,-0.9476,-1.6207,-2.0958,-2.3577,-2.4018,-2.227,-1.8347,-1.2333,-0.453,0.4126,1.1141,1.2431,0.701,-0.1392,-0.9611,-1.631,-2.1023,-2.3604,-2.4006,-2.2219,-1.8257,-1.2208,-0.4378,0.4276,1.1226,1.2386,0.6873,-0.1546,-0.9746,-1.6412,-2.1088,-2.363,-2.3993,-2.2167,-1.8167,-1.2083,-0.4227,0.4426,1.1309,1.2339,0.6736,-0.17,-0.9881,-1.6513,-2.1152,-2.3656,-2.398,-2.2115,-1.8077,-1.1957,-0.4075,0.4575,1.139,1.229,0.6598,-0.1854,-1.0015,-1.6614,-2.1216,-2.3681,-2.3966,-2.2062,-1.7986,-1.183,-0.3923,0.4723,1.1469,1.2238,0.6459,-0.2008,-1.0148,-1.6714,-2.1279,-2.3705,-2.3951,-2.2008,-1.7894,-1.1703,-0.3771,0.4872,1.1546,1.2184,0.632,-0.2162,-1.0281,-1.6814,-2.1341,-2.3728,-2.3935,-2.1953,-1.7801,-1.1575,-0.3618,0.5019,1.1621,1.2128,0.6179,-0.2315,-1.0413,-1.6912,-2.1402,-2.3751,-2.3919,-2.1898,-1.7708,-1.1447,-0.3465,0.5166,1.1694,1.2069,0.6038,-0.2468,-1.0545,-1.7011,-2.1463,-2.3773,-2.3902,-2.1842,-1.7614,-1.1318,-0.3312,0.5312,1.1765,1.2009,0.5896,-0.2621,-1.0676,-1.7108,-2.1523,-2.3795,-2.3885,-2.1786,-1.7519,-1.1189,-0.3158,0.5458,1.1833,1.1946,0.5754,-0.2774,-1.0807,-1.7205,-2.1583,-2.3815,-2.3867,-2.1729,-1.7424,-1.1059,-0.3005,0.5603,1.19,1.1881,0.561,-0.2927,-1.0937,-1.7302,-2.1641,-2.3836,-2.3848,-2.1671,-1.7328,-1.0928,-0.2851,0.5748,1.1964,1.1814,0.5467,-0.308,-1.1066,-1.7397,-2.1699,-2.3855,-2.3828,-2.1612,-1.7231,-1.0797,-0.2697,0.5891,1.2027,1.1745,0.5322,-0.3232,-1.1195,-1.7492,-2.1757,-2.3874,-2.3808,-2.1553,-1.7134,-1.0665,-0.2543,0.6034,1.2087,1.1674,0.5177,-0.3384,-1.1324,-1.7586,-2.1814,-2.3892,-2.3787,-2.1493,-1.7036,-1.0533,-0.2388,0.6177,1.2145,1.1601,0.5031,-0.3536,-1.1452,-1.768,-2.187,-2.3909,-2.3765,-2.1432]],"transits":[{"t":-893.98,"psi":154.18,"al":1.6977,"err":0.0471,"oa":1.7384,"od":-0.8656,"pa":1450.45,"pd":-5.171},{"t":-893.91,"psi":154.32,"al":1.0231,"err":0.0496,"oa":1.7371,"od":-0.8747,"pa":1450.333,"pd":-5.165},{"t":-876.48,"psi":-141.94,"al":1.7447,"err":0.0423,"oa":0.558,"od":-2.325,"pa":1419.056,"pd":-2.669},{"t":-876.4,"psi":-141.73,"al":1.7015,"err":0.05,"oa":0.5503,"od":-2.3276,"pa":1418.905,"pd":-2.653},{"t":-780.81,"psi":30.87,"al":-2.3239,"err":0.0514,"oa":-0.6108,"od":-2.2829,"pa":1231.808,"pd":13.829},{"t":-770.05,"psi":72.3,"al":-1.9032,"err":0.048,"oa":-1.4782,"od":-1.5103,"pa":1210.337,"pd":14.657},{"t":-769.88,"psi":72.88,"al":-1.8118,"err":0.0444,"oa":-1.4882,"od":-1.4927,"pa":1210.005,"pd":14.671},{"t":-769.8,"psi":73.12,"al":-1.7837,"err":0.0499,"oa":-1.4928,"od":-1.4843,"pa":1209.849,"pd":14.678},{"t":-691.86,"psi":38.79,"al":-2.2143,"err":0.0436,"oa":-1.0705,"od":-2.0015,"pa":1081.196,"pd":2.655},{"t":-691.68,"psi":38.14,"al":-2.2746,"err":0.0407,"oa":-1.0854,"od":-1.9887,"pa":1080.928,"pd":2.626},{"t":-691.43,"psi":37.21,"al":-2.2808,"err":0.041,"oa":-1.1059,"od":-1.9707,"pa":1080.557,"pd":2.585},{"t":-679.93,"psi":-8.55,"al":-0.4613,"err":0.0397,"oa":-1.7221,"od":-0.7607,"pa":1064.208,"pd":1.062},{"t":-679.85,"psi":-8.84,"al":-0.404,"err":0.0449,"oa":-1.7233,"od":-0.75,"pa":1064.1,"pd":1.054},{"t":-679.68,"psi":-9.52,"al":-0.3429,"err":0.0413,"oa":-1.7255,"od":-0.7271,"pa":1063.87,"pd":1.036},{"t":-679.6,"psi":-9.8,"al":-0.4053,"err":0.0424,"oa":-1.7265,"od":-0.7163,"pa":1063.763,"pd":1.028},{"t":-598.15,"psi":-124.38,"al":1.9959,"err":0.0394,"oa":-1.6736,"od":-1.0272,"pa":963.997,"pd":-12.872},{"t":-598.08,"psi":-124.68,"al":1.965,"err":0.042,"oa":-1.6758,"od":-1.0184,"pa":963.908,"pd":-12.865},{"t":-597.9,"psi":-125.4,"al":1.9748,"err":0.0413,"oa":-1.6814,"od":-0.9958,"pa":963.679,"pd":-12.849},{"t":-597.83,"psi":-125.7,"al":1.9365,"err":0.0423,"oa":-1.6834,"od":-0.987,"pa":963.59,"pd":-12.843},{"t":-597.65,"psi":-126.43,"al":1.7925,"err":0.0385,"oa":-1.6886,"od":-0.9641,"pa":963.361,"pd":-12.826},{"t":-588.4,"psi":-165.26,"al":0.0786,"err":0.0386,"oa":-1.5213,"od":0.3366,"pa":951.873,"pd":-11.667},{"t":-588.32,"psi":-165.55,"al":-0.0057,"err":0.0426,"oa":-1.5153,"od":0.348,"pa":951.776,"pd":-11.655},{"t":-588.15,"psi":-166.26,"al":0.0316,"err":0.0395,"oa":-1.5024,"od":0.3721,"pa":951.571,"pd":-11.63},{"t":-588.07,"psi":-166.56,"al":-0.063,"err":0.0418,"oa":-1.4961,"od":0.3835,"pa":951.475,"pd":-11.618},{"t":-550.59,"psi":-109.93,"al":-1.0983,"err":0.0339,"oa":1.3628,"od":-1.7506,"pa":902.345,"pd":-10.678},{"t":-550.41,"psi":-110.03,"al":-0.5573,"err":0.0407,"oa":1.3502,"od":-1.7664,"pa":902.061,"pd":-10.666},{"t":-514.37,"psi":154.86,"al":0.3557,"err":0.0453,"oa":-1.6718,"od":-1.0344,"pa":839.977,"pd":-2.704},{"t":-514.19,"psi":155.45,"al":0.2049,"err":0.0406,"oa":-1.6775,"od":-1.0119,"pa":839.654,"pd":-2.639},{"t":-514.12,"psi":155.69,"al":0.2521,"err":0.0443,"oa":-1.6796,"od":-1.0031,"pa":839.528,"pd":-2.614},{"t":-503.11,"psi":-160.12,"al":0.0497,"err":0.0443,"oa":-1.399,"od":0.5396,"pa":819.981,"pd":1.555},{"t":-502.94,"psi":-159.49,"al":-0.0761,"err":0.0416,"oa":-1.3827,"od":0.5627,"pa":819.685,"pd":1.619},{"t":-502.86,"psi":-159.23,"al":-0.0433,"err":0.0456,"oa":-1.3749,"od":0.5735,"pa":819.546,"pd":1.65},{"t":-407.09,"psi":12.17,"al":1.274,"err":0.0425,"oa":0.5555,"od":1.1858,"pa":634.299,"pd":16.796},{"t":-407.01,"psi":12.37,"al":1.2439,"err":0.0429,"oa":0.5695,"od":1.1807,"pa":634.161,"pd":16.791},{"t":-389.26,"psi":74.41,"al":1.2658,"err":0.0455,"oa":1.6947,"od":-1.079,"pa":602.313,"pd":13.77},{"t":-225.53,"psi":-110.16,"al":-1.4034,"err":0.0418,"oa":1.7589,"od":-0.5641,"pa":375.772,"pd":-13.146},{"t":-225.36,"psi":-110.78,"al":-1.3894,"err":0.0394,"oa":1.7589,"od":-0.5875,"pa":375.556,"pd":-13.17},{"t":-206.28,"psi":173.43,"al":2.3482,"err":0.0464,"oa":0.606,"od":-2.308,"pa":349.275,"pd":-14.223},{"t":-175.04,"psi":-114.65,"al":1.8892,"err":0.0432,"oa":-1.7337,"od":-0.5048,"pa":300.922,"pd":-8.273},{"t":-32.24,"psi":-0.49,"al":-2.4297,"err":0.0395,"oa":-0.0224,"od":-2.4107,"pa":33.277,"pd":12.37},{"t":-32.16,"psi":-0.35,"al":-2.3384,"err":0.0441,"oa":-0.0305,"od":-2.4104,"pa":33.12,"pd":12.367},{"t":-8.99,"psi":71.91,"al":-1.8338,"err":0.0409,"oa":-1.7254,"od":-0.7285,"pa":-10.017,"pd":11.971},{"t":21.74,"psi":-25.75,"al":-0.7807,"err":0.0396,"oa":1.6567,"od":0.0407,"pa":-56.273,"pd":7.344},{"t":21.82,"psi":-25.9,"al":-0.7913,"err":0.0443,"oa":1.6606,"od":0.0291,"pa":-56.39,"pd":7.316},{"t":149.25,"psi":-106.06,"al":1.7419,"err":0.0392,"oa":-1.2847,"od":-1.7868,"pa":-221.983,"pd":-14.801},{"t":149.32,"psi":-106.28,"al":1.6226,"err":0.0419,"oa":-1.2898,"od":-1.7808,"pa":-222.08,"pd":-14.793},{"t":173.75,"psi":163.07,"al":-1.2321,"err":0.0394,"oa":-0.5513,"od":1.1907,"pa":-255.225,"pd":-9.761},{"t":200.31,"psi":-121.11,"al":-0.4879,"err":0.0441,"oa":1.582,"od":-1.3916,"pa":-294.52,"pd":-7.737},{"t":343.31,"psi":-9.53,"al":1.429,"err":0.0389,"oa":-0.2094,"od":1.2708,"pa":-568.139,"pd":14.817},{"t":343.38,"psi":-9.45,"al":1.2663,"err":0.0423,"oa":-0.1963,"od":1.2724,"pa":-568.251,"pd":14.813},{"t":371.3,"psi":66.3,"al":0.5878,"err":0.0386,"oa":1.3849,"od":-1.7216,"pa":-614.406,"pd":8.093},{"t":397.79,"psi":-25.44,"al":-1.3757,"err":0.0406,"oa":-1.0505,"od":-2.0182,"pa":-657.341,"pd":2.343},{"t":397.87,"psi":-25.64,"al":-1.3514,"err":0.041,"oa":-1.0572,"od":-2.0126,"pa":-657.463,"pd":2.33},{"t":524.62,"psi":-105.47,"al":-1.6658,"err":0.0408,"oa":1.6494,"od":0.0618,"pa":-815.058,"pd":-12.943},{"t":553.04,"psi":157.16,"al":2.2412,"err":0.0397,"oa":0.1362,"od":-2.4081,"pa":-858.227,"pd":-11.732},{"t":553.11,"psi":157.19,"al":2.1884,"err":0.0405,"oa":0.1292,"od":-2.4086,"pa":-858.343,"pd":-11.72},{"t":575.29,"psi":-129.95,"al":1.9985,"err":0.0395,"oa":-1.6642,"od":-1.0628,"pa":-896.629,"pd":-5.833},{"t":575.36,"psi":-129.8,"al":1.9831,"err":0.0413,"oa":-1.6666,"od":-1.0541,"pa":-896.752,"pd":-5.809},{"t":719.35,"psi":-16.13,"al":-2.3432,"err":0.0416,"oa":0.2724,"od":-2.3937,"pa":-1169.133,"pd":9.481},{"t":719.43,"psi":-16.1,"al":-2.3524,"err":0.0448,"oa":0.2644,"od":-2.3949,"pa":-1169.28,"pd":9.47},{"t":760.26,"psi":49.3,"al":0.2496,"err":0.0448,"oa":-0.6125,"od":1.1679,"pa":-1235.305,"pd":5.621},{"t":903.55,"psi":163.46,"al":1.3719,"err":0.0414,"oa":-1.2671,"od":-1.8073,"pa":-1419.784,"pd":-13.934},{"t":903.63,"psi":163.49,"al":1.4232,"err":0.0465,"oa":-1.273,"od":-1.8005,"pa":-1419.906,"pd":-13.917}]}}</script>
+<script>
+{
+"use strict";
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+
+// real data, exported from ESA's DR4 pre-release epoch astrometry with my fits
+const D = JSON.parse($("gdata").textContent);
+const el = (tag, at, parent) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (parent) parent.append(n); return n; };
+const loop = (o) => { const idx = o[0].map((_, i) => i).sort((i, j) => Math.atan2(o[1][i], o[0][i]) - Math.atan2(o[1][j], o[0][j])); return [idx.map((i) => o[0][i]), idx.map((i) => o[1][i])]; };
+const pathD = (xs, ys, X, Y) => xs.map((v, i) => (i ? "L" : "M") + X(v).toFixed(1) + " " + Y(ys[i]).toFixed(1)).join("");
+
+// slide 1: Gaia-4 on the sky, proper motion, then parallax, then the orbit (inset)
+(function gaia4Path() {
+  const g = D.gaia4, svg = $("pathVis");
+  const xs = g.full[0], ys = g.full[1];
+  const minA = Math.min(...xs), maxA = Math.max(...xs), minD = Math.min(...ys), maxD = Math.max(...ys);
+  const L = 54, R = 466, T = 10, B = 226;
+  const X = (a) => R - (a - minA) / (maxA - minA) * (R - L);   // east to the left, as on the sky
+  const Y = (d) => B - (d - minD) / (maxD - minD) * (B - T);
+  el("path", { class: "ax", d: `M${L} ${T}V${B}H${R}` }, svg);
+  el("text", { x: L, y: B + 22, class: "tick" }, svg).textContent = `ΔRA·cosδ, ${Math.round(maxA - minA)} mas across`;
+  el("text", { x: 8, y: T + 10, class: "tick" }, svg).textContent = "ΔDec";
+  const g0 = el("g", { "data-step": "0" }, svg); el("path", { class: "pm", d: pathD(g.pm[0], g.pm[1], X, Y) }, g0);
+  el("line", { x1: L + 14, y1: T + 34, x2: L + 44, y2: T + 34, class: "pm" }, g0); el("text", { x: L + 52, y: T + 38, class: "tick" }, g0).textContent = "proper motion";
+  const g1 = el("g", { "data-step": "1" }, svg); el("path", { class: "plxp", d: pathD(g.full[0], g.full[1], X, Y) }, g1);
+  g.transits.forEach((t) => el("circle", { cx: X(t.pa).toFixed(1), cy: Y(t.pd).toFixed(1), r: 2.6, class: "dot" }, g1));
+  el("line", { x1: L + 14, y1: T + 54, x2: L + 44, y2: T + 54, class: "plxp" }, g1); el("text", { x: L + 52, y: T + 58, class: "tick" }, g1).textContent = `+ parallax, ${g.plx.toFixed(1)} mas`;
+  el("circle", { cx: L + 29, cy: T + 74, r: 2.6, class: "dot" }, g1); el("text", { x: L + 52, y: T + 78, class: "tick" }, g1).textContent = "Gaia visits";
+  // inset: the orbit alone, data points placed along their scan direction
+  const g2 = el("g", { "data-step": "2" }, svg), ix = 300, iy = 246, iw = 170, ih = 128, cx = ix + iw / 2, cy = iy + ih / 2 + 4;
+  el("rect", { x: ix, y: iy, width: iw, height: ih, class: "inset" }, g2);
+  const span = Math.max(...g.orbit[0].map(Math.abs), ...g.orbit[1].map(Math.abs)) * 2.6, k = (ih - 30) / span;
+  const lo = loop(g.orbit); el("path", { class: "plxp", d: pathD(lo[0], lo[1], (a) => cx - k * a, (d) => cy - k * d) + "Z" }, g2);
+  g.transits.forEach((t) => {
+    const s = Math.sin(t.psi * Math.PI / 180), c = Math.cos(t.psi * Math.PI / 180), off = t.al - (t.oa * s + t.od * c);
+    if (Math.abs(off) < span / 2) el("circle", { cx: (cx - k * (t.oa + off * s)).toFixed(1), cy: (cy - k * (t.od + off * c)).toFixed(1), r: 1.8, class: "dot", opacity: .55 }, g2);
+  });
+  el("text", { x: ix + 6, y: iy + 14, class: "tick" }, g2).textContent = `+ orbit alone, P ${Math.round(g.P)} d`;
+  el("line", { x1: ix + iw - 8 - k * 0.2, y1: iy + ih - 10, x2: ix + iw - 8, y2: iy + ih - 10, class: "plxp" }, g2); el("text", { x: ix + iw - 8, y: iy + ih - 16, class: "tick", "text-anchor": "end" }, g2).textContent = "0.2 mas";
+  $("pathCap").textContent = `Gaia-4 (DR4 source_id ${g.source_id}), ${g.t0_year.toFixed(1)} to ${g.t1_year.toFixed(1)}. My fit to ESA’s Gaia DR4 pre-release epoch astrometry, showing the proper motion, the parallax ${g.plx.toFixed(1)} mas, and in the box the ${Math.round(g.P)}-day orbit with the measured visits. Data ESA/Gaia/DPAC.`;
+})();
+
+// slide 4: HD 114762, real visits, real scan angles, real along-scan signal
+const H = D.hd114762, HT = H.transits;
+const HK = 112 / Math.max(...H.orbit[0].map(Math.abs), ...H.orbit[1].map(Math.abs)), HX = (a) => 240 - HK * a, HY = (d) => 150 - HK * d;
+const hl = loop(H.orbit); $("hdOrbit").setAttribute("d", pathD(hl[0], hl[1], HX, HY) + "Z");
+el("line", { x1: 380, y1: 276, x2: 380 + HK, y2: 276, class: "scanl" }, $("hdScale")); el("text", { x: 380, y: 268, class: "tick" }, $("hdScale")).textContent = "1 mas";
+const tA = HT[0].t, tB = HT[HT.length - 1].t, recX = (t) => 6 + (t - tA) / (tB - tA) * 468;
+const recK = 30 / Math.max(...HT.map((t) => Math.abs(t.al)));
+const yr = (t) => (2017.5 + t / 365.25).toFixed(2);
+$("recT0").textContent = yr(tA); $("recT1").textContent = yr(tB); $("recT0").setAttribute("class", "tick"); $("recT1").setAttribute("class", "tick");
+const scan = { k: 0, timer: null };
+function scanFrame() {
+  const i = scan.k % HT.length, t = HT[i];
+  if (i === 0) $("record").textContent = "";
+  const s = Math.sin(t.psi * Math.PI / 180), c = Math.cos(t.psi * Math.PI / 180), Lh = 230;
+  const set = (id, o) => { const n = $(id); for (const k in o) n.setAttribute(k, o[k]); };
+  set("star", { cx: HX(t.oa), cy: HY(t.od) });
+  set("scanLine", { x1: 240 + Lh * s, y1: 150 + Lh * c, x2: 240 - Lh * s, y2: 150 - Lh * c });
+  const mx = 240 - HK * t.al * s, my = 150 - HK * t.al * c;
+  set("projDot", { cx: mx, cy: my });
+  set("projLine", { x1: HX(t.oa), y1: HY(t.od), x2: mx, y2: my });
+  $("scanLabel").textContent = `visit ${i + 1} of ${HT.length} · ${yr(t.t)} · ψ = ${Math.round(t.psi)}°`;
+  const h = t.al * recK, x = recX(t.t);
+  el("rect", { x: x - 2, width: 4, y: h > 0 ? 372 - h : 372, height: Math.max(1, Math.abs(h)), class: "meas" }, $("record"));
+  scan.k++;
+}
+
+// slide 6: flip or blink the two periodograms
+let blinkTimer = null;
+function showPg(which) {
+  clearInterval(blinkTimer); blinkTimer = null;
+  document.querySelectorAll(".flip button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.show === which)));
+  const set = (on) => { $("pgScan").style.opacity = on ? 1 : 0; $("pgTag").textContent = on ? "with scan angle" : "plain Lomb-Scargle"; };
+  if (which === "blink") { let on = false; set(on); blinkTimer = setInterval(() => { on = !on; set(on); }, 1300); }
+  else set(which === "scan");
+}
+document.querySelectorAll(".flip button").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); showPg(b.dataset.show); }; });
+
+// glossary: click a dotted term
+const GLOSS = {
+  epoch: ["Epoch astrometry", "Every single position Gaia measured for a star, each with its time, and not only the final parallax and proper motion. DR4 is the first release that publishes them, so anyone can refit how a star moves and look for orbits."],
+  msini: ["M sin i", "Radial velocity only sees motion along our line of sight, so it measures the companion mass times the sine of the inclination, and without the inclination that is only a lower limit. Astrometry measures the inclination, so it gives the true mass."],
+  psi: ["Scan angle ψ", "The direction in which Gaia was scanning across the star at that moment. Gaia spins, so this direction changes from visit to visit, and each measurement is the position of the star along that direction only."],
+  pf: ["Parallax factor", "How much of the yearly parallax shift shows up along the scan direction at that moment, which depends on where Gaia is around the Sun and on the scan angle."],
+  agis: ["DR4 core solution", "AGIS, the Astrometric Global Iterative Solution, fits every star as a single star with 5 or 6 parameters, the position, the parallax, two proper motions and a colour term. gaiasupdate reproduces it for one source."],
+  f2: ["F2", "A goodness-of-fit number built from the chi-square of the fit, so that a good fit gives values near 0, spread like a standard normal. A large F2 means the single-star model is missing some motion, for example an orbit."],
+  ls: ["Lomb-Scargle", "The standard periodogram for unevenly sampled data, which tests sine waves of many periods and reports how well each one fits. It assumes every point measures the same quantity, and that is not true for the 1D measurements of Gaia."],
+  kep: ["Keplerian orbit", "A two-body orbit described by its period, eccentricity, inclination, size and orientation. Here I fit it together with the position, parallax and proper motion of the star."],
+  mass: ["Companion mass", "The size of the photocentre orbit a0 divided by the parallax gives the orbit of the star in AU, and with the period and the mass of the star, Kepler's third law then gives the companion mass. This assumes the companion adds almost no light."],
+  incl: ["Inclination", "The tilt of the orbit to our line of sight, where face-on means we look down onto the orbit. The orbit of HD 114762 is almost face-on, so its small radial velocity signal was hiding a much heavier companion, a small star and not a brown dwarf."],
+  a0: ["a0", "The semi-major axis of the photocentre orbit of the star on the sky, in milliarcseconds. For Gaia-4 it is about a quarter of a milliarcsecond."],
+  oc: ["O−C", "Observed minus computed, so what is left after subtracting the fitted model. When the residuals are flat at the noise level, the model explains the data."],
+  st: ["Student-t likelihood", "A noise model with heavy tails, so large outliers are expected more often than a Gaussian allows and they weigh less in the fit. Single-CCD measurements of bright stars need it."],
+  qso: ["Quasars as a check", "Quasars are so far away that their true parallax is zero, so fitting them shows what zero looks like in the data and whether there is an offset."],
+  desert: ["Brown dwarf desert", "The shortage of companions between about 13 and 80 Jupiter masses on short orbits around Sun-like stars. DR4 places its lower edge near 23 Jupiter masses (DPACP-248)."],
+  nss: ["NSS orbits", "The Non-Single-Star tables of Gaia, where DR4 publishes the orbits of binaries and planet candidates."],
+  fap: ["False-alarm probability", "The chance that noise alone makes a peak as strong as the one I see. It has to count every period and every star searched, because otherwise a big search will produce many convincing false signals."],
+  plato: ["PLATO", "ESA's upcoming planet-hunting mission, which will watch bright stars for transits of small planets, including Earth analogues around Sun-like stars."],
+  pathos: ["PATHOS", "A project led by Prof. Nardiello that extracts light curves of stars in clusters and young associations from TESS images with PSF photometry, to search for transiting planets."],
+  gaps: ["GAPS", "Global Architecture of Planetary Systems, the Italian radial velocity programme with HARPS-N at the TNG."]
+};
+const gl = $("gloss");
+function openGloss(btn) {
+  const g = GLOSS[btn.dataset.g]; if (!g) return;
+  $("glossT").textContent = g[0]; $("glossP").textContent = g[1];
+  gl.hidden = false;
+  const r = btn.getBoundingClientRect(), w = gl.offsetWidth, h = gl.offsetHeight;
+  gl.style.left = Math.max(16, Math.min(window.innerWidth - w - 16, r.left)) + "px";
+  gl.style.top = (r.bottom + h + 12 < window.innerHeight - 70 ? r.bottom + 8 : Math.max(16, r.top - h - 8)) + "px";
+  $("glossX").focus();
+}
+document.querySelectorAll(".term").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); openGloss(b); }; });
+$("glossX").onclick = (e) => { e.stopPropagation(); gl.hidden = true; };
+gl.onclick = (e) => e.stopPropagation();
+
+// the deck: one click, one step
+const slides = [...document.querySelectorAll(".slide")];
+const maxStep = slides.map((s) => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map((e) => +e.dataset.step)));
+let cur = -1, at = 0, t0 = null;
+function presenter() {
+  const s = slides[cur], n = slides[cur + 1];
+  $("pPos").textContent = `slide ${cur + 1} / ${slides.length} · step ${at} / ${maxStep[cur]}`;
+  $("pTitle").textContent = s.dataset.title || "";
+  $("pNotes").textContent = s.dataset.notes || "";
+  $("pNext").textContent = at < maxStep[cur] ? `next click: step ${at + 1} on this slide` : n ? `next slide: ${n.dataset.title}` : "last slide";
+}
+function apply() {
+  const s = slides[cur];
+  s.querySelectorAll("[data-step]").forEach((e) => e.classList.toggle("in", +e.dataset.step <= at));
+  s.querySelectorAll("[data-until]").forEach((e) => e.classList.toggle("gone", at >= +e.dataset.until || +(e.dataset.step || 0) > at));
+  if (s.querySelector("#blink")) showPg(at >= 2 ? "scan" : "plain");
+  const num = `${String(cur + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  $("num").textContent = maxStep[cur] ? `${num} · ${at}/${maxStep[cur]}` : num;
+  $("bar").style.width = `${100 * (cur + (maxStep[cur] ? at / maxStep[cur] : 1)) / slides.length}%`;
+  try { history.replaceState(null, "", `#${cur + 1}-${at}`); } catch (e) {}
+  if (!$("presenter").hidden) presenter();
+}
+function go(i, step) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  if (i !== cur) {
+    cur = i;
+    slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+    clearInterval(scan.timer); scan.timer = null; clearInterval(blinkTimer); blinkTimer = null;
+    if (slides[cur].querySelector("#scanVis")) { scan.k = 0; $("record").textContent = ""; scanFrame(); scan.timer = setInterval(scanFrame, 700); }
+    $("notesText").textContent = (slides[cur].dataset.notes || "").replace(/\(click\) /g, "");
+    gl.hidden = true;
+  }
+  at = Math.max(0, Math.min(maxStep[cur], step));
+  apply();
+}
+function next() { if (t0 === null) t0 = Date.now(); if (at < maxStep[cur]) go(cur, at + 1); else if (cur < slides.length - 1) go(cur + 1, 0); }
+function prev() { if (at > 0) go(cur, at - 1); else if (cur > 0) go(cur - 1, maxStep[cur - 1]); }
+
+$("prev").onclick = (e) => { e.stopPropagation(); prev(); };
+$("next").onclick = (e) => { e.stopPropagation(); next(); };
+const toggleNotes = () => { $("notes").hidden = !$("notes").hidden; const on = String(!$("notes").hidden); $("notesBtn").setAttribute("aria-pressed", on); $("explainBtn").setAttribute("aria-pressed", on); $("explainBtn").classList.remove("pulse"); };
+$("explainBtn").onclick = (e) => { e.stopPropagation(); toggleNotes(); };
+$("notesBtn").onclick = (e) => { e.stopPropagation(); toggleNotes(); };
+const fs = () => { try { const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+$("fsBtn").onclick = (e) => { e.stopPropagation(); fs(); };
+const togglePresenter = () => { $("presenter").hidden = !$("presenter").hidden; if (!$("presenter").hidden) presenter(); };
+$("presBtn").onclick = (e) => { e.stopPropagation(); togglePresenter(); };
+$("pGo").onclick = next; $("pPrev").onclick = prev; $("pReset").onclick = () => { t0 = Date.now(); }; $("pClose").onclick = togglePresenter;
+setInterval(() => {
+  if ($("presenter").hidden) return;
+  const sec = t0 === null ? 0 : Math.floor((Date.now() - t0) / 1000), el = $("pClock");
+  el.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+  el.style.color = sec > 15 * 60 ? "#ff4040" : sec > 12 * 60 ? "#ff9f3a" : "";
+}, 500);
+$("black").onclick = () => { $("black").hidden = true; };
+$("deck").addEventListener("click", (e) => {
+  if (e.button !== 0 || e.target.closest("a, button, input, .nav, .notes, .gloss")) return;
+  if (!gl.hidden) { gl.hidden = true; return; }
+  next();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, select, textarea")) return;
+  if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key) && !e.target.closest("button, a")) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "n") toggleNotes();
+  else if (e.key === "f") fs();
+  else if (e.key === "p") togglePresenter();
+  else if (e.key === "Escape" && !gl.hidden) gl.hidden = true;
+  else if (e.key === "Escape" && !$("presenter").hidden) togglePresenter();
+  else if (e.key === "b" || e.key === "." || e.key === "w") $("black").hidden = !$("black").hidden;
+  else if (e.key === "Home") go(0, 0);
+  else if (e.key === "End") go(slides.length - 1, maxStep[slides.length - 1]);
+});
+const [hs, hstep] = location.hash.slice(1).split(/[-.]/);
+go((parseInt(hs, 10) || 1) - 1, parseInt(hstep, 10) || 0);
+}
+</script>
+</body>
+</html>
