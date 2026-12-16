@@ -155,6 +155,16 @@
       "source": "/Spectro",
       "destination": "/spectroscopy/",
       "permanent": true
+    },
+    {
+      "source": "/spectroscopy/slides",
+      "destination": "/spectroscopy/slides/",
+      "permanent": true
+    },
+    {
+      "source": "/spectro/slides",
+      "destination": "/spectroscopy/slides/",
+      "permanent": true
     }
   ],
   "rewrites": [
