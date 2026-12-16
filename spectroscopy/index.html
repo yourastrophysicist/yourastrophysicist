@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astronomical Spectroscopy, oral review</title>
+<meta name="description" content="Astronomical Spectroscopy review: a 20-minute talk walked figure by figure, with a rehearsal timer, recall cards, the course block by block and the main derivations.">
+<meta name="ai-disclosure" content="Code and text written with Claude (Anthropic) from Jessica Syafaq Muthmaina's notes, and checked by her.">
+<meta name="theme-color" content="#f2f2f2">
+<script>try{if(localStorage.getItem('yas-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root { --bg:#f2f2f2; --panel:#fafafa; --surface:#fff; --blue:#141ef0; --blue-deep:#0a10a8; --blue-soft:rgba(20,30,240,.08); --blue-line:rgba(20,30,240,.28); --warn:#c8102e;
+  --display:'Antonio','Arial Narrow',sans-serif; --text:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace; color-scheme:light; }
+:root[data-theme=dark] { --bg:#070b2e; --panel:#0b1038; --surface:#0f1545; --blue:#8a92ff; --blue-deep:#c3c7ff; --blue-soft:rgba(138,146,255,.12); --blue-line:rgba(138,146,255,.3); --warn:#ff7a8a; color-scheme:dark; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--bg); color:var(--blue-deep); font:400 17px/1.6 var(--text); -webkit-font-smoothing:antialiased; }
+a { color:var(--blue); }
+:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:2px solid var(--blue); display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; padding:.6rem clamp(1rem,3vw,2rem); }
+header h1 { margin:0; font:600 1.5rem/1 var(--display); text-transform:uppercase; letter-spacing:.02em; color:var(--blue); }
+header a.home { font:400 .8rem var(--mono); text-decoration:none; }
+nav { display:flex; gap:.3rem; flex-wrap:wrap; margin-left:auto; }
+button { font:500 .9rem var(--text); color:var(--blue); background:var(--surface); border:1.5px solid var(--blue-line); border-radius:6px; padding:.4rem .8rem; cursor:pointer; }
+button:hover { border-color:var(--blue); }
+button[aria-pressed=true], button.primary { background:var(--blue); color:var(--bg); border-color:var(--blue); }
+main { max-width:900px; margin:0 auto; padding:1.5rem clamp(1rem,3vw,2rem) 5rem; }
+h2 { font:600 2rem/1.1 var(--display); text-transform:uppercase; color:var(--blue); margin:0 0 .4rem; }
+h3 { font:600 1.25rem/1.2 var(--display); text-transform:uppercase; color:var(--blue); margin:1.6rem 0 .4rem; }
+h4 { margin:1.2rem 0 .3rem; color:var(--blue); }
+.md p { margin:.6rem 0; }
+.md strong { color:var(--blue); }
+.md em { opacity:.75; }
+.md table { border-collapse:collapse; width:100%; font-size:.92rem; margin:1rem 0; }
+.md th, .md td { border:1px solid var(--blue-line); padding:.35rem .55rem; text-align:left; vertical-align:top; }
+.md th { background:var(--blue-soft); }
+.md code { font:400 .88em var(--mono); background:var(--blue-soft); padding:0 .25em; border-radius:3px; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:.2rem 0; }
+.card { background:var(--surface); border:1.5px solid var(--blue-line); border-radius:10px; padding:1.2rem 1.4rem; }
+.meta { font:400 .85rem var(--mono); color:var(--blue); }
+.row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.8rem 0; }
+/* talk */
+.clock { font:600 2.6rem/1 var(--mono); color:var(--blue); min-width:7ch; }
+.clock.over { color:var(--warn); }
+.bar { height:8px; background:var(--blue-soft); border-radius:4px; overflow:hidden; margin:.6rem 0 1rem; }
+.bar i { display:block; height:100%; width:0; background:var(--blue); transition:width .3s; }
+.bar.over i { background:var(--warn); }
+.script.hide .say { filter:blur(6px); cursor:pointer; user-select:none; }
+.dots { display:flex; flex-wrap:wrap; gap:.25rem; margin-top:1rem; }
+.dots button { padding:.15rem .45rem; font:400 .75rem var(--mono); }
+/* recall */
+.face { min-height:9rem; }
+.answer { border-top:1.5px dashed var(--blue-line); margin-top:1rem; padding-top:.6rem; }
+.score { font:400 .85rem var(--mono); }
+/* docs */
+.toc { columns:2 16rem; font-size:.9rem; margin:0 0 1.5rem; padding-left:1.2rem; }
+section.doc, main > div { scroll-margin-top:5rem; } section.doc { border-top:1.5px solid var(--blue-line); padding-top:.5rem; margin-top:1.5rem; }
+kbd { font:400 .75rem var(--mono); border:1px solid var(--blue-line); border-radius:3px; padding:0 .3em; }
+.hint { font-size:.85rem; opacity:.8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Spectroscopy</h1>
+  <a class="home" href="/">yourastro.space</a>
+  <nav aria-label="Sections">
+    <button data-tab="talk" aria-pressed="true">Talk</button>
+    <button data-tab="recall" aria-pressed="false">Recall</button>
+    <button data-tab="blocks" aria-pressed="false">Blocks</button>
+    <button data-tab="derivs" aria-pressed="false">Derivations</button>
+    <button class="theme-toggle" aria-pressed="false">&#9680;</button>
+  </nav>
+</header>
+
+<main>
+  <div id="talk">
+    <div class="row">
+      <span class="clock" id="clock" aria-live="off">0:00</span>
+      <button class="primary" id="go">Start</button>
+      <button id="reset">Reset</button>
+      <button id="hide" aria-pressed="false">Hide script</button>
+      <span class="meta" id="window"></span>
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <article class="card md script" id="slide"></article>
+    <div class="row">
+      <button id="prev">&larr; Prev</button><button id="next">Next &rarr;</button>
+      <span class="hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> slides, <kbd>Space</kbd> start or pause, <kbd>H</kbd> hide script. The bar is this slide's time window; it turns red when you run over.</span>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div id="recall" hidden>
+    <div class="row">
+      <label>Deck
+        <select id="deck"><option value="all">All</option><option value="slide">Talk slides</option><option value="ask">If he asks</option><option value="block">Blocks</option><option value="weak">Marked again</option></select>
+      </label>
+      <button id="shuffle">Shuffle</button>
+      <span class="score" id="score"></span>
+    </div>
+    <article class="card">
+      <div class="meta" id="qmeta"></div>
+      <div class="md face" id="q"></div>
+      <div class="md answer" id="a" hidden></div>
+      <div class="row">
+        <button class="primary" id="show">Show answer</button>
+        <button id="again" hidden>Again</button>
+        <button id="got" hidden>Got it</button>
+      </div>
+    </article>
+    <p class="hint">Say the answer out loud before you open it. <kbd>Space</kbd> shows the answer, <kbd>1</kbd> again, <kbd>2</kbd> got it. Marks are saved in this browser only.</p>
+  </div>
+
+  <div id="blocks" hidden></div>
+  <div id="derivs" hidden></div>
+</main>
+
+<script src="/theme.js"></script>
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+const D = window.SPEC, $ = s => document.querySelector(s);
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+// markdown with TeX: pull math out before marked so it cannot mangle _ and *, then render with KaTeX
+function md(src) {
+  const math = [];
+  src = src.replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (m, d, i) => { math.push([d || i, !!d]); return '\u0000' + (math.length - 1) + '\u0000'; });
+  return marked.parse(src).replace(/\u0000(\d+)\u0000/g, (m, k) => {
+    const [tex, disp] = math[k];
+    try { return katex.renderToString(tex, { displayMode: disp, throwOnError: false }); } catch (e) { return tex; }
+  });
+}
+
+// tabs
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(x => { x.setAttribute('aria-pressed', x === b); $('#' + x.dataset.tab).hidden = x !== b; });
+  location.hash = b.dataset.tab;
+});
+
+// talk rehearsal
+let cur = 0, t = 0, run = null, slideStart = 0;
+const S = D.talk, TOTAL = S[S.length - 1].t1;
+function showSlide(i) {
+  cur = Math.max(0, Math.min(S.length - 1, i)); slideStart = t;
+  const s = S[cur];
+  $('#slide').innerHTML = `<div class="meta">${String(s.n).padStart(2, '0')} / ${S.length}</div><h2>${s.title}</h2>` + md(s.md);
+  const say = [...$('#slide').querySelectorAll('p')].find(p => p.textContent.startsWith('What I say'));
+  if (say) { say.classList.add('say'); say.onclick = () => say.style.filter = 'none'; }
+  $('#window').textContent = `window ${fmt(s.t0)}-${fmt(s.t1)}, ${s.t1 - s.t0} s`;
+  document.querySelectorAll('#dots button').forEach((b, k) => b.setAttribute('aria-pressed', k === cur));
+  tick();
+}
+function tick() {
+  const s = S[cur], len = s.t1 - s.t0, used = t - slideStart, over = t > s.t1 || used > len;
+  $('#clock').textContent = fmt(t) + ' / ' + fmt(TOTAL);
+  $('#clock').classList.toggle('over', t > TOTAL);
+  $('#bar').classList.toggle('over', over);
+  $('#bar i').style.width = Math.min(100, 100 * used / len) + '%';
+}
+function toggle() {
+  if (run) { clearInterval(run); run = null; $('#go').textContent = 'Resume'; }
+  else { run = setInterval(() => { t += 1; tick(); }, 1000); $('#go').textContent = 'Pause'; }
+}
+$('#go').onclick = toggle;
+$('#reset').onclick = () => { if (run) toggle(); t = 0; $('#go').textContent = 'Start'; showSlide(0); };
+$('#prev').onclick = () => showSlide(cur - 1);
+$('#next').onclick = () => showSlide(cur + 1);
+$('#hide').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); $('#slide').classList.toggle('hide', on); showSlide(cur); };
+S.forEach((s, k) => { const b = document.createElement('button'); b.textContent = String(s.n).padStart(2, '0'); b.title = s.title; b.onclick = () => showSlide(k); $('#dots').append(b); });
+
+// recall cards: talk slides, the follow-up questions, and the blocks
+const cards = [
+  ...S.filter(s => s.n > 1).map(s => ({ id: 's' + s.n, kind: 'slide', meta: `Talk slide ${s.n}`, q: `**${s.title}.** Say this slide out loud: what is on it, the points in click order, and your script.`, a: s.md })),
+  ...S.filter(s => s.ask).map(s => {
+    const m = s.ask.match(/^(.*?\?)\s*(.*)$/s);
+    return { id: 'a' + s.n, kind: 'ask', meta: `Follow-up after slide ${s.n}, ${s.title}`, q: m ? m[1] : `He follows up on **${s.title}**. What extra point do you add?`, a: m ? m[2] : s.ask };
+  }),
+  ...D.blocks.filter(b => b.title.startsWith('Block')).map((b, k) => ({ id: 'b' + k, kind: 'block', meta: b.title, q: `**${b.title}.** ${b.role}\n\nSay the physics and write the core equations.`, a: b.md })),
+];
+const KEY = 'spectro-recall';
+let marks = {}; try { marks = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+let pool = [], qi = 0;
+function build() {
+  const d = $('#deck').value;
+  pool = cards.filter(c => d === 'all' || c.kind === d || (d === 'weak' && marks[c.id] === 'again'));
+  qi = 0; card();
+}
+function card() {
+  const got = cards.filter(c => marks[c.id] === 'got').length;
+  $('#score').textContent = `${got} of ${cards.length} marked got it`;
+  const c = pool[qi];
+  if (!c) { $('#qmeta').textContent = ''; $('#q').innerHTML = '<p>No cards here. Pick another deck.</p>'; $('#a').hidden = true; return; }
+  $('#qmeta').textContent = `${qi + 1} / ${pool.length}, ${c.meta}` + (marks[c.id] ? `, last: ${marks[c.id]}` : '');
+  $('#q').innerHTML = md(c.q); $('#a').innerHTML = md(c.a);
+  $('#a').hidden = true; $('#show').hidden = false; $('#again').hidden = $('#got').hidden = true;
+}
+function reveal() { if (!pool[qi]) return; $('#a').hidden = false; $('#show').hidden = true; $('#again').hidden = $('#got').hidden = false; }
+function mark(v) { const c = pool[qi]; if (!c) return; marks[c.id] = v; try { localStorage.setItem(KEY, JSON.stringify(marks)); } catch (e) {} qi = (qi + 1) % pool.length; card(); }
+$('#show').onclick = reveal; $('#again').onclick = () => mark('again'); $('#got').onclick = () => mark('got');
+$('#deck').onchange = build;
+$('#shuffle').onclick = () => { for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } qi = 0; card(); };
+
+// long documents
+function doc(el, title, intro, items) {
+  $(el).innerHTML = `<h2>${title}</h2><p>${intro}</p><ul class="toc">${items.map((x, k) => `<li><a href="#${el.slice(1)}-${k}">${x.title}</a></li>`).join('')}</ul>` +
+    items.map((x, k) => `<section class="doc md" id="${el.slice(1)}-${k}"><h3>${x.title}</h3>${md(x.md)}</section>`).join('');
+}
+doc('#blocks', 'Block by block', 'The course as a sequence of exam answers, from the spectrograph to the diagnostics. Name the regime first: LTE stellar atmosphere or non-LTE nebula.', D.blocks);
+doc('#derivs', 'Derivations', 'Transfer equation, line profiles, equivalent width and the curve of growth, step by step.', D.derivs);
+
+document.addEventListener('keydown', e => {
+  if (e.target.closest('select, input, textarea')) return;
+  if (!$('#talk').hidden) {
+    if (e.key === 'ArrowRight') showSlide(cur + 1);
+    else if (e.key === 'ArrowLeft') showSlide(cur - 1);
+    else if (e.key === ' ') { e.preventDefault(); toggle(); }
+    else if (e.key.toLowerCase() === 'h') $('#hide').click();
+  } else if (!$('#recall').hidden) {
+    if (e.key === ' ') { e.preventDefault(); $('#a').hidden ? reveal() : null; }
+    else if (e.key === '1' && !$('#a').hidden) mark('again');
+    else if (e.key === '2' && !$('#a').hidden) mark('got');
+  }
+});
+
+showSlide(0); build();
+const h = location.hash.slice(1).split('-')[0];
+if (['recall', 'blocks', 'derivs'].includes(h)) document.querySelector(`[data-tab=${h}]`).click();
+</script>
+</body>
+</html>

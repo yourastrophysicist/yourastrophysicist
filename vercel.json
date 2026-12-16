@@ -125,6 +125,36 @@
       "source": "/ppi",
       "destination": "/PPIItalia/",
       "permanent": true
+    },
+    {
+      "source": "/spectroscopy",
+      "destination": "/spectroscopy/",
+      "permanent": true
+    },
+    {
+      "source": "/Spectroscopy",
+      "destination": "/spectroscopy/",
+      "permanent": true
+    },
+    {
+      "source": "/Spectroscopy/",
+      "destination": "/spectroscopy/",
+      "permanent": true
+    },
+    {
+      "source": "/spectro",
+      "destination": "/spectroscopy/",
+      "permanent": true
+    },
+    {
+      "source": "/spectro/",
+      "destination": "/spectroscopy/",
+      "permanent": true
+    },
+    {
+      "source": "/Spectro",
+      "destination": "/spectroscopy/",
+      "permanent": true
     }
   ],
   "rewrites": [
