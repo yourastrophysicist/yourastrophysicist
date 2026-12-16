@@ -9,6 +9,7 @@
 <script>try{if(localStorage.getItem('yas-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;400;600&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <style>
 :root { --bg:#f2f2f2; --panel:#fafafa; --surface:#fff; --blue:#141ef0; --blue-soft:rgba(20,30,240,.08); --blue-line:rgba(20,30,240,.28);
   --display:'Antonio','Arial Narrow',sans-serif; --text:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace; color-scheme:light; }
@@ -103,8 +104,8 @@ If he asks. Higher electron pressure moves the Saha step to higher T, because re
   <div>
     <p class="kicker">03 / 16 · fig. 2.4</p>
     <h2 class="h sm">Hydrogen in n = 2 against temperature</h2>
-    <p class="say">The fraction of all hydrogen in n = 2 peaks near 9900 K.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Rising side. Boltzmann, N2/N1 = (g2/g1) e^(−10.2 eV/kT)</span></li><li data-step="2"><i>2</i><span>Peak at about 9900 K, a fraction of about 9·10⁻⁶</span></li><li data-step="3"><i>3</i><span>Falling side. Saha, hydrogen becomes ionised</span></li></ol>
+    <p class="say">The fraction of all hydrogen in $n = 2$ peaks near $9900\,\mathrm{K}$.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Rising side. Boltzmann, $\dfrac{N_2}{N_1} = \dfrac{g_2}{g_1}\,e^{-10.2\,\mathrm{eV}/kT}$</span></li><li data-step="2"><i>2</i><span>Peak at about $9900\,\mathrm{K}$, a fraction of about $9\times10^{-6}$</span></li><li data-step="3"><i>3</i><span>Falling side. Saha, hydrogen becomes ionised</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Ca II K and H across spectral types" data-time="3:00-4:20" data-notes="These are observed spectra, offset vertically, O at the top and K at the bottom, between 3800 and 4100 Angstrom. The dashed lines mark Ca II K at 3934 and H at 3968. Point 1, the Balmer lines at 3835 and 3889 are deepest in the A star, the cyan spectrum, which is what the previous figure predicts. Point 2, the K line. Calcium loses its first electron at 6.1 eV, so above about 4000 K calcium is mostly Ca II, and K starts from the Ca II ground level. It is very deep in F, G and K stars and becomes weak in A, because Ca II ionises at 11.9 eV. Point 3, the H line. In the A and B stars it stays deep while K fades. The reason is that H epsilon of the Balmer series is at 3970, on top of Ca II H, and in hot stars the hydrogen line is what we see. K has no Balmer line next to it, so K shows the real calcium behaviour, and the ratio of K to H plus H epsilon is used as a temperature indicator for A and F stars.
@@ -114,8 +115,8 @@ If he asks. Emission in the cores of K and H in active stars comes from the chro
   <div>
     <p class="kicker">04 / 16 · fig. 2.16</p>
     <h2 class="h sm">Ca II K and H across spectral types</h2>
-    <p class="say">Real spectra from O to K, 3800 to 4100 Å.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Balmer lines (3835, 3889 Å) are deepest in the A star</span></li><li data-step="2"><i>2</i><span>Ca II K, 3934 Å. Deep in F, G, K, weak in A</span></li><li data-step="3"><i>3</i><span>H, 3968 Å, stays deep in A and B because Hε at 3970 Å falls on it</span></li></ol>
+    <p class="say">Real spectra from O to K, $3800$ to $4100\,\text{Å}$.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Balmer lines (3835, 3889 Å) are deepest in the A star</span></li><li data-step="2"><i>2</i><span>Ca II K, 3934 Å. Deep in F, G, K, weak in A</span></li><li data-step="3"><i>3</i><span>H, $3968\,\text{Å}$, stays deep in A and B because H$\varepsilon$ at $3970\,\text{Å}$ falls on it</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Radiative transfer through a cloud" data-time="4:20-5:40" data-notes="The figure shows a source, a cloud and an observer, with s measured from the source and r from the observer. Along a path the intensity changes as dI/ds = -kI + epsilon, where k is the fraction absorbed per unit length and epsilon the emission. With d tau = k dr, measured from the observer, point 3, this becomes dI/d tau = I - S, with the source function S = epsilon over k. Integrating through the cloud, the observer receives the background of point 1, dimmed by exp(-tau star), plus the emission of every layer of point 2, dimmed by the gas between that layer and the observer. For constant S, I = I0 exp(-tau star) + S (1 - exp(-tau star)). If the cloud is thick we see only S. If it is thin and there is no background, I = tau S. At the frequency of a line k is large. If S is lower than I0 the line appears in absorption, with no background it appears in emission. In thermodynamic equilibrium S is the Planck function.
@@ -125,8 +126,8 @@ If he asks. Specific intensity is constant along a ray in empty space, because t
   <div>
     <p class="kicker">05 / 16 · fig. 3.3</p>
     <h2 class="h sm">Radiative transfer through a cloud</h2>
-    <p class="say">I(0) = I₀ e^−τ* + S (1 − e^−τ*) for a constant source function.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Background source, intensity I₀, dimmed by e^−τ*</span></li><li data-step="2"><i>2</i><span>Each layer of the cloud emits, S = ε/k</span></li><li data-step="3"><i>3</i><span>Optical depth counted from the observer, τ = 0 here</span></li></ol>
+    <p class="say">$I(0) = I_0\,e^{-\tau^*} + S\,\left(1 - e^{-\tau^*}\right)$ for a constant source function.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Background source, intensity $I_0$, dimmed by $e^{-\tau^*}$</span></li><li data-step="2"><i>2</i><span>Each layer of the cloud emits, $S = \varepsilon/k$</span></li><li data-step="3"><i>3</i><span>Optical depth counted from the observer, $\tau = 0$ here</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="The He II 5412 Å absorption line" data-time="5:40-7:00" data-notes="This is an observed He II line at 5412 Angstrom, flux against wavelength. With a source function linear in tau, the emergent flux equals the source function at tau = 2/3, the Eddington-Barbier relation. In LTE that gives T_eff as the temperature at tau = 2/3. In the atmosphere the temperature grows inward. Point 1, in the continuum the opacity is low, so tau = 2/3 lies deep, at T_eff. Point 2, in the wing the absorption coefficient is larger, so tau = 2/3 is reached a little higher, where the gas is cooler. Point 3, at the centre the coefficient is largest, so we see the highest and coolest layer, at T1. The line depth is R = 1 - B(T1)/B(T_eff). For a weak line T1 is close to T_eff and R is near 0, for a strong line R approaches 1. Toward the limb we look at a slant and reach tau = 2/3 higher up, which is limb darkening.
@@ -136,8 +137,8 @@ If he asks. If the temperature increased outward the lines would be in emission,
   <div>
     <p class="kicker">06 / 16 · fig. 4.1</p>
     <h2 class="h sm">The He II 5412 Å absorption line</h2>
-    <p class="say">At each wavelength we see down to τ ≈ 2/3, and the depth of that layer depends on k.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Continuum I_c. τ = 2/3 is deep, where T = T_eff</span></li><li data-step="2"><i>2</i><span>Wing. k a little larger, we see slightly higher, cooler gas</span></li><li data-step="3"><i>3</i><span>Core. k largest, we see the highest, coolest gas</span></li></ol>
+    <p class="say">At each wavelength we see down to $\tau \approx 2/3$, and the depth of that layer depends on $k$.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Continuum $I_c$. $\tau = 2/3$ is deep, where $T = T_\mathrm{eff}$</span></li><li data-step="2"><i>2</i><span>Wing. $k$ a little larger, we see slightly higher, cooler gas</span></li><li data-step="3"><i>3</i><span>Core. $k$ largest, we see the highest, coolest gas</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Equivalent width" data-time="7:00-7:50" data-notes="Point 1 is the area of the line profile below the continuum. Point 2 is a rectangle with the same area and height equal to the continuum, point 3. Its width is the equivalent width. Because it is normalised to the local continuum it does not need flux calibration, and ratios of EWs are safe only for lines close in wavelength. Because it is an area, instrumental broadening does not change it, so it is the quantity used for abundances with the curve of growth. The EW says nothing about the real width of the line, the FWHM. That width comes from natural broadening and collisions, which give Lorentzian wings, from thermal and turbulent motions, which give a Gaussian core, together a Voigt profile, and from rotation, in the next figures.
@@ -147,7 +148,7 @@ If he asks. Two lines with the same EW can have different FWHM. EW measures abso
   <div>
     <p class="kicker">07 / 16 · fig. 4.2</p>
     <h2 class="h sm">Equivalent width</h2>
-    <p class="say">EW = ∫ (I_c − I)/I_c dλ, in Å.</p>
+    <p class="say">$\mathrm{EW} = \displaystyle\int \frac{I_c - I}{I_c}\,d\lambda$, in Å.</p>
     <ol class="pts"><li data-step="1"><i>1</i><span>Area of the line below the continuum</span></li><li data-step="2"><i>2</i><span>Rectangle of the same area, its width is the EW</span></li><li data-step="3"><i>3</i><span>Height 1 is the local continuum</span></li></ol>
   </div>
 </section>
@@ -158,8 +159,8 @@ If he asks. A star seen pole-on shows no rotational broadening, since the veloci
   <div>
     <p class="kicker">08 / 16 · fig. 4.3, 4.4</p>
     <h2 class="h sm">Rotational broadening</h2>
-    <p class="say">FWHM = √3 λ v sin i / c.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Point X at latitude ϑ moves at V cos ϑ</span></li><li data-step="2"><i>2</i><span>Chord EF. Every point on it has v_r = V x/R</span></li><li data-step="3"><i>3</i><span>Seen from the pole, x = R cos ϑ sin φ</span></li></ol>
+    <p class="say">$\mathrm{FWHM} = \dfrac{\sqrt{3}\,\lambda\, v \sin i}{c}$</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Point X at latitude $\vartheta$ moves at $V\cos\vartheta$</span></li><li data-step="2"><i>2</i><span>Chord EF. Every point on it has $v_r = V\,x/R$</span></li><li data-step="3"><i>3</i><span>Seen from the pole, $x = R\cos\vartheta\,\sin\varphi$</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Dilution of the stellar radiation" data-time="9:10-10:20" data-notes="Now the nebula. Point 1 is the star, point 2 a point P in the nebula. The specific intensity from the star is the same at P as at its surface, because intensity is constant along a ray. Point 3, but the star covers only the solid angle pi R^2 / r^2. The mean intensity at P is J = w B(T star), with the dilution factor w = R^2 / 4 r^2, of order 10^-12 to 10^-14 for typical nebulae. The spectrum has the shape of a hot star, with a very low energy density. Radiative excitation and stimulated emission are negligible. Photoionisation still happens, because an atom needs only one ultraviolet photon from time to time, while it waits much longer for recombination. Level populations come from statistical equilibrium. The critical density N_c = A/Q separates the two regimes, below it each collisional excitation produces a photon. The lines are forbidden lines excited by collisions, and recombination lines.
@@ -169,8 +170,8 @@ If he asks. The notes print w = 1.3e-14 for 10 R_sun at 0.1 pc. R^2/4r^2 gives 1
   <div>
     <p class="kicker">09 / 16 · fig. 5.1</p>
     <h2 class="h sm">Dilution of the stellar radiation</h2>
-    <p class="say">J = w B(T★), with w = R★²/4r².</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Star of radius R★, surface intensity B(T★)</span></li><li data-step="2"><i>2</i><span>Point P in the nebula at distance r</span></li><li data-step="3"><i>3</i><span>The star covers only Ω★ = πR★²/r²</span></li></ol>
+    <p class="say">$J = w\,B(T_\star)$, with $w = \dfrac{R_\star^2}{4r^2}$</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Star of radius $R_\star$, surface intensity $B(T_\star)$</span></li><li data-step="2"><i>2</i><span>Point P in the nebula at distance $r$</span></li><li data-step="3"><i>3</i><span>The star covers only $\Omega_\star = \pi R_\star^2/r^2$</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="[O III] lines and electron temperature" data-time="10:20-11:50" data-notes="The left diagram is the Grotrian diagram of O III, configuration 2p2, the same as carbon. The ground term is 3P. All the levels have the same parity, so the transitions are forbidden. Point 1, 1D2 at 2.51 eV, decays to 3P2 and 3P1 giving 5007 and 4959. Point 2, 1S0 at 5.35 eV, decays to 1D2 giving 4363. To reach 1S0 an electron needs 2.84 eV more than for 1D2, while kT at 10^4 K is 0.86 eV. With the approximations in the notes, both levels are populated by collisions from the ground and empty by radiative decay, and the ratio becomes R = 7.73 exp(32 900 / T_e) divided by (1 + 4.5e-4 N_e / root T_e). The right plot is this ratio from TEMDEN at N_e = 10^3. Point 3, R is about 200 at 10 000 K. Hot gas gives a lower ratio. The density term matters only above about 10^4 cm^-3.
@@ -180,8 +181,8 @@ If he asks. In cold, metal-rich nebulae 4363 is too faint and we get only a limi
   <div>
     <p class="kicker">10 / 16 · fig. 5.6, 5.7</p>
     <h2 class="h sm">[O III] lines and electron temperature</h2>
-    <p class="say">R = (I4959 + I5007)/I4363 ≈ 7.73 e^(32 900/T_e).</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>¹D₂ at 2.51 eV gives 4959 and 5007 Å</span></li><li data-step="2"><i>2</i><span>¹S₀ at 5.35 eV gives 4363 Å, 2.84 eV higher</span></li><li data-step="3"><i>3</i><span>R ≈ 200 at T_e = 10 000 K</span></li></ol>
+    <p class="say">$R = \dfrac{I_{4959} + I_{5007}}{I_{4363}} \approx 7.73\,e^{32\,900/T_e}$</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>$^1D_2$ at $2.51\,\mathrm{eV}$ gives $4959$ and $5007\,\text{Å}$</span></li><li data-step="2"><i>2</i><span>$^1S_0$ at $5.35\,\mathrm{eV}$ gives $4363\,\text{Å}$, $2.84\,\mathrm{eV}$ higher</span></li><li data-step="3"><i>3</i><span>$R \approx 200$ at $T_e = 10\,000\,\mathrm{K}$</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="[S II] lines and electron density" data-time="11:50-13:10" data-notes="S II is 3p3, like nitrogen. The two upper levels 2D5/2 and 2D3/2 are almost at the same energy and give 6716 and 6731. Same energy means the same Boltzmann factor, so T_e drops out of the ratio. Point 1, low density. Every collisional excitation ends in a photon, so the ratio is the ratio of collision strengths, 4.14 over 2.76 = 1.5 in the three-level estimate. The plotted curve gives about 1.4 because it uses the full multi-level calculation. Point 3, high density. Collisions set Boltzmann populations in the ratio of the weights, 6 to 4, and the ratio becomes (A6716 / A6731)(6/4) = (2.02/6.84)(1.5) = 0.44. Point 2, in between. The 6716 level has the lower critical density, about 3.4e3 against 1.15e4 cm^-3, so it is the first to lose photons to collisional de-excitation, and the ratio falls. R = 1 is near 600 cm^-3.
@@ -191,8 +192,8 @@ If he asks. For a planetary nebula core at 10^5 cm^-3 the [S II] ratio has satur
   <div>
     <p class="kicker">11 / 16 · fig. 5.10</p>
     <h2 class="h sm">[S II] lines and electron density</h2>
-    <p class="say">R = I6716/I6731 depends on N_e between 10² and 10⁴ cm⁻³.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Below 10² cm⁻³, R ≈ 1.4</span></li><li data-step="2"><i>2</i><span>R = 1 near 600 cm⁻³</span></li><li data-step="3"><i>3</i><span>Above 10⁴ cm⁻³, R → 0.45</span></li></ol>
+    <p class="say">$R = I_{6716}/I_{6731}$ depends on $N_e$ between $10^2$ and $10^4\,\mathrm{cm^{-3}}$.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Below $10^2\,\mathrm{cm^{-3}}$, $R \approx 1.4$</span></li><li data-step="2"><i>2</i><span>$R = 1$ near $600\,\mathrm{cm^{-3}}$</span></li><li data-step="3"><i>3</i><span>Above $10^4\,\mathrm{cm^{-3}}$, $R \to 0.45$</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Radio continuum of an H II region" data-time="13:10-14:20" data-notes="In the radio the nebula emits free-free radiation. It is a collisional process, so the source function is the Planck function, in the Rayleigh-Jeans form 2 nu^2 k T_e / c^2. The optical depth is tau = 0.0824 T_e^-1.35 nu^-2.1 EM, with the emission measure EM, the integral of N_e^2 along the line of sight. Point 1, at low frequency tau is larger than 1 and we see the Planck function. The three curves coincide and rise as nu^2, so this part gives T_e. Point 2, the turnover is where tau = 1, and it moves to higher frequency for higher density. Point 3, at high frequency the gas is thin, I = tau B, almost flat with slope -0.1, and the level grows with density, so this part gives EM, and N_e if the size is known.
@@ -202,8 +203,8 @@ If he asks. Synchrotron from a supernova remnant has a thin slope of about -0.7 
   <div>
     <p class="kicker">12 / 16 · fig. 6.4</p>
     <h2 class="h sm">Radio continuum of an H II region</h2>
-    <p class="say">Free-free emission from a 1 pc slab, N_e = 500, 700, 1000 cm⁻³, T_e = 10⁴ K.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Low ν, thick. I = B_ν ∝ T_e ν², same for all N_e</span></li><li data-step="2"><i>2</i><span>Turnover at τ = 1, higher ν for higher N_e</span></li><li data-step="3"><i>3</i><span>High ν, thin. I ∝ ν^−0.1 EM</span></li></ol>
+    <p class="say">Free-free emission from a $1\,\mathrm{pc}$ slab, $N_e = 500, 700, 1000\,\mathrm{cm^{-3}}$, $T_e = 10^4\,\mathrm{K}$.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Low $\nu$, thick. $I = B_\nu \propto T_e\,\nu^2$, same for all $N_e$</span></li><li data-step="2"><i>2</i><span>Turnover at $\tau = 1$, higher $\nu$ for higher $N_e$</span></li><li data-step="3"><i>3</i><span>High $\nu$, thin. $I \propto \nu^{-0.1}\,\mathrm{EM}$</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Strömgren sphere" data-time="14:20-15:40" data-notes="The plot shows the ionisation degree X of hydrogen against distance from the star, from CLOUDY models with N_H = 10^3 cm^-3. Electrons at 10^4 K have a mean energy below 1 eV, so collisions cannot ionise hydrogen at 13.6 eV, the ionisation is by photons. A recombination to the ground level emits a Lyman continuum photon that is absorbed close by, so we use case B, alpha_B. In equilibrium the number of ionising photons per second Q equals the number of recombinations in the volume, Q = (4 pi / 3) r_s^3 N_H^2 alpha_B. Point 1, inside the sphere X is 1. Point 2, for the B0 star the edge is at 0.11 pc. Point 3, for the O5 star at 0.74 pc. The edge is sharp because, once neutral atoms appear, the remaining photons are absorbed within about 1/(N sigma), around 10^-4 pc at this density.
@@ -213,8 +214,8 @@ If he asks. The analytic formula for an O5 star at 10^3 cm^-3 gives 1.15 pc, CLO
   <div>
     <p class="kicker">13 / 16 · fig. 8.1</p>
     <h2 class="h sm">Strömgren sphere</h2>
-    <p class="say">Q = (4π/3) r_s³ N_H² α_B, so r_s ∝ Q^(1/3) N_H^(−2/3).</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Inside, X = 1, hydrogen fully ionised</span></li><li data-step="2"><i>2</i><span>B0 V, 30 000 K. Edge at 0.11 pc</span></li><li data-step="3"><i>3</i><span>O5 V, 42 000 K. Edge at 0.74 pc</span></li></ol>
+    <p class="say">$Q = \tfrac{4\pi}{3}\,r_s^3\,N_H^2\,\alpha_B$, so $r_s \propto Q^{1/3}\,N_H^{-2/3}$</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Inside, $X = 1$, hydrogen fully ionised</span></li><li data-step="2"><i>2</i><span>B0 V, 30 000 K. Edge at 0.11 pc</span></li><li data-step="3"><i>3</i><span>O5 V, 42 000 K. Edge at 0.74 pc</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Ionisation structure around a white dwarf" data-time="15:40-16:50" data-notes="This is the central star of a planetary nebula, a white dwarf at 120 000 K. Point 1, the star emits many photons above 54.4 eV, so near the star helium is doubly ionised, out to about 0.10 pc. Point 2, from 0.10 to 0.18 pc helium is singly ionised. Point 3, at 0.18 pc both the H+ and He+ zones end. For a B0 star at 30 000 K the He+ zone is much smaller than the H+ zone, and above about 40 000 K the two coincide. The heavy elements follow the same order. O++ is in the inner zone, O+, N+ and S+ in the outer zone, O0 and N0 in the thin transition zone at the edge. This is why He II 4686 is strong in planetary nebulae and absent in normal H II regions, and why the [O III] and [N II] temperatures refer to different parts of the nebula.
@@ -224,8 +225,8 @@ If he asks. [O I] is weak in H II regions because it comes only from the thin tr
   <div>
     <p class="kicker">14 / 16 · fig. 8.6</p>
     <h2 class="h sm">Ionisation structure around a white dwarf</h2>
-    <p class="say">Central star at 120 000 K, 0.1 R☉, N_H = 10³ cm⁻³.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Below 0.10 pc, helium is He⁺⁺ (photons above 54.4 eV)</span></li><li data-step="2"><i>2</i><span>0.10 to 0.18 pc, helium is He⁺</span></li><li data-step="3"><i>3</i><span>At 0.18 pc, H⁺ and He⁺ end together</span></li></ol>
+    <p class="say">Central star at $120\,000\,\mathrm{K}$, $0.1\,R_\odot$, $N_H = 10^3\,\mathrm{cm^{-3}}$.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Below $0.10\,\mathrm{pc}$, helium is $\mathrm{He^{++}}$ (photons above $54.4\,\mathrm{eV}$)</span></li><li data-step="2"><i>2</i><span>$0.10$ to $0.18\,\mathrm{pc}$, helium is $\mathrm{He^{+}}$</span></li><li data-step="3"><i>3</i><span>At $0.18\,\mathrm{pc}$, $\mathrm{H^{+}}$ and $\mathrm{He^{+}}$ end together</span></li></ol>
   </div>
 </section>
 <section class="slide fig-layout" data-title="Heating and cooling of an H II region" data-time="16:50-18:10" data-notes="Heating and cooling rates per N_p N_e against T_e. Point 1, heating comes from photoionisation. Each photoelectron carries a mean energy set by the shape of the stellar spectrum, of order k T star. Recombination removes slow electrons, and the net heating decreases slowly with T_e. Point 2, cooling comes mostly from collisional excitation of O+, O++, N+ and S+, followed by the escape of the forbidden-line photon. Its rate contains exp(-delta E / k T_e), so it rises steeply. The curve for N_e = 10^3 lies below the one for 10^2 because collisional de-excitation returns part of the energy to the gas. Free-free cooling, Lambda ff, is much weaker. Point 3, the equilibrium temperature is where the heating and cooling curves cross, near 10^4 K. With fewer metals the cooling is weaker and the equilibrium temperature is higher, so T_e from [O III] is correlated with metallicity.
@@ -235,15 +236,15 @@ If he asks. If the star switches off, the gas cools and recombines on the coolin
   <div>
     <p class="kicker">15 / 16 · fig. 9.1</p>
     <h2 class="h sm">Heating and cooling of an H II region</h2>
-    <p class="say">The equilibrium T_e is where heating equals cooling, near 10 000 K.</p>
-    <ol class="pts"><li data-step="1"><i>1</i><span>Heating Γ_ph by photoelectrons, falls slowly with T_e</span></li><li data-step="2"><i>2</i><span>Cooling Λ_coll by forbidden lines, rises steeply</span></li><li data-step="3"><i>3</i><span>The curves cross near 10 000 K</span></li></ol>
+    <p class="say">The equilibrium $T_e$ is where heating equals cooling, near $10\,000\,\mathrm{K}$.</p>
+    <ol class="pts"><li data-step="1"><i>1</i><span>Heating $\Gamma_\mathrm{ph}$ by photoelectrons, falls slowly with $T_e$</span></li><li data-step="2"><i>2</i><span>Cooling $\Lambda_\mathrm{coll}$ by forbidden lines, rises steeply</span></li><li data-step="3"><i>3</i><span>The curves cross near 10 000 K</span></li></ol>
   </div>
 </section>
 <section class="slide" data-title="Summary" data-time="18:10-19:00" data-notes="In summary. Line strengths of H, He and Ca give the spectral type and temperature of a star. The equivalent width gives abundances and the rotational profile gives v sin i. In nebulae, [O III] and the optically thick radio continuum give T_e, [S II] and the thin radio continuum give N_e. The Strömgren radius relates the ionising photons of the star to the density, the ionisation zones say which line comes from which part of the nebula, and the heating and cooling balance relates T_e to metallicity. Thank you. I can also go into the Balmer decrement and extinction, the recombination continua, or the curve of growth.">
   <div>
     <p class="kicker">16 / 16</p>
     <h2 class="h">Summary</h2>
-    <table><thead><tr><th>Quantity</th><th>From</th><th>Figure</th></tr></thead><tbody><tr><td><b>Spectral type, T</b></td><td>H, He, Ca line strengths</td><td>2.4, 2.16</td></tr><tr><td><b>Abundances</b></td><td>equivalent width</td><td>4.2</td></tr><tr><td><b>v sin i</b></td><td>rotational profile</td><td>4.3, 4.4</td></tr><tr><td><b>T_e</b></td><td>[O III], radio thick side</td><td>5.7, 6.4</td></tr><tr><td><b>N_e</b></td><td>[S II], radio thin side</td><td>5.10, 6.4</td></tr><tr><td><b>Ionising photons</b></td><td>Strömgren radius, zones</td><td>8.1, 8.6</td></tr><tr><td><b>Metallicity</b></td><td>heating and cooling</td><td>9.1</td></tr></tbody></table>
+    <table><thead><tr><th>Quantity</th><th>From</th><th>Figure</th></tr></thead><tbody><tr><td><b>Spectral type, $T$</b></td><td>H, He, Ca line strengths</td><td>2.4, 2.16</td></tr><tr><td><b>Abundances</b></td><td>equivalent width</td><td>4.2</td></tr><tr><td><b>$v \sin i$</b></td><td>rotational profile</td><td>4.3, 4.4</td></tr><tr><td><b>$T_e$</b></td><td>[O III], radio thick side</td><td>5.7, 6.4</td></tr><tr><td><b>$N_e$</b></td><td>[S II], radio thin side</td><td>5.10, 6.4</td></tr><tr><td><b>Ionising photons</b></td><td>Strömgren radius, zones</td><td>8.1, 8.6</td></tr><tr><td><b>Metallicity</b></td><td>heating and cooling</td><td>9.1</td></tr></tbody></table>
   </div>
 </section>
 <nav class="nav" aria-label="slides">
@@ -265,6 +266,9 @@ If he asks. If the star switches off, the gas cools and recombines on the coolin
   <div class="p-notes" id="pNotes"></div>
   <div><p class="p-next" id="pNext"></p><div class="p-btns"><button type="button" id="pPrev">← back</button><button type="button" id="pGo">next →</button><button type="button" id="pReset">reset clock</button><button type="button" id="pClose">close presenter</button></div></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.getElementById("deck"), { delimiters: [{ left: "$", right: "$", display: false }], throwOnError: false });</script>
 <script>
 {
 "use strict";
