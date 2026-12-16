@@ -67,7 +67,8 @@ kbd { font:400 .75rem var(--mono); border:1px solid var(--blue-line); border-rad
   <h1>Spectroscopy</h1>
   <a class="home" href="/">yourastro.space</a>
   <nav aria-label="Sections">
-    <button data-tab="talk" aria-pressed="true">Talk</button>
+    <button data-tab="slides" aria-pressed="true">Slides</button>
+    <button data-tab="talk" aria-pressed="false">Talk</button>
     <button data-tab="recall" aria-pressed="false">Recall</button>
     <button data-tab="blocks" aria-pressed="false">Blocks</button>
     <button data-tab="derivs" aria-pressed="false">Derivations</button>
@@ -76,7 +77,16 @@ kbd { font:400 .75rem var(--mono); border:1px solid var(--blue-line); border-rad
 </header>
 
 <main>
-  <div id="talk">
+  <div id="slides">
+    <div class="row">
+      <a href="spectro_talk_20min.pptx" download><button class="primary">Download PowerPoint (.pptx)</button></a>
+      <a href="spectro_talk_20min.pdf" target="_blank" rel="noopener"><button>Open PDF</button></a>
+      <span class="hint">16 slides, about 19 minutes. The script is in the speaker notes of the .pptx and in the Talk tab.</span>
+    </div>
+    <iframe src="spectro_talk_20min.pdf" title="Spectroscopy talk slides" style="width:100%;aspect-ratio:16/10;border:1.5px solid var(--blue-line);border-radius:10px;background:var(--surface)"></iframe>
+  </div>
+
+  <div id="talk" hidden>
     <div class="row">
       <span class="clock" id="clock" aria-live="off">0:00</span>
       <button class="primary" id="go">Start</button>
@@ -229,7 +239,7 @@ document.addEventListener('keydown', e => {
 
 showSlide(0); build();
 const h = location.hash.slice(1).split('-')[0];
-if (['recall', 'blocks', 'derivs'].includes(h)) document.querySelector(`[data-tab=${h}]`).click();
+if (['talk', 'recall', 'blocks', 'derivs'].includes(h)) document.querySelector(`[data-tab=${h}]`).click();
 </script>
 </body>
 </html>
