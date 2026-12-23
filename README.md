@@ -2,21 +2,19 @@
  .    '                   .  "   '
             .  .  .                 '      '
     "`       .   .
-                                     '     '
-  .    '      _______________
-          ==c(___(o(______(_()
-                  \=\
-                   )=\
-                  //|\\
-                 //|| \\
-                // ||  \\
-               //  ||   \\
-              //         \\
+                                     '     '            .
+  .    '      ___________________________________
+          ==c(___(o(_your_BRAT_astrophysicist_(_()
+                            \=\
+                             )=\
+                            //|\\
+                           //|| \\
+                          // ||  \\
+                         //  ||   \\
+                        //         \\
 ```
 
 # Jessica Syafaq Muthmaina
-
-your BRAT astrophysicist
 
 <p>
 <a href="https://www.yourastro.space/"><img src="img/icons/website.svg" alt="Portfolio" title="Portfolio" height="26"></a>
