@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;400;600&family=Oswald:wght@200..700&family=Mona+Sans:wdth,wght@75..125,200..900&family=Inter+Tight:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/home.css?v=7">
-    <link rel="stylesheet" href="/nous.css?v=7">
+    <link rel="stylesheet" href="/nous.css?v=13">
 </head>
 <body>
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -67,6 +67,7 @@
         <section class="hero">
                 <p class="eyebrow" data-i18n="h.eye">M.Sc. astrophysics and cosmology · Università di Padova</p>
                 <h1>Jessica Syafaq Muthmaina</h1>
+                <p class="type"><span class="ghost" data-i18n="h.type">Help! I am an astrophysics student / Ketua PPI Italia / writer / data analyst / founder / speaker / musician / note keeper / quasar watcher / brat trapped inside the body of one very curious student from Garut!</span><span class="live" aria-hidden="true"></span></p>
                 <p class="lede" data-i18n="h.lede">I grew up in Garut, a small town in West Java, wanting to become an astrophysicist. Now I am in my second year of the master's in astrophysics and cosmology in Padova. I write essays, make videos, and keep my course notes free for anyone to read.</p>
                 <ul class="creds" aria-label="In short">
                     <li><a href="/PPIItalia/" data-i18n="h.c0">Ketua PPI Italia</a></li>
@@ -76,10 +77,11 @@
                     <li data-i18n="h.c4">Vice chair, PPI Triveneto</li>
                 </ul>
                 <div class="btns">
-                    <a class="btn btn-grey" href="/notes/" data-i18n="h.b2">my notes</a>
+                    <a class="btn btn-grey" href="/notes/" data-i18n="h.b2">read my notes</a>
                     <a class="btn" href="#work" data-i18n="h.b1">see my work</a>
                 </div>
-                <p class="bg-credit">Illustration made with AI for this site, then recoloured to blue.</p>
+                <p class="bg-credit">Figures supplied by Jes as visual references.</p>
+                <div class="figs" aria-hidden="true"><img src="img/ref/pulsar-map.jpg" alt=""><img src="img/ref/silhouettes.jpg" alt=""><img src="img/ref/halftone.jpg" alt=""></div>
         </section>
 
         <!-- dithered strip of my own photos, inside the frame -->
@@ -191,8 +193,13 @@
                 </div>
 
                 <div class="panel">
-                    <div class="panel-bar"><span>organising.txt</span><span>04</span></div>
+                    <div class="panel-bar"><span>organising.txt</span><span>05</span></div>
                     <ol class="roles">
+                        <li>
+                            <h3 data-i18n="o0.h"><a href="/PPIItalia/">Ketua PPI Italia</a></h3>
+                            <p class="meta" data-i18n="o0.m">Italy</p>
+                            <p data-i18n="o0.d">I chair PPI Italia, the Indonesian students' association in Italy. It has its own page, with more about what we do.</p>
+                        </li>
                         <li>
                             <h3 data-i18n="o4.h">Co-founder, <a href="https://www.instagram.com/ruang_postulat/">Ruang Postulat</a></h3>
                             <p class="meta" data-i18n="o4.m">since 2024</p>
@@ -552,6 +559,18 @@ document.querySelectorAll('.carousel').forEach(function (c) {
 (function(){var w=document.querySelector('.win');if(!w)return;document.documentElement.classList.add('win-anim');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){w.classList.add('in');return;}
 new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){w.classList.add('in');o.disconnect();}});},{threshold:.18}).observe(w);})();
+</script>
+<script id="typewriter">
+(function(){var g=document.querySelector('.type .ghost'),l=document.querySelector('.type .live');if(!g||!l)return;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,timer=null;
+function run(){clearTimeout(timer);var t=g.textContent,i=0;l.textContent='';
+if(reduce){l.textContent=t;return;}
+l.classList.add('typing');
+(function step(){i++;l.textContent=t.slice(0,i);
+if(i<t.length){var c=t.charAt(i-1);timer=setTimeout(step,c==='/'?260:c==='!'?0:28+Math.random()*34);}else{l.classList.remove('typing');}})();}
+run();
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(run,30);});});
+})();
 </script>
 </body>
 </html>

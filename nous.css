@@ -72,7 +72,7 @@ a:hover { color: var(--blue-deep); }
 .lede, .about-text p, .sub { color: var(--body); }
 
 /* banner and frame: full width electric blue strip, small flat button */
-.frame { border: 0; }
+.frame { border: 0; height: auto; min-height: 100svh; overflow: visible; }
 .announce { background: var(--nb); color: #fff; padding: 10px 16px; font-size: 13.5px; letter-spacing: .06em; }
 .announce:hover, .announce:focus-visible { background: #0000cc; color: #fff; }
 .announce-tag { border: 0; background: rgba(255,255,255,.18); padding: 4px 8px; font-size: 11px; }
@@ -140,22 +140,37 @@ footer { border-top-color: var(--nb); }
 .creds li a:hover { color: var(--blue-deep); }
 :root[data-theme="dark"] .creds li a { color: var(--blue); }
 
-/* hero: engraved collage in blue duotone, like hermesagent.com */
+/* hero: flat electric blue, big typed words, pulsar-map figure (after the Hermes and "Help! I am" posters) */
 .hero {
-    background:
-        linear-gradient(180deg, rgba(16,16,42,.78) 0, rgba(16,16,42,.55) 40%, rgba(0,0,242,.35) 75%, #0000f2 100%),
-        url('/img/bg/hero-engraving.jpg') 50% 30% / cover no-repeat,
-        #10102a;
-    padding-top: clamp(56px, 11vh, 120px); padding-bottom: clamp(56px, 11vh, 120px);
-    color: #f2f2f2;
+    position: relative; overflow: hidden; display: block; text-align: left; background: var(--nb); color: #f2f2f2;
+    padding: clamp(40px, 8vh, 88px) clamp(20px, 5vw, 72px) clamp(40px, 8vh, 80px);
 }
-.hero h1, .hero .lede, .hero .eyebrow, .hero .creds li { color: #f2f2f2; }
-.hero .creds li a { color: #f2f2f2; }
-.hero .creds li, .hero .creds li a { border-color: rgba(242,242,242,.5); }
-.hero .btn { background: #f2f2f2; color: #0000f2; border-color: #f2f2f2; }
-.hero .btn-grey { background: rgba(16,16,42,.55); color: #f2f2f2; border-color: rgba(242,242,242,.5); }
-.bg-credit { margin: 28px 0 0; font: 400 11px/1.4 var(--label); font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; color: rgba(242,242,242,.75); max-width: 70ch; }
-.bg-credit a { color: inherit; border-bottom: 1px solid currentColor; text-decoration: none; }
+:root[data-theme="dark"] .hero { background: #10102a; }
+.hero > * { position: relative; z-index: 1; }
+.hero h1, .hero .lede, .hero .eyebrow, .hero .creds li, .hero .creds li a { color: #f2f2f2; }
+.hero h1 { font-size: clamp(26px, 3.4vw, 46px); white-space: normal; margin: 0 0 clamp(18px, 3vh, 32px); text-transform: uppercase; }
+.hero .eyebrow { margin: 0 0 10px; opacity: .85; }
+.type { position: relative; margin: 0 0 clamp(24px, 4vh, 40px); max-width: 24em; font: 400 clamp(30px, 5.2vw, 72px)/1.12 var(--label); font-stretch: 75%; letter-spacing: -.01em; text-transform: none; }
+.type .ghost, .type .live { padding: .02em .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.type .ghost { color: transparent; }
+.type .live { position: absolute; left: 0; top: 0; color: #f2f2f2; }
+:root[data-theme="dark"] .type .live { background: var(--nb); }
+.type .live.typing::after { content: ''; display: inline-block; width: .5em; height: 1em; margin-left: .06em; vertical-align: -.12em; background: #f2f2f2; animation: caret .8s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.hero .lede { max-width: 52ch; font-size: clamp(15px, 1.5vw, 18px); opacity: .9; margin: 0 0 18px; }
+.hero .creds { justify-content: flex-start; margin: 0 0 24px; }
+.hero .creds li, .hero .creds li a { border-color: rgba(242,242,242,.55); }
+.hero .btns { justify-content: flex-start; gap: 6px 28px; }
+/* CLICK links, like the plain blue underlined type poster */
+.hero .btn, .hero .btn-grey { background: none; border: 0; padding: 0; color: #f2f2f2; font: 400 clamp(22px, 2.4vw, 30px)/1.25 "Times New Roman", Times, serif; font-stretch: 100%; letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 4px; }
+.hero .btn::before { content: 'CLICK to\00a0'; }
+.hero .btn:hover { opacity: .75; }
+:root[lang="id"] .hero .btn::before { content: 'KLIK untuk\00a0'; }
+:root[lang="it"] .hero .btn::before { content: 'CLICCA per\00a0'; }
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; width: 100%; margin-top: 56px; position: relative; z-index: 1; }
+.figs img { width: 100%; height: clamp(120px, 18vw, 260px); object-fit: cover; display: block; }
+.bg-credit { margin: 28px 0 0; font: 400 11px/1.4 var(--label); font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; color: rgba(242,242,242,.7); }
+@media (max-width: 640px) { .figs img { height: 90px; } .hero .btns { flex-direction: column; } }
 
 /* notes as a desktop window */
 .win { border: 2px solid var(--nb); background: var(--panel, #fff); margin: 28px 0; box-shadow: 0 0 0 1px var(--nb); }
@@ -190,3 +205,13 @@ footer { border-top-color: var(--nb); }
     .cindex a { transition: background .25s ease, padding-left .25s ease; }
     .cindex a:hover { padding-left: 6px; }
 }
+
+.win-body { background: var(--nb); }
+:root[data-theme="dark"] .win-body { background: #10102a; }
+.win-body .panel { border-color: rgba(242,242,242,.4); }
+.win-body .panel-bar, .win-body .ci-n, .win-body .ci-t small, .win-body .ci-go { color: #f2f2f2; }
+.win-body .cindex li { border-color: rgba(242,242,242,.3); }
+.win-bar { background: #f2f2f2; color: #0000f2; border-bottom-color: var(--nb); }
+.win-tab { background: #0000f2; color: #f2f2f2; }
+.win-url { background: #fff; color: #0000f2; }
+:root[data-theme="dark"] .win-bar { background: #161636; color: #f2f2f2; }
