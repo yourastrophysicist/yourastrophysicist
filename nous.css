@@ -240,3 +240,48 @@ footer { border-top-color: var(--nb); }
 /* typed words sit straight on the field, no boxes */
 .type .live, :root[data-theme="dark"] .type .live { background: none; }
 .strip figcaption { padding: 10px clamp(16px, 5vw, 72px) 14px; color: #f2f2f2; }
+
+/* blue blocks: work, notes and terminal are full-width #0000f2 in light and dark, with the same light text */
+#work, #notes, #terminal { --blue: #f2f2f2; --blue-line: rgba(242,242,242,.4); --blue-soft: rgba(255,255,255,.1); --panel: transparent; --surface: transparent; --body: #f2f2f2; --link: #fff; --grey-btn: rgba(255,255,255,.16); --grey-btn-hover: rgba(255,255,255,.28);
+    position: relative; margin-top: 96px; padding: 88px 0 96px; color: #f2f2f2; background: #0000f2; box-shadow: 0 0 0 100vmax #0000f2; clip-path: inset(0 -100vmax); }
+#work { margin-top: 0; }
+#work + section, #notes + section, #terminal + section { margin-top: 0; }
+#work h2, #notes h2, #terminal h2, #work .sub, #notes .sub, #work .eyebrow, #notes .eyebrow, #terminal .eyebrow, #terminal .sub { color: #f2f2f2; }
+#work a, #notes a:not(.btn), #terminal a:not(.btn) { color: #fff; }
+#work .btn, #notes .btn, #terminal .btn { background: #f2f2f2; color: #0000f2; }
+#work .btn:hover, #notes .btn:hover, #terminal .btn:hover { background: #fff; color: #0000f2; }
+#work .panel, #work .panel-bar, #notes .panel, #notes .panel-bar { background: transparent; border-color: rgba(242,242,242,.4); color: #f2f2f2; }
+
+/* desktop browser window: a real screenshot of the notes site */
+#notes .win { margin: 36px 0 0; border: 0; background: #f2f2f2; box-shadow: 0 30px 80px rgba(0,0,40,.55), 0 0 0 1px rgba(255,255,255,.35); border-radius: 12px; overflow: hidden; }
+#notes .win-bar { background: #e4e4ef; color: #333; border-bottom: 1px solid #c9c9dc; padding: 10px 16px; }
+#notes .win-tab { background: #f2f2f2; color: #10102a; border-radius: 8px 8px 0 0; }
+#notes .win-url { background: #fff; color: #1a1ab8; border-radius: 999px; text-decoration: none; padding: 5px 16px; }
+.win-shot { display: block; background: #10102a; line-height: 0; }
+.win-shot img { width: 100%; height: auto; display: block; }
+#notes .win-body { margin-top: 40px; padding: 0; background: transparent; }
+#notes .win-body .panel { border-color: rgba(242,242,242,.4); }
+
+/* notes, round two: a bigger window that lifts on hover, and the ten courses as tiles */
+#notes .win { margin-top: 44px; transition: transform .5s ease, box-shadow .5s ease; }
+@media (min-width: 900px) { #notes .win { width: min(1240px, calc(100vw - 80px)); margin-left: 50%; transform: translateX(-50%); } #notes .win:hover { transform: translateX(-50%) translateY(-6px); box-shadow: 0 40px 100px rgba(0,0,40,.65), 0 0 0 1px rgba(255,255,255,.5); } }
+#notes .win-body .courses { display: block; }
+#notes .win-body .panel { border: 0; margin-top: 28px; }
+#notes .win-body .panel-bar { border: 0; padding: 0 0 10px; font-size: 13px; letter-spacing: .12em; }
+#notes .win-body .cindex { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+#notes .win-body .cindex li { border: 1px solid rgba(242,242,242,.45) !important; }
+#notes .win-body .cindex a { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 168px; padding: 14px; position: relative; border: 0; color: #f2f2f2; }
+#notes .win-body .ci-n { font-size: 34px; }
+#notes .win-body .ci-t strong { font-size: 17px; line-height: 1.12; }
+#notes .win-body .ci-go { position: absolute; top: 12px; right: 12px; }
+#notes .win-body .cindex a:hover { background: #f2f2f2 !important; color: #0000f2; }
+#notes .win-body .cindex a:hover .ci-n, #notes .win-body .cindex a:hover .ci-t small, #notes .win-body .cindex a:hover .ci-t strong, #notes .win-body .cindex a:hover .ci-go { color: #0000f2; }
+@media (max-width: 1100px) { #notes .win-body .cindex { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { #notes .win-body .cindex { grid-template-columns: 1fr 1fr; } #notes .win-body .cindex a { min-height: 150px; } #notes .win-body .ci-t strong { font-size: 15px; } }
+#notes a.win-url { color: #1a1ab8; }
+#notes .win-body .cindex a, #notes .win-body .panel-bar { text-align: left; }
+#notes .win-body .panel, #notes .win-body .courses .panel { border: 0 !important; }
+#notes .win-body .panel-bar { border: 0 !important; }
+#notes .win-body .cindex a { align-items: stretch; }
+#notes .win-body .cindex a .ci-t { margin-top: auto; }
+#notes .win-body .panel, #notes .win-body .panel-bar { box-shadow: none !important; }
