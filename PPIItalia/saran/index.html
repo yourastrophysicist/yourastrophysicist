@@ -164,7 +164,7 @@
         <header class="top">
             <nav class="nav-l" aria-label="Pages">
                 <a href="/" data-t="home">beranda</a>
-                <a href="/PPIItalia/">PPI Italia</a>
+                <a href="https://www.studentiindonesiani.it/" rel="noopener">PPI Italia</a>
                 <a href="/notes/" data-t="notes">catatan</a>
             </nav>
             <a class="mark" href="/" aria-label="yourastro.space, home"><span>your</span><span>astro</span></a>
@@ -275,7 +275,7 @@
         <div class="foot-row">
             <a class="mark" href="/" aria-label="yourastro.space, home"><span>your</span><span>astro</span></a>
             <nav aria-label="Footer">
-                <a href="/" data-t="home">beranda</a><a href="/PPIItalia/">PPI Italia</a><a href="/notes/" data-t="notes">catatan</a><a href="#top" data-t="top">ke atas</a>
+                <a href="/" data-t="home">beranda</a><a href="https://www.studentiindonesiani.it/" rel="noopener">PPI Italia</a><a href="/notes/" data-t="notes">catatan</a><a href="#top" data-t="top">ke atas</a>
             </nav>
             <ul class="icons" aria-label="Elsewhere">
                 <li><a href="https://www.instagram.com/your.astrophysicist/" aria-label="Instagram" title="Instagram" style="--icon: url(/img/icons/instagram.svg)"></a></li>
@@ -442,7 +442,7 @@ var LANG = 'id';
     var KEY = 'yas-lang', root = document.documentElement, buttons = document.querySelectorAll('.lang button');
     var list = document.querySelector('.cmdk-list'), input = document.getElementById('cmdk-input');
     function palette(lang) {
-        var u = UI[lang], rows = [[u.b0, '#tulis'], [u.b1, '#daftar'], [u.b2, '#syarat'], ['PPI Italia', '/PPIItalia/'], ['yourastro.space', '/'], ['Your AstroNotes', '/notes/']];
+        var u = UI[lang], rows = [[u.b0, '#tulis'], [u.b1, '#daftar'], [u.b2, '#syarat'], ['PPI Italia', 'https://www.studentiindonesiani.it/'], ['yourastro.space', '/'], ['Your AstroNotes', '/notes/']];
         list.innerHTML = rows.map(function (r) { return '<li><a href="' + r[1] + '"><span>' + r[0] + '</span><small>' + r[1] + '</small></a></li>'; }).join('');
     }
     function apply(lang) {

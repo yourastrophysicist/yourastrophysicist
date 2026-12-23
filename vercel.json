@@ -92,39 +92,44 @@
       "permanent": true
     },
     {
+      "source": "/PPIItalia/",
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
+    },
+    {
       "source": "/PPIItalia",
-      "destination": "/PPIItalia/",
-      "permanent": true
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
     },
     {
       "source": "/ppiitalia",
-      "destination": "/PPIItalia/",
-      "permanent": true
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
     },
     {
       "source": "/ppiitalia/",
-      "destination": "/PPIItalia/",
-      "permanent": true
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
     },
     {
       "source": "/PPIitalia",
-      "destination": "/PPIItalia/",
-      "permanent": true
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
     },
     {
       "source": "/PPIitalia/",
-      "destination": "/PPIItalia/",
-      "permanent": true
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
     },
     {
       "source": "/ppi-italia",
-      "destination": "/PPIItalia/",
-      "permanent": true
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
     },
     {
       "source": "/ppi",
-      "destination": "/PPIItalia/",
-      "permanent": true
+      "destination": "https://www.studentiindonesiani.it/",
+      "permanent": false
     },
     {
       "source": "/spectroscopy",
