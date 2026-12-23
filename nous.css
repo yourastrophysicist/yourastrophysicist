@@ -1,7 +1,7 @@
 /* yourastro.space in the look of nousresearch.com and hermesagent.com, light and dark.
    Loaded after home.css. Electric blue #0000f2 frame (5px) and banner, flat square buttons,
    Oswald light capitals for headings, Mona Sans Condensed capitals for nav and labels,
-   a blue dithered halftone strip under the hero. No photos, no blur, no rounded corners.
+   the Carina Nebula behind the hero, her dithered photo strip, and the notes in a desktop window.
    Light: stage #f2f2f2, all type and lines in blue. Dark: stage #10102a, cards #161636. */
 
 :root {
@@ -93,19 +93,10 @@ a:hover { color: var(--blue-deep); }
 .btn-grey:hover { background: var(--grey-btn-hover); color: var(--blue); }
 .btns { gap: 8px; }
 
-/* blue dithered halftone strip under the hero, in CSS (no photos) */
+/* hero strip: her own dithered observatory photos, flat and square */
 .strip { flex: none; padding: 0; margin: auto 0 0; }
-.strip-row {
-    display: block; height: clamp(110px, 20vh, 220px); box-shadow: none;
-    background:
-        radial-gradient(circle, rgba(170,176,255,.95) 0 1.1px, transparent 1.6px) 0 0 / 7px 7px,
-        radial-gradient(ellipse 60% 90% at 50% 120%, rgba(170,176,255,.55), transparent 70%),
-        var(--nb);
-    -webkit-mask: linear-gradient(180deg, transparent 0, #000 35%);
-    mask: linear-gradient(180deg, transparent 0, #000 35%);
-}
-.strip-row img { display: none; }
-.strip figcaption { display: none; }
+.strip-row { height: clamp(110px, 20vh, 220px); flex: none; box-shadow: none; background: var(--nb); }
+.strip figcaption { padding: 8px 0 0; }
 
 /* cards and lines */
 .panel, .pubs li, .values { background: var(--panel); box-shadow: 0 0 0 1px var(--blue-line); }
@@ -143,8 +134,45 @@ footer { border-top-color: var(--nb); }
 @media (max-width: 640px) {
     .hero h1 { white-space: normal; font-size: clamp(44px, 15vw, 72px); }
     .top nav a { font-size: 15px; }
-    .strip-row { height: 90px; }
+    .strip-row { height: 110px; }
 }
 .creds li a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
 .creds li a:hover { color: var(--blue-deep); }
 :root[data-theme="dark"] .creds li a { color: var(--blue); }
+
+/* hero: Carina Nebula as the stage, like hermesagent.com */
+.hero {
+    background:
+        linear-gradient(180deg, #10102a 0, rgba(16,16,42,.55) 30%, rgba(0,0,242,.25) 70%, #0000f2 100%),
+        url('/img/bg/carina-nebula.jpg') 50% 40% / cover no-repeat,
+        #10102a;
+    padding-top: clamp(56px, 11vh, 120px); padding-bottom: clamp(56px, 11vh, 120px);
+    color: #f2f2f2;
+}
+.hero h1, .hero .lede, .hero .eyebrow, .hero .creds li { color: #f2f2f2; }
+.hero .creds li a { color: #f2f2f2; }
+.hero .creds li, .hero .creds li a { border-color: rgba(242,242,242,.5); }
+.hero .btn { background: #f2f2f2; color: #0000f2; border-color: #f2f2f2; }
+.hero .btn-grey { background: rgba(16,16,42,.55); color: #f2f2f2; border-color: rgba(242,242,242,.5); }
+.bg-credit { margin: 28px 0 0; font: 400 11px/1.4 var(--label); font-stretch: 75%; letter-spacing: .06em; text-transform: uppercase; color: rgba(242,242,242,.75); max-width: 70ch; }
+.bg-credit a { color: inherit; border-bottom: 1px solid currentColor; text-decoration: none; }
+
+/* notes as a desktop window */
+.win { border: 2px solid var(--nb); background: var(--panel, #fff); margin: 28px 0; box-shadow: 0 0 0 1px var(--nb); }
+.win-bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #10102a; color: #f2f2f2; border-bottom: 2px solid var(--nb); font: 500 12px var(--label); font-stretch: 75%; letter-spacing: .1em; text-transform: uppercase; }
+.win-dots { display: inline-flex; gap: 6px; }
+.win-dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; display: block; }
+.win-dots i:nth-child(2) { background: #febc2e; }
+.win-dots i:nth-child(3) { background: #28c840; }
+.win-tab { padding: 4px 12px; background: #161636; }
+.win-url { margin-left: auto; flex: 1 1 auto; max-width: 340px; padding: 4px 12px; background: #161636; color: #aab0ff; text-transform: none; letter-spacing: .04em; }
+.win-body { padding: 24px; background: linear-gradient(180deg, #161636, #10102a); color: #f2f2f2; }
+.win-body .panel { background: transparent; border-color: rgba(170,176,255,.35); }
+.win-body .panel-bar, .win-body .ci-n, .win-body .ci-t small, .win-body .ci-go { color: #aab0ff; }
+.win-body .ci-t strong, .win-body .cindex a { color: #f2f2f2; }
+.win-body .courses { margin: 0; }
+@media (max-width: 640px) { .win-url, .win-tab { display: none; } .win-body { padding: 12px; } }
+.win-body .panel, .win-body .panel-bar, .win-body .cindex, .win-body .cindex li, .win-body .cindex a { background: transparent !important; }
+.win-body .panel-bar { border-color: rgba(170,176,255,.35); }
+.win-body .cindex li { border-color: rgba(170,176,255,.25); }
+.win-body .cindex a:hover { background: rgba(170,176,255,.12) !important; }
