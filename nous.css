@@ -1,0 +1,150 @@
+/* yourastro.space in the look of nousresearch.com and hermesagent.com, light and dark.
+   Loaded after home.css. Electric blue #0000f2 frame (5px) and banner, flat square buttons,
+   Oswald light capitals for headings, Mona Sans Condensed capitals for nav and labels,
+   a blue dithered halftone strip under the hero. No photos, no blur, no rounded corners.
+   Light: stage #f2f2f2, all type and lines in blue. Dark: stage #10102a, cards #161636. */
+
+:root {
+    --nb: #0000f2;
+    --bg: #f2f2f2;
+    --panel: #f2f2f2;
+    --surface: #ffffff;
+    --blue: #0000f2;
+    --blue-deep: #000099;
+    --blue-soft: rgba(0, 0, 242, .07);
+    --blue-line: rgba(0, 0, 242, .26);
+    --grey-btn: rgba(0, 0, 242, .08);
+    --grey-btn-hover: rgba(0, 0, 242, .16);
+    --body: #1a1ab8;
+    --link: #0000f2;
+    --display: 'Oswald', 'Arial Narrow', sans-serif;
+    --label: 'Mona Sans', 'Inter Tight', 'Arial Narrow', sans-serif;
+    background: var(--nb);
+}
+:root[data-theme="dark"] {
+    --bg: #10102a;
+    --panel: #161636;
+    --surface: #161636;
+    --blue: #f2f2f2;
+    --blue-deep: #ffffff;
+    --blue-soft: rgba(242, 242, 242, .06);
+    --blue-line: rgba(242, 242, 242, .14);
+    --grey-btn: rgba(242, 242, 242, .10);
+    --grey-btn-hover: rgba(242, 242, 242, .18);
+    --body: #f2f2f2;
+    --link: #aab0ff;
+    color-scheme: dark;
+}
+
+/* electric blue frame around the window */
+:root::after { content: ''; position: fixed; inset: 0; border: 5px solid var(--nb); pointer-events: none; z-index: 10000; }
+body { color: var(--body); }
+a { color: var(--link); }
+a:hover { color: var(--blue-deep); }
+:root[data-theme="dark"] a:hover { color: #fff; }
+::selection { background: var(--nb); color: #fff; }
+:focus-visible { outline-color: var(--nb); }
+:root[data-theme="dark"] :focus-visible { outline-color: #aab0ff; }
+
+/* labels: Mona Sans Condensed, capitals, wide tracking */
+.eyebrow, .meta, .btn, .announce, .announce-tag, .top nav a, footer nav a, .lang button, .cmd-text, .cmd-keys, kbd,
+.creds li, .strip figcaption, .panel-bar, .spec dt, .spec-motto, .quotes figcaption, .ci-t small, .ci-go,
+.tenets cite, .tenets li::before, .term-bar, .term-status, .ticker, footer > p, .car-cap, .cmdk-esc, .cmdk-list small, .cmdk-label, .values dt {
+    font-family: var(--label); font-stretch: 75%; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+}
+.eyebrow, .meta, .creds li, .strip figcaption, .panel-bar, .spec dt, .spec-motto, .quotes figcaption, .ci-t small,
+.tenets cite, .tenets li::before, .term-status, .car-cap, footer > p { font-size: 13.5px; }
+.top nav a, footer nav a { font-size: 17px; letter-spacing: .1em; font-weight: 500; }
+.top nav a, footer nav a, .panel-bar a, .cindex a, .term-full, .cmdk-list a, .icons a, .mark { color: var(--blue); }
+.top nav a:hover, footer nav a:hover, .panel-bar a:hover { text-decoration: underline; color: var(--blue); }
+.cmdk-list small { text-transform: uppercase; }
+
+/* headings: Oswald light, capitals, huge */
+.giant, .hero h1, .mid, .small-head, .roles h3, .ci-t strong, .faq summary, .values dt, .cmdk-list a {
+    font-family: var(--display); text-transform: uppercase; color: var(--blue);
+}
+.giant { font-weight: 300; font-size: clamp(64px, 13vw, 190px); line-height: .92; letter-spacing: 0; }
+.mid { font-weight: 300; letter-spacing: 0; }
+.hero h1 { font-weight: 300; font-size: clamp(40px, 8.4vw, 140px); line-height: .95; letter-spacing: 0; white-space: nowrap; }
+.small-head, .roles h3, .ci-t strong, .faq summary { font-weight: 400; letter-spacing: .01em; }
+.values dt { font-weight: 300; font-size: 40px; letter-spacing: 0; }
+.ci-n { font-family: var(--display); font-weight: 300; }
+.lede, .about-text p, .sub { color: var(--body); }
+
+/* banner and frame: full width electric blue strip, small flat button */
+.frame { border: 0; }
+.announce { background: var(--nb); color: #fff; padding: 10px 16px; font-size: 13.5px; letter-spacing: .06em; }
+.announce:hover, .announce:focus-visible { background: #0000cc; color: #fff; }
+.announce-tag { border: 0; background: rgba(255,255,255,.18); padding: 4px 8px; font-size: 11px; }
+.announce-text { font-weight: 500; }
+.announce-go { background: rgba(255,255,255,.14); padding: 5px 10px; opacity: 1; font-size: 12px; }
+.announce:hover .announce-go { background: rgba(255,255,255,.26); text-decoration: none; }
+.top { padding-top: 26px; }
+
+/* hero: small bold label above the title */
+.hero .eyebrow { font: 700 12px/1.4 var(--label); font-stretch: 100%; letter-spacing: .02em; text-transform: uppercase; color: var(--blue); }
+.hero .eyebrow::before, .hero .eyebrow::after { content: ''; }
+.frame > .sky { display: none; }
+
+/* flat square buttons: translucent grey, and one solid blue */
+.btn { background: var(--nb); color: #fff; font-size: 15px; font-weight: 500; letter-spacing: .1em; min-height: 46px; padding: 0 20px; border-radius: 0; }
+.btn:hover { background: #0000cc; color: #fff; }
+.btn-grey { background: var(--grey-btn); color: var(--blue); }
+.btn-grey:hover { background: var(--grey-btn-hover); color: var(--blue); }
+.btns { gap: 8px; }
+
+/* blue dithered halftone strip under the hero, in CSS (no photos) */
+.strip { flex: none; padding: 0; margin: auto 0 0; }
+.strip-row {
+    display: block; height: clamp(110px, 20vh, 220px); box-shadow: none;
+    background:
+        radial-gradient(circle, rgba(170,176,255,.95) 0 1.1px, transparent 1.6px) 0 0 / 7px 7px,
+        radial-gradient(ellipse 60% 90% at 50% 120%, rgba(170,176,255,.55), transparent 70%),
+        var(--nb);
+    -webkit-mask: linear-gradient(180deg, transparent 0, #000 35%);
+    mask: linear-gradient(180deg, transparent 0, #000 35%);
+}
+.strip-row img { display: none; }
+.strip figcaption { display: none; }
+
+/* cards and lines */
+.panel, .pubs li, .values { background: var(--panel); box-shadow: 0 0 0 1px var(--blue-line); }
+:root:not([data-theme="dark"]) .panel, :root:not([data-theme="dark"]) .pubs li, :root:not([data-theme="dark"]) .values { background: #f7f7f7; }
+.cmdbar { background: var(--surface); border-radius: 0; }
+.ci-n { color: var(--blue); }
+:root[data-theme="dark"] .ci-n, :root[data-theme="dark"] .tenets li::before { color: #aab0ff; }
+.cindex a:hover, .cindex a:focus-visible, .cmdk-list a:hover, .cmdk-list a.on { background: var(--nb); color: #fff; }
+.cindex a:hover .ci-n, .cindex a:hover .ci-t small { color: #fff; }
+.car-btn:hover { background: var(--nb); color: #fff; }
+.lang button[aria-pressed="true"] { background: var(--nb); color: #fff; }
+.lang { border-color: var(--blue-line); }
+.theme-toggle { border-color: var(--blue-line); }
+.mark { border-color: var(--blue); }
+.mark span + span { border-color: var(--blue); }
+.mark:hover { background: var(--nb); color: #fff; }
+.mark:hover span + span { border-color: #fff; }
+.icons a { background: var(--grey-btn); }
+.icons a:hover { background: var(--nb); }
+.icons a:hover::after { background: #fff; }
+
+/* terminal window and footer stay electric blue */
+.term { border-color: var(--nb); }
+.term-bar { background: var(--nb); color: #fff; font-size: 13px; }
+.term-full { color: #fff; border-color: #fff; }
+.term-full:hover { background: #fff; color: var(--nb); }
+footer { border-top-color: var(--nb); }
+
+/* dark: my own photos on a card, not a blue screen */
+:root[data-theme="dark"] .duo { background: var(--panel); }
+:root[data-theme="dark"] .duo img { mix-blend-mode: normal; filter: grayscale(1) contrast(1.05) brightness(.9); }
+:root[data-theme="dark"] .duo:hover img, :root[data-theme="dark"] .duo:focus-within img { filter: none; }
+:root[data-theme="dark"] .quotes figure, :root[data-theme="dark"] .roles li { border-color: var(--blue-line); }
+
+@media (max-width: 640px) {
+    .hero h1 { white-space: normal; font-size: clamp(44px, 15vw, 72px); }
+    .top nav a { font-size: 15px; }
+    .strip-row { height: 90px; }
+}
+.creds li a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; }
+.creds li a:hover { color: var(--blue-deep); }
+:root[data-theme="dark"] .creds li a { color: var(--blue); }

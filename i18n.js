@@ -19,6 +19,7 @@
         'n.faq': 'tanya jawab',
 
         'h.lede': 'Saya tumbuh di Garut, kota kecil di Jawa Barat, dengan mimpi menjadi astrofisikawan. Sekarang saya menjalani tahun kedua S2 astrofisika dan kosmologi di Padova. Saya menulis esai, membuat video, dan membuka catatan kuliah saya untuk siapa saja.',
+        'h.c0': 'Ketua PPI Italia',
         'h.c1': 'Riset VLBI yang sudah terbit',
         'h.c2': 'Pembicara DevFest Milano 2026',
         'h.c3': 'Pendiri Sadar Setara',
@@ -201,6 +202,7 @@
 
         'h.eye': 'Laurea magistrale in astrofisica e cosmologia · Università di Padova',
         'h.lede': 'Sono cresciuta a Garut, una piccola città di Giava Occidentale, sognando di diventare astrofisica. Ora sono al secondo anno della magistrale in astrofisica e cosmologia a Padova. Scrivo saggi, faccio video e lascio i miei appunti dei corsi aperti a chiunque.',
+        'h.c0': 'Ketua PPI Italia',
         'h.c1': 'Ricerca VLBI pubblicata',
         'h.c2': 'Speaker, DevFest Milano 2026',
         'h.c3': 'Fondatrice di Sadar Setara',
