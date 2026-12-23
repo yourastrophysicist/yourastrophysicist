@@ -282,3 +282,7 @@ footer { border-top-color: var(--nb); }
 /* the name lives in About now */
 .about-name { margin: 0 0 14px; font: 400 clamp(20px, 2.4vw, 30px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; color: var(--blue); }
 :root[data-theme="dark"] .about-name { color: #aab0ff; }
+.win-shot { background: #f2f2f2; }
+
+/* nav band: the same flat blue as the new song announcement, in light and dark */
+.frame .top { background: var(--nb); padding-top: 18px; padding-bottom: 18px; }
