@@ -33,7 +33,7 @@ B.Sc. in Physics (Theoretical and Computational) from Universitas Gadjah Mada.
 
 ## Research interests
 
-Observational Astrophysics and Cosmology. This year I am working on exoplanet transit photometry, Gaia DR4 astrometry, Bayesian statistics and atmospheric retrievals.
+Exoplanets, Observational Astrophysics and Cosmology. This year I am working on exoplanet transit photometry, Gaia DR4 astrometry, Bayesian statistics and atmospheric retrievals.
 
 ## Publication
 
