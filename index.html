@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;400;600&family=Oswald:wght@200..700&family=Mona+Sans:wdth,wght@75..125,200..900&family=Inter+Tight:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/home.css?v=7">
-    <link rel="stylesheet" href="/nous.css?v=5">
+    <link rel="stylesheet" href="/nous.css?v=7">
 </head>
 <body>
     <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -79,7 +79,7 @@
                     <a class="btn btn-grey" href="/notes/" data-i18n="h.b2">my notes</a>
                     <a class="btn" href="#work" data-i18n="h.b1">see my work</a>
                 </div>
-                <p class="bg-credit">Carina Nebula. NASA, ESA, N. Smith (UC Berkeley) and the Hubble Heritage Team (STScI/AURA). Public domain, via <a href="https://commons.wikimedia.org/wiki/File:NGC_3372a-full.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</p>
+                <p class="bg-credit">Illustration made with AI for this site, then recoloured to blue.</p>
         </section>
 
         <!-- dithered strip of my own photos, inside the frame -->
@@ -547,6 +547,11 @@ document.querySelectorAll('.carousel').forEach(function (c) {
     links.forEach(function (a) { a.addEventListener('click', function () { dlg.close(); }); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
+</script>
+<script id="win-reveal">
+(function(){var w=document.querySelector('.win');if(!w)return;document.documentElement.classList.add('win-anim');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){w.classList.add('in');return;}
+new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){w.classList.add('in');o.disconnect();}});},{threshold:.18}).observe(w);})();
 </script>
 </body>
 </html>
