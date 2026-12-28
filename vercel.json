@@ -37,6 +37,11 @@
       "permanent": true
     },
     {
+      "source": "/thesis/plato-sample",
+      "destination": "/thesis/plato-sample/",
+      "permanent": true
+    },
+    {
       "source": "/GaiaDR4",
       "destination": "/GaiaDR4/",
       "permanent": true
