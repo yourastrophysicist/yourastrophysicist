@@ -152,6 +152,17 @@ svg [data-step] { transform:none; }
 
 td:first-child { white-space:nowrap; }
 @media (max-width:560px) { figure:has(> .fitvis) { overflow-x:auto; } .fitvis { min-width:560px; max-height:none; } .kbox.below span { display:none; } }
+
+/* bigger, plainer small text */
+.h { line-height:1.02; } .big { line-height:1; } .say { max-width:44ch; }
+.say { font-size:clamp(18px,2.5vh,25px); }
+.credit, .kcap, .aafig .credit { font:400 14px/1.45 var(--text); opacity:1; }
+.num span { font:400 16px/1.4 var(--text); display:block; margin-top:4px; }
+.howto { font:400 16px/1.55 var(--text); }
+.card p { font-size:17px; }
+th { font-size:13px; letter-spacing:.03em; }
+.notes { font-size:17px; line-height:1.6; }
+@media (max-width:560px) { .credit, .kcap, .aafig .credit { font-size:13.5px; } .num span { font-size:14.5px; } th { font-size:11.5px; letter-spacing:0; } }
 </style>
 </head>
 <body>
@@ -161,87 +172,87 @@ td:first-child { white-space:nowrap; }
   <div>
     <p class="kicker">master thesis · first results · 28 december 2026</p>
     <h1 class="big">Planets around PLATO’s stars</h1>
-    <p class="lead">My first star sample and my first search for planets in Gaia DR4 astrometry.</p>
+    <p class="lead">I made a list of stars that fit PLATO, and I started to search for planets around them with Gaia DR4.</p>
     <p class="meta"><b>Jessica Syafaq Muthmaina</b> · MSc Astrophysics and Cosmology, Padova<br>for Prof. Domenico Nardiello and Prof. Giampaolo Piotto</p>
-    <p class="howto"><b>Reading on your own?</b> Click anywhere or press → to step through. Press <b>explain this slide</b> (top right, or key n) for the full explanation of each slide, and click any <span style="border-bottom:2px dotted currentColor">dotted term</span> for a short definition.</p>
+    <p class="howto"><b>Reading on your own?</b> Click anywhere or press → to go on. Press <b>explain this slide</b> (top right) to read the full story of a slide. Click a <span style="border-bottom:2px dotted currentColor">dotted word</span> to see what it means.</p>
   </div>
   <figure style="margin:0">
       <div class="aafig" style="--ar:1.3133"><div class="kfig">
         <img src="img/step2_field.png" alt="Map of the sky in Galactic coordinates with the Gaia DR4 stars around PLATO's southern field in grey and the 60,824 stars inside the field in blue" width="2079" height="1583">
       </div>
-      <p class="credit">In blue, the 60,824 stars inside LOPS2. In grey, the stars around it. Data ESA/Gaia/DPAC, DR4. <a href="img/step2_field.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">A map of the sky, where each dot is a star. The 60,824 blue stars are inside PLATO’s southern field, and the grey ones are around it. Data ESA/Gaia/DPAC, DR4. <a href="img/step2_field.png" target="_blank" rel="noopener">Full size</a></p></div>
   </figure>
 </section>
 
 <!-- 02 -->
-<section class="slide two" data-title="The idea" data-notes="PLATO will look for planets that pass in front of their star, and its first long observation is a field in the southern sky called LOPS2. (click) Gaia does something different, because it measures the position of a star again and again, and a giant planet on a wide orbit makes the star move in a small circle or ellipse. (click) So the two missions see different planets, and if Gaia shows a giant planet around a star that PLATO will watch, PLATO can look for smaller planets closer in around the same star. (click) That is why I search PLATO's stars in the Gaia DR4 data. I look for periods between 20 and 3,000 days, because the data cover 66 months and much longer orbits would not close.">
+<section class="slide two" data-title="The idea" data-notes="PLATO will look for planets that pass in front of their star, because the star then looks a little fainter. Its first long observation is a field in the southern sky called LOPS2. (click) Gaia does something different. It measures the position of a star again and again, and a giant planet far from its star makes the star move in a small circle or ellipse. (click) So the two missions find different planets. If Gaia finds a giant planet around a star that PLATO will watch, PLATO can look for smaller planets closer in around the same star. (click) That is why I search PLATO's stars in the Gaia DR4 data. I look for planets that need between 20 and 3,000 days for one orbit. The data cover 66 months, so with a much longer orbit we would see only a part of it.">
   <div>
     <p class="kicker">the idea</p>
     <h2 class="h">Two missions, one set of stars</h2>
     <div class="stack">
-      <p class="say"><button type="button" class="term" data-g="plato">PLATO</button> will look for planets that pass in front of their star, first in one large southern field, <button type="button" class="term" data-g="lops2">LOPS2</button>.</p>
-      <p class="say" data-step="1">Gaia measures how a star moves. A giant planet on a wide orbit makes it <button type="button" class="term" data-g="wobble">wobble</button>.</p>
-      <p class="say" data-step="2">If Gaia shows a giant around a PLATO star, PLATO can look for smaller planets closer in.</p>
-      <p class="say" data-step="3">So I search PLATO’s stars for planets in the Gaia DR4 <button type="button" class="term" data-g="epoch">epoch astrometry</button>.</p>
+      <p class="say"><button type="button" class="term" data-g="plato">PLATO</button> will look for planets that pass in front of their star. It starts with one large field in the southern sky, called <button type="button" class="term" data-g="lops2">LOPS2</button>.</p>
+      <p class="say" data-step="1">Gaia measures the position of a star again and again. A giant planet pulls on its star, so the star makes a small <button type="button" class="term" data-g="wobble">wobble</button>.</p>
+      <p class="say" data-step="2">So the two missions can find different planets around the same star. Gaia can find a giant planet far out, and PLATO can look for smaller ones closer in.</p>
+      <p class="say" data-step="3">I look for this wobble in PLATO’s stars, with the <button type="button" class="term" data-g="epoch">single position measurements</button> in Gaia DR4.</p>
     </div>
   </div>
   <div class="num" style="grid-template-columns:1fr 1fr">
-    <div><b>2,149 deg²</b><span>the size of LOPS2, about 5 % of the sky (Nascimbeni et al. 2025)</span></div>
-    <div data-step="1"><b>66 months</b><span>of Gaia measurements in DR4</span></div>
-    <div data-step="3"><b>100 pc</b><span>the distance limit of my thesis topic</span></div>
-    <div data-step="3"><b>20 to 3,000 d</b><span>the orbital periods I search</span></div>
+    <div><b>2,149 deg²</b><span>the size of the field, about 5 % of the whole sky (Nascimbeni et al. 2025)</span></div>
+    <div data-step="1"><b>66 months</b><span>of Gaia measurements are in DR4</span></div>
+    <div data-step="3"><b>100 pc</b><span>how far I look for my thesis, 100 <button type="button" class="term" data-g="pc">parsecs</button> or about 326 light-years</span></div>
+    <div data-step="3"><b>20 to 3,000 days</b><span>the time for one orbit, for the planets I search</span></div>
   </div>
 </section>
 
 <!-- 03 -->
-<section class="slide two" data-title="From 83,196 stars to a sample" data-notes="I started from every Gaia DR4 star brighter than magnitude 16.5 in a box around the field, with a parallax above 5 milliarcseconds, so within 200 parsecs. That gave 83,196 stars. (click) I kept only the ones with a reliable distance, so the parallax had to be more than ten times its error. (click) Then I cut the box down to the real shape of LOPS2. (click) After that I applied the published brightness and colour cuts of the PLATO Input Catalogue for two kinds of stars, FGK stars down to V magnitude 13 and M dwarfs down to 16, and 26,399 stars were left. (click) 6,939 of them are within 100 parsecs. This is my own copy of the PLATO selection and not the official catalogue, because I do not have the official one yet. I also did not correct for dust, which matters more at 200 parsecs than at 100.">
+<section class="slide two" data-title="How I chose my stars" data-notes="Here I show how I chose my stars. I started with every Gaia DR4 star within 200 parsecs that is brighter than magnitude 16.5, in a box around the field, and that gave 83,196 stars. (click) Then I kept only the stars with a distance I can trust, so the parallax had to be more than ten times bigger than its error. (click) The real field is smaller than my box, so I took out the stars outside it. (click) After that I used the brightness and colour limits that the PLATO team published. They choose two kinds of stars. FGK stars are similar to the Sun and go down to V magnitude 13, and M dwarfs are small and cool and go down to 16. This left 26,399 stars. (click) 6,939 of them are within 100 parsecs. This is my own copy of the PLATO selection and not the official list, because I do not have the official one yet. I also did not correct for dust, and that matters more at 200 parsecs than at 100.">
   <div>
     <p class="mode"><i>1</i>the sample</p>
-    <h2 class="h">From 83,196 stars to 26,399</h2>
+    <h2 class="h">How I chose my stars</h2>
     <div class="stack">
-      <p class="say" data-step="0" data-until="1">All DR4 stars brighter than G = 16.5 within 200 pc, in a box around the field.</p>
-      <p class="say" data-step="1" data-until="2">A <b>reliable distance</b>, so a parallax more than 10 times its error.</p>
-      <p class="say" data-step="2" data-until="3">Only stars inside the real shape of <b>LOPS2</b>.</p>
-      <p class="say" data-step="3" data-until="4">The published cuts of the <button type="button" class="term" data-g="pic">PLATO Input Catalogue</button> leave 15,494 FGK stars and 10,905 M dwarfs.</p>
-      <p class="say" data-step="4">Within 100 pc there are <b>6,939</b>, of which 2,890 are FGK stars and 4,049 are M dwarfs.</p>
+      <p class="say" data-step="0" data-until="1">I start with all Gaia DR4 stars within 200 pc and brighter than magnitude 16.5, in a box around PLATO’s field.</p>
+      <p class="say" data-step="1" data-until="2">I keep the stars with a <b>distance I can trust</b>. Their <button type="button" class="term" data-g="plx">parallax</button> is more than 10 times bigger than its error.</p>
+      <p class="say" data-step="2" data-until="3">The real field is smaller than my box, so I keep only the stars <b>inside the field</b>.</p>
+      <p class="say" data-step="3" data-until="4">I use the brightness and colour limits of PLATO’s own <button type="button" class="term" data-g="pic">star list</button>. This leaves 15,494 <button type="button" class="term" data-g="fgk">FGK stars</button> and 10,905 <button type="button" class="term" data-g="mdw">M dwarfs</button>.</p>
+      <p class="say" data-step="4">Within 100 pc I have <b>6,939 stars</b>. 2,890 are FGK stars and 4,049 are M dwarfs.</p>
     </div>
-    <p class="credit" style="margin-top:20px">My approximation of the PLATO Input Catalogue, with no dust correction. Cuts from Montalto et al. 2026 (arXiv:2604.03369), field from Nascimbeni et al. 2025 (arXiv:2501.07687).</p>
+    <p class="credit" style="margin-top:20px">This is my own copy of the PLATO selection and not the official list. I did not correct for dust. Limits from Montalto et al. 2026 (arXiv:2604.03369), field from Nascimbeni et al. 2025 (arXiv:2501.07687).</p>
   </div>
   <div class="bars funnel">
     <p class="kicker" style="margin:0">stars left after each step</p>
     <div class="bar-row" data-step="0" style="--w:100%"><span>downloaded</span><div class="track"><div class="fill"></div></div><span class="v">83,196</span></div>
     <div class="bar-row" data-step="1" style="--w:97.6%"><span>good distance</span><div class="track"><div class="fill"></div></div><span class="v">81,227</span></div>
-    <div class="bar-row" data-step="2" style="--w:73.1%"><span>inside LOPS2</span><div class="track"><div class="fill"></div></div><span class="v">60,824</span></div>
-    <div class="bar-row" data-step="3" style="--w:31.7%"><span>PLATO’s cuts</span><div class="track"><div class="fill"></div></div><span class="v">26,399</span></div>
+    <div class="bar-row" data-step="2" style="--w:73.1%"><span>inside the field</span><div class="track"><div class="fill"></div></div><span class="v">60,824</span></div>
+    <div class="bar-row" data-step="3" style="--w:31.7%"><span>PLATO’s limits</span><div class="track"><div class="fill"></div></div><span class="v">26,399</span></div>
     <div class="bar-row" data-step="4" style="--w:8.3%"><span>within 100 pc</span><div class="track"><div class="fill"></div></div><span class="v">6,939</span></div>
   </div>
 </section>
 
 <!-- 04 -->
-<section class="slide two" data-title="The stars by colour and brightness" data-notes="This was my first check. Here are the 81,227 stars with a reliable distance, sorted by colour and by their real brightness. Most of them fall on the main sequence, with hot bright stars at the top left and cool faint stars at the bottom right. The branch that goes up is the giants, and the small group at the bottom left is the white dwarfs. If I had made a mistake in the distances, the stars would not fall on a clean sequence. (click) This is the same plot for the stars inside the field and within 100 parsecs, and the black lines are the published cuts of PLATO. The FGK stars are in orange and the M dwarfs in red, and the grey ones are not selected, because they are outside the lines or too faint for PLATO. (click) More than half of the selected stars are M dwarfs. Two odd stars are still in there, one is probably a white dwarf and one has a distance I do not trust.">
+<section class="slide two" data-title="Do the stars look right?" data-notes="This was my first check. I took the 81,227 stars with a good distance and sorted them by colour and by how bright they really are. Most of them fall on one band, the main sequence, with hot bright stars at the top left and cool faint stars at the bottom right. The branch that goes up is the giants, and the small group at the bottom left is the white dwarfs. If my distances were wrong, the stars would not fall on a clean band. (click) This is the same diagram for the stars inside the field and within 100 parsecs, and the black lines are the limits of PLATO. The FGK stars are orange and the M dwarfs are red. The grey stars are not selected, because they are outside the lines or too faint for PLATO. (click) More than half of my stars are M dwarfs. Two odd stars are still in there. One is probably a white dwarf, and one has a distance I do not trust.">
   <div>
     <p class="mode"><i>1</i>the sample · a first check</p>
-    <h2 class="h">The stars by colour and brightness</h2>
+    <h2 class="h">Do the stars look right?</h2>
     <div class="stack">
-      <p class="say" data-step="0" data-until="1">By colour and <button type="button" class="term" data-g="absmag">absolute magnitude</button> the 81,227 stars with a reliable distance fall on a clean <b>main sequence</b>.</p>
-      <p class="say" data-step="1" data-until="2">The black lines are PLATO’s cuts. Within 100 pc they leave <b>2,890 FGK stars</b> and <b>4,049 M dwarfs</b>.</p>
-      <p class="say" data-step="2">More than half are M dwarfs. They are lighter, so the same planet moves them more.</p>
+      <p class="say" data-step="0" data-until="1">I sorted the stars by colour and <button type="button" class="term" data-g="absmag">real brightness</button>. Most of them fall on one band, the <b>main sequence</b>, as they should. So the distances look right.</p>
+      <p class="say" data-step="1" data-until="2">The black lines are PLATO’s limits. Within 100 pc I keep <b>2,890 FGK stars</b> in orange and <b>4,049 M dwarfs</b> in red.</p>
+      <p class="say" data-step="2">More than half are M dwarfs. That helps, because they are light stars and the same planet moves them more.</p>
     </div>
   </div>
   <figure style="margin:0">
       <div class="aafig" style="--ar:1.1733" data-step="0" data-until="1"><div class="kfig">
         <img src="img/step1_cmd.png" alt="Colour-magnitude diagram of the 81,227 stars with a reliable distance, with the main sequence, the giants and the white dwarfs" width="2079" height="1772">
       </div>
-      <p class="credit">All 81,227 stars with a reliable distance, within 200 pc. Data ESA/Gaia/DPAC, DR4. <a href="img/step1_cmd.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">Hot stars are on the left and cool stars on the right. Bright stars are at the top. All 81,227 stars with a good distance, within 200 pc. Data ESA/Gaia/DPAC, DR4. <a href="img/step1_cmd.png" target="_blank" rel="noopener">Full size</a></p></div>
       <div class="aafig" style="--ar:1.1000" data-step="1" data-until="9"><div class="kfig">
         <img src="img/step3_sample.png" alt="Colour-magnitude diagram of the stars inside the field within 100 parsecs, FGK stars in orange, M dwarfs in red, other stars in grey, with PLATO's cuts as black lines" width="2079" height="1890">
       </div>
-      <p class="credit">Stars inside LOPS2 within 100 pc. Cuts from Montalto et al. 2026. Data ESA/Gaia/DPAC, DR4. <a href="img/step3_sample.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">Stars inside the field and within 100 pc. The grey ones are not selected. Limits from Montalto et al. 2026. Data ESA/Gaia/DPAC, DR4. <a href="img/step3_sample.png" target="_blank" rel="noopener">Full size</a></p></div>
   </figure>
 </section>
 
 <!-- 05 -->
-<section class="slide" data-title="100 or 200 parsecs" data-notes="Then I matched my sample with Gaia's own list of exoplanet candidates, which has 9,595 rows. (click) Within 100 parsecs 48 of my stars are in it, and 18 of them are strong, which for me means that Gaia gives a planet probability above 0.5. (click) Within 200 parsecs there are 147, and 79 are strong. So going further gives about four times more strong candidates. (click) But there is a cost, because the same orbit looks half as big at 200 parsecs, so smaller planets get lost. Almost all the strong ones are FGK stars, and only one is an M dwarf. All of these are candidates and I still have to check the literature for each star. Three of the hosts were already known, HD 65216, TOI-431 and TOI-470.">
+<section class="slide" data-title="How far should I look?" data-notes="Gaia has its own list of possible planets, with 9,595 rows, so I checked which of my stars are in it. (click) Within 100 parsecs there are 48, and 18 of them are strong. I call a candidate strong when Gaia gives a planet probability above 50 percent. (click) Within 200 parsecs there are 147, and 79 are strong. So looking further gives about four times more strong candidates. (click) But there is a cost. From twice as far the same wobble looks half as big, so smaller planets get lost. Almost all the strong candidates are around FGK stars, and only one is around an M dwarf. They all still need to be confirmed, and I still have to check the literature for each star. Three of the stars already had known planets, and they are HD 65216, TOI-431 and TOI-470.">
   <div class="fig-layout">
     <figure style="margin:0">
       <div class="kfig">
@@ -249,33 +260,33 @@ td:first-child { white-space:nowrap; }
         <div class="kbox" data-step="1" data-until="2" style="left:.5%;top:.8%;width:51.6%;height:98%"></div>
         <div class="kbox" data-step="2" data-until="3" style="left:52.4%;top:.8%;width:47.3%;height:98%"></div>
       </div>
-      <figcaption class="kcap">My sample in grey, strong candidates as blue dots, other matches as red squares. Gaia DR4 data, candidate list from Gaia Collaboration, Sozzetti et al. 2026 (arXiv:2612.15775). <a href="img/step4_compare_100_200pc.png" target="_blank" rel="noopener">Full size</a></figcaption>
+      <figcaption class="kcap">Grey dots are my stars. Blue dots are strong candidates, so Gaia gives them a planet probability above 50 %. Red squares are the other stars in Gaia’s list. Gaia DR4 data, list from Gaia Collaboration, Sozzetti et al. 2026 (arXiv:2612.15775). <a href="img/step4_compare_100_200pc.png" target="_blank" rel="noopener">Full size</a></figcaption>
     </figure>
     <div>
       <p class="mode"><i>1</i>the sample · gaia’s candidates</p>
-      <h2 class="h sm">100 or 200 parsecs?</h2>
-      <p class="say" data-step="0" data-until="1">I matched my stars with Gaia’s own <button type="button" class="term" data-g="cand">candidate list</button>.</p>
+      <h2 class="h sm">How far should I look?</h2>
+      <p class="say" data-step="0" data-until="1">Gaia has its own <button type="button" class="term" data-g="cand">list of possible planets</button>. I checked which of my stars are in it.</p>
       <div class="num" style="grid-template-columns:1fr 1fr">
-        <div data-step="1"><b>48</b><span>matches within 100 pc, 18 of them strong</span></div>
-        <div data-step="2"><b>147</b><span>matches within 200 pc, 79 of them strong</span></div>
+        <div data-step="1"><b>48</b><span>of my stars within 100 pc are in Gaia’s list, and 18 are strong</span></div>
+        <div data-step="2"><b>147</b><span>of my stars within 200 pc are in the list, and 79 are strong</span></div>
       </div>
-      <p class="say" data-step="3" style="margin-top:16px">At 200 pc the same orbit looks <b>half as big</b>, so smaller planets get lost.</p>
+      <p class="say" data-step="3" style="margin-top:16px">Looking further gives more candidates. But at 200 pc the same wobble looks <b>half as big</b>, so smaller planets get lost.</p>
     </div>
   </div>
 </section>
 
 <!-- 06 -->
-<section class="slide two even" data-title="Taking out the binaries" data-notes="A second star also makes a star move, and usually much more than a planet does, so I wanted the known binaries out before I search. I asked the Gaia DR4 tables of non-single stars about every star in my sample, and 7,405 of them have a solution there. (click) 6,886 are binaries, with an orbit, an eclipse or a second star within 4 arcseconds. (click) 373 are unclear, because something pulls the star but there is no good orbit or mass, so I keep them apart and I can come back to them. (click) The 147 candidates I protected, because a planet is a companion too and they would have been thrown out with the binaries. (click) What is left are 18,993 clean stars, and 5,066 of them are within 100 parsecs. Clean only means that Gaia lists no companion, so some binaries are surely still inside, and you will see them again later.">
+<section class="slide two even" data-title="Taking out the double stars" data-notes="A second star also makes a star move, and usually much more than a planet does. So I wanted to take out the known double stars before I search. Gaia DR4 has tables of stars that are not alone, and 7,405 of my stars are in them. (click) 6,886 are double stars. Gaia sees an orbit, an eclipse or a second star within 4 arcseconds. (click) 373 are unclear, because something pulls the star but there is no good orbit or mass. I keep them apart, so I can come back to them. (click) 147 are Gaia's planet candidates. I protected them, because a planet is a companion too and they would have been thrown out with the double stars. (click) What is left are 18,993 clean stars, and 5,066 of them are within 100 parsecs. Clean only means that Gaia lists nothing around the star. Some double stars are surely still inside, and you will see them again later.">
   <div>
     <p class="mode"><i>2</i>cleaning</p>
-    <h2 class="h">Taking out the binaries</h2>
-    <p class="say" style="margin-bottom:14px">A second star moves a star much more than a planet does, so I asked Gaia’s <button type="button" class="term" data-g="nss">non-single-star tables</button> about every star.</p>
+    <h2 class="h">Taking out the double stars</h2>
+    <p class="say" style="margin-bottom:14px">A second star pulls much harder than a planet. So I used <button type="button" class="term" data-g="nss">Gaia’s tables</button> to take out the stars that are known to be double.</p>
     <table class="pick" data-pick>
-      <tr><th>group</th><th>what it means</th><th>200 pc</th><th>100 pc</th></tr>
-      <tr data-step="1"><td><b>binary</b></td><td>orbit, eclipse or a second star within 4″</td><td>6,886</td><td>1,736</td></tr>
-      <tr data-step="2"><td><b>unclear</b></td><td>something pulls it, no good orbit</td><td>373</td><td>89</td></tr>
-      <tr data-step="3"><td><b>candidate</b></td><td>in Gaia’s planet candidate list</td><td>147</td><td>48</td></tr>
-      <tr data-step="4"><td><b>clean</b></td><td>no companion listed by Gaia</td><td>18,993</td><td>5,066</td></tr>
+      <tr><th>group</th><th>what it means</th><th>within 200 pc</th><th>within 100 pc</th></tr>
+      <tr data-step="1"><td><b>binary</b></td><td>Gaia finds a second star</td><td>6,886</td><td>1,736</td></tr>
+      <tr data-step="2"><td><b>unclear</b></td><td>something pulls it, but no good orbit</td><td>373</td><td>89</td></tr>
+      <tr data-step="3"><td><b>candidate</b></td><td>a possible planet, so I keep it</td><td>147</td><td>48</td></tr>
+      <tr data-step="4"><td><b>clean</b></td><td>Gaia lists nothing around it</td><td>18,993</td><td>5,066</td></tr>
     </table>
   </div>
   <figure style="margin:0">
@@ -286,53 +297,54 @@ td:first-child { white-space:nowrap; }
         <div class="kbox" data-step="3" data-until="4" style="left:53%;top:47.7%;width:46.6%;height:46.6%"></div>
         <div class="kbox" data-step="4" style="left:5.6%;top:0.4%;width:46.6%;height:46.6%"></div>
       </div>
-      <p class="credit">The full sample within 200 pc, one panel for each group. Data ESA/Gaia/DPAC, DR4. <a href="img/step5_groups.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">One panel for each group, with all my stars within 200 pc. Data ESA/Gaia/DPAC, DR4. <a href="img/step5_groups.png" target="_blank" rel="noopener">Full size</a></p></div>
   </figure>
 </section>
 
 <!-- 07 -->
-<section class="slide" data-title="How my search works" data-notes="This is what the search does for each star. (click) First it fits the star as a single star, with a position, a parallax and a straight motion. (click) Then it adds a circular orbit and tries 5,000 periods between 20 and 3,000 days. The star and the orbit are always fitted together, because my older version removed the star first and then lost planets with periods close to one year. (click) It also fits a scan-angle term, because two close stars seen as one can look like an orbit, and I will show you an example. If a slow curve in the motion makes the fit clearly better, it keeps that too. (click) At the end I shuffle the data so any real orbit is gone and search again, and the limit is the value that only 1 in 100 shuffled data sets reaches. I also want to be open about how I made it. I wrote the code with the help of an AI agent and ran it in my own notebook, and the agent added and ran the last part with the 100 stars and did the simulated tests I mention.">
+<section class="slide" data-title="How I search for a planet" data-notes="This is what my search does for each star. (click) First it describes how the star would move if it were alone. That is its position, the small yearly shift that we call parallax, and a straight path. (click) Then it adds a circular orbit and tries 5,000 periods between 20 and 3,000 days. It always fits the star and the orbit together. My older version took out the star first, and then it lost planets with periods close to one year. (click) Some signals look like an orbit but are not one. When two close stars are seen as one, the measured position changes with the direction in which Gaia scans, so the search fits that effect too. I will show you an example. If a slow curve in the motion makes the fit clearly better, it keeps that as well. (click) At the end I want to know if a signal could be chance. I shuffle the data so any real orbit is gone and search again, many times. The limit is the value that only 1 in 100 shuffled data sets reaches. I also want to be open about how I made it. I wrote the code with the help of an AI agent and ran it in my own notebook. The agent added and ran the last part with the 100 stars, and it did the simulated tests I mention.">
   <div>
     <p class="mode"><i>3</i>the search</p>
-    <h2 class="h">How my search works, star by star</h2>
+    <h2 class="h">How I search for a planet</h2>
     <div class="cards">
-      <div class="card" data-step="1"><div class="n">1</div><h3>The star</h3><p>Position, <button type="button" class="term" data-g="plx">parallax</button> and a straight motion across the sky.</p></div>
-      <div class="card" data-step="2"><div class="n">2</div><h3>An orbit</h3><p>A circular orbit at 5,000 periods from 20 to 3,000 days, always fitted together with the star.</p></div>
-      <div class="card" data-step="3"><div class="n">3</div><h3>False orbits</h3><p>A <button type="button" class="term" data-g="psi3">3ψ term</button> for scan-angle effects, and a slow curve if the data need it.</p></div>
-      <div class="card" data-step="4"><div class="n">4</div><h3>Chance</h3><p>Shuffle the data and search again. A real signal must beat 99 % of the shuffles.</p></div>
+      <div class="card" data-step="1"><div class="n">1</div><h3>The star</h3><p>I describe how the star would move alone, with its position, its <button type="button" class="term" data-g="plx">parallax</button> and its straight path.</p></div>
+      <div class="card" data-step="2"><div class="n">2</div><h3>An orbit</h3><p>I add a circular orbit and try 5,000 periods, from 20 to 3,000 days. I fit the star and the orbit together.</p></div>
+      <div class="card" data-step="3"><div class="n">3</div><h3>False orbits</h3><p>The way Gaia scans the sky can look like an orbit, so I fit that <button type="button" class="term" data-g="psi3">scan effect</button> too. I add a slow curve if the data need it.</p></div>
+      <div class="card" data-step="4"><div class="n">4</div><h3>Chance</h3><p>I shuffle the data, so no real orbit is left, and search again. A signal has to be stronger than 99 % of the shuffles.</p></div>
     </div>
-    <p class="credit" style="margin-top:20px">Python, with my own fit in the notebook step1_sample.ipynb and ESA’s gaiasupdate for the single-star check. The code was written with the help of an AI agent.</p>
+    <p class="credit" style="margin-top:20px">I work in Python in my own notebook, and I check the single-star fit with ESA’s gaiasupdate. I wrote the code with the help of an AI agent.</p>
   </div>
 </section>
 
 <!-- 08 -->
-<section class="slide two wide-r" id="s-try" data-title="Try a period yourself" data-notes="Here you can do the search by hand on one real star. It is one of Gaia's own candidates, with a planet probability of 1. The grey points are what is left of its motion once the straight path and the parallax are removed, and the orange points are the best circular orbit at the period you choose. Below you see how much of the motion that orbit explains. Move the slider and most periods do badly. (click) At 1,845 days the orange points fall on the grey ones, and the orbit explains about 95 percent of the motion. Gaia gives 1,755 plus or minus 123, so they agree. It is a loose value, because the data cover only about 1,900 days and anything from about 1,470 days to the end of my range fits nearly as well. You can also see sharp peaks at short periods, and they come from the way Gaia scans the sky.">
+<section class="slide two wide-r" id="s-try" data-title="Try a period yourself" data-notes="Here you can do the search by hand on one real star. It is one of Gaia's own candidates, with a planet probability of 1. The grey points show the motion that is left when I take out the star's straight path and its parallax. The orange points are the best circular orbit for the period you choose. The plot below shows how much of the motion an orbit explains at each period. Move the slider and you will see that most periods do badly. (click) At 1,845 days the orange points fall on the grey ones, and the orbit explains about 95 percent of the motion. Gaia gives 1,755 plus or minus 123 days, so we agree. The value is not precise, because the data cover only about 1,900 days. Anything from about 1,470 days to the end of my range fits nearly as well. You can also see sharp peaks at short periods, and they come from the way Gaia scans the sky.">
   <div>
     <p class="mode"><i>3</i>the search · by hand</p>
     <h2 class="h">Try a period yourself</h2>
-    <p class="say" data-step="0" data-until="1">One real star, from Gaia’s candidate list. Move the slider until the orange orbit falls on the grey data.</p>
-    <p class="say" data-step="1">My best period is <b>1,845 d</b> and Gaia gives <b>1,755 ± 123 d</b>. The data cover about 1,900 days, so the value is loose.</p>
-    <div class="slider"><label for="trial"><span>orbital period</span><output id="trialOut" for="trial">100 d</output></label><input type="range" id="trial" min="0" max="140" step="1" value="45" aria-label="Orbital period in days"></div>
+    <p class="say" data-step="0" data-until="1">The grey points show how one real star moves. The orange points are an orbit with the period you choose. Move the slider until <b>orange falls on grey</b>.</p>
+    <p class="say" data-step="1">The best period is <b>1,845 days</b>. Gaia gives <b>1,755&nbsp;±&nbsp;123&nbsp;days</b>, so we agree. The data cover only about one orbit, so the value is not precise.</p>
+    <div class="slider"><label for="trial"><span>time for one orbit</span><output id="trialOut" for="trial">100 days</output></label><input type="range" id="trial" min="0" max="140" step="1" value="45" aria-label="Orbital period in days"></div>
     <p class="meta" style="margin-top:4px" id="trialPow"></p>
   </div>
   <figure style="margin:0">
     <svg class="fitvis aa" id="tryVis" viewBox="0 0 620 470" role="img" aria-label="Measured motion of a Gaia candidate star over time with the best circular orbit at the chosen period, and below it the share of the motion explained at every period"></svg>
-    <figcaption class="credit">Gaia DR4 source_id 5495210922073550080, one point for each passage. My fit, here without the 3ψ term. Data ESA/Gaia/DPAC.</figcaption>
+    <figcaption class="credit">Top, the motion that is left when I take out the star’s own path. Bottom, how much of it an orbit explains at each period. Gaia DR4 source_id 5495210922073550080. My fit, here without the scan effect. Data ESA/Gaia/DPAC.</figcaption>
   </figure>
 </section>
 
 <!-- 09 -->
-<section class="slide two wide-r" data-title="Five test stars" data-notes="Before I ran the search on many stars, I tested it on five where I knew what to expect. This first one is a quiet star, and the search finds nothing, as it should. (click) The second one is the candidate you have already seen, with 1,845 days against Gaia's 1,755. (click) HD 65216 has a known planet, and I get 612 days against 616 plus or minus 25. It needed the slow curve in the motion, because without it I got a wrong period and missed the planet. (click) The fourth is a binary from Gaia's tables, and here the two periods are almost the same, 420.2 and 420.4 days. (click) The last one surprised me. It is a clean star with a high RUWE, and the search gives a strong signal at 92.5 days, but Gaia lists nothing there. So I did not trust it, and I looked at it more closely.">
+<section class="slide two wide-r" data-title="First, a test on five stars" data-notes="Before I ran the search on many stars, I tested it on five. The first one is a quiet star, and the search finds nothing, as it should. (click) The second one is the candidate you have already seen. I get 1,845 days and Gaia gives 1,755. (click) The third is HD 65216, a star with a known planet. I get 612 days and Gaia gives 616 plus or minus 25. It needed the slow curve in the motion, because without it I got a wrong period and missed the planet. (click) The fourth is a double star from Gaia's tables. Here the two periods are almost the same, 420.2 and 420.4 days. (click) The last one surprised me. It is a clean star with a high RUWE, so a single star does not explain its data well. The search gives a strong signal at 92.5 days, but Gaia lists nothing there. I did not trust it, so I looked at it more closely.">
   <div>
     <p class="mode"><i>4</i>tests · does it work?</p>
-    <h2 class="h">Five stars where I knew what to expect</h2>
+    <h2 class="h">First, a test on five stars</h2>
+    <p class="say" style="margin-bottom:14px">If my search works, my period should be close to Gaia’s.</p>
     <table class="pick" data-pick>
       <tr><th>star</th><th>my period</th><th>gaia’s period</th></tr>
       <tr data-step="0"><td><b>quiet star</b></td><td>no signal</td><td>none</td></tr>
-      <tr data-step="1"><td><b>candidate</b></td><td>1,845 d</td><td>1,755 ± 123 d</td></tr>
-      <tr data-step="2"><td><b>HD 65216</b></td><td>612 d</td><td>616 ± 25 d</td></tr>
-      <tr data-step="3"><td><b>binary</b></td><td>420.2 d</td><td>420.4 ± 0.1 d</td></tr>
-      <tr data-step="4"><td><b>high <button type="button" class="term" data-g="ruwe">RUWE</button></b></td><td>92.5 d, suspicious</td><td>none</td></tr>
+      <tr data-step="1"><td><b>candidate</b></td><td>1,845 days</td><td>1,755 ± 123 days</td></tr>
+      <tr data-step="2"><td><b>known planet</b></td><td>612 days</td><td>616 ± 25 days</td></tr>
+      <tr data-step="3"><td><b>double star</b></td><td>420.2 days</td><td>420.4 ± 0.1 days</td></tr>
+      <tr data-step="4"><td><b>high <button type="button" class="term" data-g="ruwe">RUWE</button></b></td><td>92.5 days, strange</td><td>none</td></tr>
     </table>
   </div>
   <figure style="margin:0">
@@ -344,19 +356,19 @@ td:first-child { white-space:nowrap; }
         <div class="kbox" data-step="3" data-until="4" style="left:2.2%;top:77.4%;width:97.6%;height:18.2%"></div>
         <div class="kbox" data-step="4" style="left:2.2%;top:19.5%;width:97.6%;height:18.2%"></div>
       </div>
-      <p class="credit">Left, what is left of the motion. Right, how much of it an orbit explains, here without the 3ψ term. Data ESA/Gaia/DPAC, DR4. My fit. <a href="img/step6_test_fits.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">Left, the motion that is left when I take out the star’s own path. Right, how much of it an orbit explains, where 1 means all of it. The known planet is HD 65216 b. Here without the scan effect. Data ESA/Gaia/DPAC, DR4. My fit. <a href="img/step6_test_fits.png" target="_blank" rel="noopener">Full size</a></p></div>
   </figure>
 </section>
 
 <!-- 10 -->
-<section class="slide two wide-r" data-title="A strong signal that is probably false" data-notes="This is the star with the high RUWE. Its signal at 92.5 days is very strong, because an orbit explains 87 percent of the motion. (click) But when two close stars are seen as one, the measured position shifts with the scan angle, and Gaia tests for that with a term that repeats three times per turn, called 3 psi. When I add it, the signal drops from 0.87 to 0.49, and the term alone takes the chi square per degree of freedom from 112 down to 28. (click) The candidate star stays at 0.95 with the same term, so a good signal survives it and I now use it for every star. I am not completely sure about this one, because neither model fits well, so two close stars is the likely reason and not a proven one. The cost is that real planets with periods near 91 days become harder to find.">
+<section class="slide two wide-r" data-title="A strong signal that is probably false" data-notes="This is the star with the high RUWE. Its signal at 92.5 days is very strong, because an orbit explains 87 percent of the motion. (click) But there is another way to get such a signal. When two close stars are seen as one, the measured position changes with the direction in which Gaia scans. Gaia tests for that with a wave that repeats three times in one full turn, and it is called the 3 psi term. When I add it, the signal drops from 0.87 to 0.49. The term alone also makes the fit much better, because the chi square per degree of freedom goes from 112 down to 28, where 1 would be a good fit. (click) The candidate star stays at 0.95 with the same term. So a good signal survives this check, and I now use it for every star. I am not completely sure about the first star, because neither model fits it well. Two close stars is the likely reason and not a proven one. There is also a cost, because real planets with periods near 91 days become harder to find.">
   <div>
     <p class="mode"><i>4</i>tests · the scan angle again</p>
     <h2 class="h">A strong signal that is probably false</h2>
     <div class="stack">
-      <p class="say" data-step="0" data-until="1">The high RUWE star shows a strong peak at <b>92.5 d</b> that Gaia doesn’t list.</p>
-      <p class="say" data-step="1" data-until="2">With the <button type="button" class="term" data-g="psi3">3ψ term</button> the peak falls from <b>0.87</b> to <b>0.49</b>. Two close stars seen as one is the likely reason.</p>
-      <p class="say" data-step="2">The candidate star <b>stays at 0.95</b>, so the term is now in the search for every star.</p>
+      <p class="say" data-step="0" data-until="1">The star with the high <button type="button" class="term" data-g="ruwe">RUWE</button> has a strong signal at <b>92.5 days</b>, but Gaia lists no orbit there.</p>
+      <p class="say" data-step="1" data-until="2">When I include the <button type="button" class="term" data-g="psi3">scan effect</button>, the signal drops from <b>0.87</b> to <b>0.49</b>. The likely reason is two close stars that Gaia sees as one.</p>
+      <p class="say" data-step="2">The candidate star <b>stays at 0.95</b>. A good signal survives this check, so I now use it for every star.</p>
     </div>
   </div>
   <figure style="margin:0">
@@ -365,26 +377,26 @@ td:first-child { white-space:nowrap; }
         <div class="kbox" data-step="0" data-until="2" style="left:5.5%;top:0.4%;width:94%;height:44%"></div>
         <div class="kbox" data-step="2" style="left:5.5%;top:46.7%;width:94%;height:44%"></div>
       </div>
-      <p class="credit">The dashed line is the limit from the shuffled data. Data ESA/Gaia/DPAC, DR4. My fit. <a href="img/step6_scan_angle.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">Grey is without the scan effect (3ψ) and blue is with it. A signal has to be above the dashed line. Data ESA/Gaia/DPAC, DR4. My fit. <a href="img/step6_scan_angle.png" target="_blank" rel="noopener">Full size</a></p></div>
   </figure>
 </section>
 
 <!-- 11 -->
-<section class="slide two wide-r" data-title="Known planets, 2 of 11 found" data-notes="Then I asked a harder question, and that is if my search can find planets that are already known. The NASA Exoplanet Archive has 129 planets around 76 of my stars, but only 11 stars have a planet that is a fair test, with a period in my range and an expected motion of more than 0.02 milliarcseconds. (click) I found two, HD 30177 b and HD 65216 b. (click) Five move their star by less than 0.05 milliarcseconds, and that is too small for the data of one star. (click) The other four have different reasons. HD 28254 b has a very stretched orbit and I only fit circles. HD 50499 b takes longer than the data. HD 41004 A has a close companion that disturbs the measurement. And HD 48265 b has a very uncertain mass, so its real motion could be much smaller. So 2 of 11 is a low number, but it tells me what this search can see and what I should improve.">
+<section class="slide two wide-r" data-title="Known planets, 2 of 11 found" data-notes="Then I asked a harder question. Can my search find planets that are already known? The NASA Exoplanet Archive has 129 planets around 76 of my stars. Only 11 stars have a planet that is a fair test, so with a period in my range and an expected motion of more than 0.02 milliarcseconds. (click) I found two of them, HD 30177 b and HD 65216 b. (click) Five planets move their star by less than 0.05 milliarcseconds, and that is too small for the data of one star. (click) The other four have different reasons. HD 28254 b has a very stretched orbit and I only fit circles. HD 50499 b takes longer for one orbit than the data cover. HD 41004 A has another star close by that disturbs the measurement. And the mass of HD 48265 b is not well known, so its real motion could be much smaller. 2 of 11 is a low number, but it shows me what this search can see and what I should improve.">
   <div>
     <p class="mode"><i>4</i>tests · known planets</p>
     <h2 class="h">I found 2 of 11 known planets</h2>
     <div class="stack">
-      <p class="say" data-step="0" data-until="1">11 of my stars have a known planet that should be a fair test, with a motion above 0.02 <button type="button" class="term" data-g="mas">mas</button>.</p>
-      <p class="say" data-step="1" data-until="2"><b>Found.</b> HD 30177 b and HD 65216 b.</p>
-      <p class="say" data-step="2" data-until="3"><b>Too small.</b> Five planets move their star by less than 0.05 mas.</p>
+      <p class="say" data-step="0" data-until="1">Can my search find planets that are already known? 11 of my stars have one that is a <b>fair test</b>.</p>
+      <p class="say" data-step="1" data-until="2"><b>2 found.</b> HD 30177 b and HD 65216 b.</p>
+      <p class="say" data-step="2" data-until="3"><b>5 too small.</b> They move their star by less than 0.05 <button type="button" class="term" data-g="mas">mas</button>, and that is too little to see here.</p>
       <div data-step="3">
         <table>
-          <tr><th>missed</th><th>likely reason</th></tr>
-          <tr><td>HD 28254 b</td><td>very stretched orbit, and I only fit circles</td></tr>
-          <tr><td>HD 50499 b</td><td>one orbit is longer than the data</td></tr>
-          <tr><td>HD 41004 A b</td><td>a close companion star disturbs the data</td></tr>
-          <tr><td>HD 48265 b</td><td>its mass is very uncertain</td></tr>
+          <tr><th>4 others missed</th><th>likely reason</th></tr>
+          <tr><td>HD 28254 b</td><td>its orbit is very stretched, and I only fit circles</td></tr>
+          <tr><td>HD 50499 b</td><td>one orbit takes longer than the data cover</td></tr>
+          <tr><td>HD 41004 A b</td><td>another star close by disturbs the data</td></tr>
+          <tr><td>HD 48265 b</td><td>its mass is not well known</td></tr>
         </table>
       </div>
     </div>
@@ -395,24 +407,24 @@ td:first-child { white-space:nowrap; }
         <div class="kbox" data-step="2" data-until="3" style="left:35%;top:61.5%;width:57.5%;height:22.5%"></div>
         <div class="kbox" data-step="3" style="left:44%;top:36.4%;width:52.8%;height:11.6%"></div>
       </div>
-      <p class="credit">Expected motion from the planet mass, the star mass, the period and the Gaia parallax. Planet data from the NASA Exoplanet Archive. <a href="img/step7_known_hosts.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">Higher up means the star should move more. I computed it from the planet mass, the star mass, the period and the Gaia parallax. A fair test means more than 0.02 mas and a period I search. Planet data from the NASA Exoplanet Archive. <a href="img/step7_known_hosts.png" target="_blank" rel="noopener">Full size</a></p></div>
   </figure>
 </section>
 
 <!-- 12 -->
-<section class="slide two wide-r" data-title="First run on 100 stars" data-notes="With the tests done, the search ran on 100 random clean stars within 100 parsecs, 58 M dwarfs and 42 FGK stars. Each point is one star, and everything above the dashed line counts as a signal. 93 stars show nothing. (click) Six have a signal but a bad fit, so one circular orbit does not explain how they move. All six have a RUWE above 1.4, so they may be binaries that Gaia does not list, and I still have to check them in other catalogues. Three of them have periods between 89 and 92 days, very close to the false signal I showed you before. (click) One star fits well at 55.7 days, but it is only just above the limit. With a limit of 1 percent I expect about one false signal in 100 stars, so I do not call it a candidate. (click) So there is no convincing planet yet in these 100 stars. In 800 simulated stars without planets the search gave 7 false signals, and that is about the 1 percent it should give.">
+<section class="slide two wide-r" data-title="First run on 100 stars" data-notes="After the tests, the search ran on 100 random clean stars within 100 parsecs, 58 M dwarfs and 42 FGK stars. Each point is one star, and everything above the dashed line counts as a signal. 93 stars show nothing. (click) Six stars have a signal but a bad fit, so one circular orbit does not explain how they move. All six have a RUWE above 1.4, so they may be double stars that Gaia does not list. I still have to check them in other catalogues. Three of them have periods between 89 and 92 days, very close to the false signal I showed you before. (click) One star fits well at 55.7 days, but it is only just above the limit. My limit lets through about one false signal in 100 stars, so I do not call it a candidate. (click) So there is no convincing planet yet in these 100 stars. I also tested the search on 800 simulated stars without planets. It gave 7 false signals, and that is about the 1 percent it should give.">
   <div>
     <p class="mode"><i>5</i>first run</p>
     <h2 class="h">100 stars, no convincing planet yet</h2>
     <div class="num" style="grid-template-columns:repeat(3,1fr)">
       <div><b>93</b><span>no signal</span></div>
-      <div data-step="1"><b>6</b><span>a signal, but a <button type="button" class="term" data-g="badfit">bad fit</button></span></div>
-      <div data-step="2"><b>1</b><span>to check, at 55.7 d</span></div>
+      <div data-step="1"><b>6</b><span>a signal, but the orbit is a <button type="button" class="term" data-g="badfit">bad fit</button></span></div>
+      <div data-step="2"><b>1</b><span>to check, at 55.7 days</span></div>
     </div>
     <div style="margin-top:18px">
-      <p class="say" data-step="1" data-until="2">All six have a RUWE above 1.4, so they may be binaries that Gaia doesn’t list.</p>
-      <p class="say" data-step="2" data-until="3">It is just above the limit, and about <b>one false signal</b> in 100 stars is what I expect by chance.</p>
-      <p class="say" data-step="3">In 800 simulated stars without planets the search gave <b>7 false signals</b>, so about 1 % as planned.</p>
+      <p class="say" data-step="1" data-until="2">All six have a high <button type="button" class="term" data-g="ruwe">RUWE</button>, so they may be double stars that Gaia doesn’t list.</p>
+      <p class="say" data-step="2" data-until="3">It is only just above the limit. In 100 stars I expect about <b>one false signal</b> by chance, and this may be it.</p>
+      <p class="say" data-step="3">I also tested 800 simulated stars without planets. The search gave <b>7 false signals</b>, about 1 %, as it should.</p>
     </div>
   </div>
   <figure style="margin:0">
@@ -420,37 +432,37 @@ td:first-child { white-space:nowrap; }
         <img src="img/step8_first_run.png" alt="Best period of each of the 100 stars against the strength of its signal divided by the limit. Six bad fits and one star to check are above the limit" width="2079" height="1890">
         <div class="kbox" data-step="2" data-until="3" style="left:27.4%;top:56.4%;width:7%;height:6%"></div>
       </div>
-      <p class="credit">100 random clean stars within 100 pc, limit from 1,000 shuffles for each star. Data ESA/Gaia/DPAC, DR4. My fit. <a href="img/step8_first_run.png" target="_blank" rel="noopener">Full size</a></p></div>
+      <p class="credit">Each dot is one star, and above the dashed line counts as a signal. 100 random clean stars within 100 pc, with 1,000 shuffles for each. Data ESA/Gaia/DPAC, DR4. My fit. <a href="img/step8_first_run.png" target="_blank" rel="noopener">Full size</a></p></div>
   </figure>
 </section>
 
 <!-- 13 -->
-<section class="slide two" data-title="What this can't tell yet" data-notes="These are the limits I know about. (click) The biggest one is that the Gaia team already searched 5.8 million sources, mostly out to 200 parsecs, so my stars are probably among them and I may find few new planets or none. (click) But in their own test on Sun-like stars within 100 parsecs, they estimate that they catch about 39 percent of the planets between 1 and 20 Jupiter masses with periods from one year to 3,000 days, so there may be more to find. (click) My search only fits circles and one planet per star, so stretched orbits can be missed. (click) And my sample is a copy of the PLATO selection, so I need to compare it with the official catalogue. Because of the first point, I think that measuring what my search can and cannot detect should count as a result too.">
+<section class="slide two" data-title="What I can’t say yet" data-notes="These are the limits I know about. (click) The biggest one is that the Gaia team already searched 5.8 million sources, mostly out to 200 parsecs. My stars are probably among them, so I may find few new planets or none. (click) But the Gaia team also misses some. In their own test on Sun-like stars within 100 parsecs, they estimate that they find about 39 percent of the planets between 1 and 20 Jupiter masses with periods from one year to 3,000 days. So there may be more to find. (click) My search only fits circles and one planet per star, so it can miss stretched orbits. (click) And my list is a copy of the PLATO selection, so I need to compare it with the official one. Because of the first point, I also want to measure which planets my search can find and which ones it misses. I think that should count as a result too.">
   <div>
     <p class="kicker">limits</p>
-    <h2 class="h">What this can’t tell yet</h2>
-    <p class="say">I may find few new planets or none, so I also want to <b>measure what my search can detect</b>.</p>
-    <p class="credit" style="margin-top:20px">5,798,902 sources searched, Sahlmann et al. 2026 (arXiv:2612.02820). Completeness of 38.7 % for 1 to 20 Jupiter masses and 1 to 8.2 years, Gaia Collaboration, Sozzetti et al. 2026 (arXiv:2612.15775, Sect. 11).</p>
+    <h2 class="h">What I can’t say yet</h2>
+    <p class="say">I may find few new planets or none. So I also want to <b>measure which planets my search can find</b> and which ones it misses.</p>
+    <p class="credit" style="margin-top:20px">5,798,902 sources searched, Sahlmann et al. 2026 (arXiv:2612.02820). They find 38.7 % for 1 to 20 Jupiter masses and 1 to 8.2 years, Gaia Collaboration, Sozzetti et al. 2026 (arXiv:2612.15775, Sect. 11).</p>
   </div>
   <ol class="tl">
-    <li data-step="1"><b>Already searched</b><span>The Gaia team went through 5.8 million sources, and mine are probably among them.</span></li>
-    <li data-step="2"><b>But not complete</b><span>They estimate that they catch about 39 % of giant planets around Sun-like stars within 100 pc.</span></li>
-    <li data-step="3"><b>Only circles</b><span>One planet for each star, on a circular orbit. Stretched orbits can be missed.</span></li>
-    <li data-step="4"><b>Not the official catalogue</b><span>I still have to compare my sample with the PLATO Input Catalogue.</span></li>
+    <li data-step="1"><b>Gaia already searched</b><span>The Gaia team searched 5.8 million sources, and my stars are probably among them.</span></li>
+    <li data-step="2"><b>But they miss some</b><span>They estimate that they find about 39 % of the giant planets around Sun-like stars within 100 pc.</span></li>
+    <li data-step="3"><b>I only fit circles</b><span>I look for one planet per star, on a circular orbit. I can miss planets on stretched orbits.</span></li>
+    <li data-step="4"><b>My list is not the official one</b><span>I still have to compare it with the <button type="button" class="term" data-g="pic">PLATO Input Catalogue</button>.</span></li>
   </ol>
 </section>
 
 <!-- 14 -->
-<section class="slide two" data-title="Questions for you" data-notes="These are the questions where I need your advice. (click) First the distance. 100 parsecs gives me 5,066 clean stars, and downloading their data takes about 28 hours. 200 parsecs gives 18,993 stars and more candidates, but the signals are smaller. (click) Then I would like to know how many stars the official PLATO Input Catalogue has within 100 parsecs, so I can check my own number. (click) And for the stars with a signal, I would like to know which checks you would do first, and which other data we could use. While I wait I can look at the seven stars from the first run and start to measure the detection limits.">
+<section class="slide two" data-title="Questions for you" data-notes="These are the questions where I need your advice. (click) First the distance. 100 parsecs gives me 5,066 clean stars, and downloading their data takes about 28 hours. 200 parsecs gives 18,993 clean stars and more candidates, but the signals are smaller. (click) Then I would like to know how many stars the official PLATO Input Catalogue has within 100 parsecs, so I can check my own number. (click) And when a star has a signal, I would like to know what you would check first, and which other data we could use. While I wait I can look at the seven stars from the first run, and start to measure which planets my search can find.">
   <div>
     <p class="kicker">questions for you</p>
     <h2 class="h">Where I would like your advice</h2>
-    <p class="say">Next I will check the seven stars with a signal and start to measure the detection limits.</p>
+    <p class="say">Next I will check the seven stars with a signal, and start to measure which planets my search can find.</p>
   </div>
   <ol class="tl">
-    <li data-step="1"><b>100 or 200 pc?</b><span>5,066 clean stars with stronger signals, or 18,993 stars with more candidates. The download for 100 pc takes about 28 hours.</span></li>
-    <li data-step="2"><b>How many PLATO stars?</b><span>I count 6,939 within 100 pc. How many does the official catalogue have?</span></li>
-    <li data-step="3"><b>Which checks first?</b><span>For a star with a signal, which tests and which other data would you use?</span></li>
+    <li data-step="1"><b>100 or 200 pc?</b><span>At 100 pc I have 5,066 clean stars and bigger signals. At 200 pc I have 18,993 clean stars and more candidates, but smaller signals.</span></li>
+    <li data-step="2"><b>How many PLATO stars?</b><span>I count 6,939 within 100 pc. How many are in the official list?</span></li>
+    <li data-step="3"><b>Which checks first?</b><span>When a star has a signal, what would you check first, and with which other data?</span></li>
   </ol>
 </section>
 
@@ -458,7 +470,7 @@ td:first-child { white-space:nowrap; }
 <section class="slide" data-title="In short" data-notes="So I have a clean sample of PLATO stars, and a search that finds Gaia's period in all three test stars that have one, and I know several cases where it fails. In the first 100 stars there is no convincing planet yet. Thank you so much, and I am happy to go through the notebook with you.">
   <div>
     <p class="kicker">in short</p>
-    <p class="close-q">I have 5,066 clean PLATO stars within 100 parsecs, and a search I tested on orbits that are already known.</p>
+    <p class="close-q">I have 5,066 clean PLATO stars within 100 parsecs, and a search that I tested on orbits we already know.</p>
     <p class="say" style="margin-top:28px">Thank you. I look forward to your ideas.</p>
     <p class="credit" style="margin-top:28px;max-width:110ch">This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC) · Gaia DR4 · planet data from the NASA Exoplanet Archive · PLATO selection after Montalto et al. 2026 and Nascimbeni et al. 2025 · candidate list Gaia Collaboration, Sozzetti et al. 2026 · single-star fits with ESA’s gaiasupdate · page built with Claude (Anthropic) from my notebook</p>
   </div>
@@ -527,7 +539,7 @@ const HOOKS = {};
     marks.forEach(([l, c], i) => { l.setAttribute("y2", R(t.m[i])); c.setAttribute("cy", R(t.m[i])); });
     const x = P(t.P); cur.setAttribute("x1", x); cur.setAttribute("x2", x); dot.setAttribute("cx", x); dot.setAttribute("cy", F(t.power));
     const p = t.P < 100 ? t.P.toFixed(1) : Math.round(t.P).toLocaleString("en-GB");
-    $("trialOut").textContent = `${p} d`; $("trial").setAttribute("aria-valuetext", `${p} days`);
+    $("trialOut").textContent = `${p} days`; $("trial").setAttribute("aria-valuetext", `${p} days`);
     $("trialPow").textContent = `this orbit explains ${Math.round(100 * t.power)} % of the motion`;
   }
   $("trial").oninput = (e) => show(+e.target.value);
@@ -539,19 +551,22 @@ document.querySelectorAll(".slider").forEach((s) => s.addEventListener("click", 
 
 // glossary: click a dotted term
 const GLOSS = {
+  pc: ["Parsec", "A unit of distance in astronomy, written pc. One parsec is about 3.26 light-years, so 100 parsecs is about 326 light-years."],
+  fgk: ["FGK stars", "Stars similar to the Sun. F stars are a little hotter, K stars are a little cooler, and the Sun is a G star."],
+  mdw: ["M dwarfs", "Small, cool and faint red stars. They are lighter than the Sun, so a planet moves them more."],
   plato: ["PLATO", "ESA's next planet-hunting mission, planned for launch in 2027. It will watch bright stars for small dips in their light, which happen when a planet passes in front of its star."],
   lops2: ["LOPS2", "The first field that PLATO will observe for a long time, in the southern sky. It covers about 2,149 square degrees, around 5 percent of the whole sky (Nascimbeni et al. 2025)."],
   wobble: ["The wobble", "A planet and its star both move around their common centre of mass. The star is much heavier, so it moves only a little, and Gaia can see that motion for giant planets around nearby stars."],
-  epoch: ["Epoch astrometry", "Every single position Gaia measured for a star, each with its time, and not only the final parallax and proper motion. DR4 is the first release that publishes them, so anyone can refit how a star moves and look for orbits."],
+  epoch: ["Epoch astrometry", "The name for every single position measurement of a star, each with its time. Before, Gaia only gave the final result for each star. DR4 is the first release that publishes them, so anyone can look for orbits in them."],
   pic: ["PLATO Input Catalogue", "The list of stars that PLATO can observe, chosen by brightness, colour and position. I used its published cuts on Gaia DR4 data, so my sample is close to it but not the same."],
   absmag: ["Absolute magnitude", "How bright a star would look from 10 parsecs away, so stars at different distances can be compared. I compute it from the brightness and the parallax. Small numbers mean bright stars."],
   cand: ["Gaia's candidate list", "The DR4 catalogue of possible exoplanets from the Gaia team, with 9,595 rows. I call a match strong when Gaia gives a planet probability above 0.5. They all still need to be confirmed."],
-  nss: ["Non-single-star tables", "The part of Gaia DR4 that lists stars with a companion, for example an orbit, an eclipse or an acceleration. They gave 11,157 solutions for 7,405 of my stars."],
+  nss: ["Non-single-star tables", "The part of Gaia DR4 that lists stars that are not alone, for example because Gaia sees an orbit or an eclipse. They gave 11,157 solutions for 7,405 of my stars."],
   plx: ["Parallax", "The small yearly shift of a star caused by the Earth, and Gaia with it, going around the Sun. The nearer the star, the bigger the shift, so it gives the distance."],
-  psi3: ["3ψ term", "ψ is the direction in which Gaia scans the star. When two close stars are seen as one, the measured position shifts with ψ, and Gaia tests for this with a wave that repeats three times in one full turn. It can look like an orbit, so I fit both together."],
+  psi3: ["Scan effect, or 3ψ term", "Gaia scans a star from many directions, and the direction is called ψ. When two close stars are seen as one, the measured position changes with ψ. Gaia tests for this with a wave that repeats three times in one full turn. It can look like an orbit, so I fit both together."],
   ruwe: ["RUWE", "A number that says how well a single star explains the Gaia data. It is near 1 for a good fit, and above about 1.4 something else may be going on, like a second star or a planet."],
   mas: ["Milliarcsecond", "A very small angle, one thousandth of an arcsecond. A two euro coin seen from about 5,300 kilometres away is one milliarcsecond wide."],
-  badfit: ["Bad fit", "I use this name when the chi square per degree of freedom is still 3 or more after the best orbit is taken out. Near 1 is a good fit. The value 3 is my own choice and not a standard."]
+  badfit: ["Bad fit", "Even the best circular orbit does not explain how the star moves. I use this name when the chi square per degree of freedom is still 3 or more, where 1 is a good fit. The value 3 is my own choice and not a standard."]
 };
 const gl = $("gloss");
 function openGloss(btn) {
