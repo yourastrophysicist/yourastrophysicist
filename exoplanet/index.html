@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>try{var t=localStorage.getItem("yas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+    <title>The PLATO Input Catalogue of Targets (tPIC2.2) · yourastro.space</title>
+    <meta name="description" content="Presentasi paper Montalto, Piotto, dkk. (2026) tentang katalog target misi ESA PLATO (tPIC2.2) untuk bidang pengamatan LOPS2.">
+    <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;400;600&family=Inter+Tight:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f2f2f2; --panel: #fafafa; --surface: #ffffff;
+            --blue: #141ef0; --blue-deep: #0a10a8;
+            --blue-soft: rgba(20, 30, 240, .08); --blue-line: rgba(20, 30, 240, .28);
+            --grey-btn: #e4e4e8; --grey-btn-hover: #d6d6dc;
+            --display: 'Antonio', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+            --text: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            color-scheme: light;
+        }
+        :root[data-theme="dark"] {
+            --bg: #070b2e; --panel: #0b1038; --surface: #0f1545;
+            --blue: #8a92ff; --blue-deep: #c3c7ff;
+            --blue-soft: rgba(138, 146, 255, .12); --blue-line: rgba(138, 146, 255, .3);
+            --grey-btn: #161d55; --grey-btn-hover: #1f2770;
+            color-scheme: dark;
+        }
+
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html, body { height: 100%; margin: 0; }
+        body {
+            background: var(--bg); color: var(--blue);
+            font: 400 17px/1.55 var(--text);
+            -webkit-font-smoothing: antialiased;
+            overflow: hidden;
+        }
+        a { color: var(--blue); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+        a:hover { color: var(--blue-deep); }
+        button { font: inherit; color: inherit; }
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+        ::selection { background: var(--blue); color: var(--bg); }
+        @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; animation: none !important; } }
+
+        /* the deck: one slide fills the window, in the frame of the site */
+        .deck { position: fixed; inset: 0; border: 5px solid var(--blue); background: var(--bg); user-select: none; -webkit-user-select: none; cursor: default; }
+        .slide { position: absolute; inset: 0; display: none; padding: clamp(20px, 4vh, 46px) clamp(24px, 5vw, 72px) 74px; overflow: auto; }
+        .slide.on { display: grid; animation: in .32s ease-out; }
+        .slide:not(.on) { display: none !important; }
+        @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        .kicker { font: 600 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+        .kicker::before { content: '[ '; opacity: .6; }
+        .kicker::after { content: ' ]'; opacity: .6; }
+        .big { font: 200 clamp(48px, 9.2vh, 118px)/.88 var(--display); text-transform: uppercase; margin: 0; }
+        .h { font: 200 clamp(36px, 6.4vh, 78px)/.92 var(--display); text-transform: uppercase; margin: 0 0 clamp(14px, 2.2vh, 24px); }
+        .lead { font-size: clamp(18px, 2.3vh, 23px); line-height: 1.45; max-width: 38ch; margin: 16px 0 0; }
+        .meta { font: 400 13px/1.7 var(--mono); margin-top: 22px; }
+        .meta b { font-weight: 600; }
+
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); align-items: center; }
+        .two.wide-r { grid-template-columns: .88fr 1.12fr; }
+        .two.wide-l { grid-template-columns: 1.12fr .88fr; }
+
+        .stack > * + * { margin-top: 13px; }
+        .say { font-size: clamp(16px, 2.2vh, 21px); line-height: 1.48; max-width: 46ch; margin: 0; }
+        .say b { font-weight: 700; }
+
+        /* step-by-step reveal */
+        [data-step] { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; }
+        [data-step].in { opacity: 1; transform: none; }
+        [data-step]:not(.in) { pointer-events: none; }
+
+        /* real lecture figures */
+        .fig-box { margin: 0; background: #fff; border: 1px solid var(--blue-line); padding: 6px; }
+        .fig-box img { display: block; width: 100%; max-height: 62vh; object-fit: contain; margin: 0 auto; }
+        .fig-pair { display: grid; gap: 12px; }
+        .fig-pair .fig-box img { max-height: 33vh; }
+        .credit { font: 400 11px/1.45 var(--mono); opacity: .82; margin-top: 7px; }
+
+        /* stat cards */
+        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+        .stat { padding: 12px 14px; background: var(--panel); border: 1px solid var(--blue-line); }
+        .stat b { display: block; font: 200 clamp(32px, 5vh, 54px)/1 var(--display); }
+        .stat span { font: 400 12px/1.4 var(--mono); }
+
+        /* clean tables */
+        .tbl { width: 100%; border-collapse: collapse; font-size: clamp(13px, 1.75vh, 16px); background: var(--panel); border: 1px solid var(--blue-line); }
+        .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--blue-line); text-align: left; }
+        .tbl th { font: 600 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--blue-soft); }
+
+        /* formula box */
+        .eq { padding: 10px 14px; background: var(--panel); border: 1px solid var(--blue-line); font: 400 clamp(13px, 1.8vh, 16px)/1.5 var(--mono); }
+
+        /* controls */
+        .nav { position: fixed; left: 5px; right: 5px; bottom: 5px; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--bg); border-top: 1px solid var(--blue-line); z-index: 5; font: 400 13px var(--mono); }
+        .nav button { min-width: 40px; min-height: 34px; padding: 0 10px; border: 1px solid var(--blue); background: transparent; color: var(--blue); cursor: pointer; font: 600 13px var(--mono); }
+        .nav button:hover { background: var(--blue-soft); }
+        .nav .bar { flex: 1; height: 4px; background: var(--blue-line); }
+        .nav .bar i { display: block; height: 100%; background: var(--blue); transition: width .3s; }
+
+        .notes { position: fixed; right: 16px; bottom: 64px; width: min(500px, 92vw); max-height: 52vh; overflow: auto; padding: 14px 16px; background: var(--surface); border: 1px solid var(--blue); font-size: 15px; line-height: 1.55; z-index: 6; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
+        .notes b { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+        .black { position: fixed; inset: 0; background: #000; z-index: 50; }
+
+        /* presenter view: only the presenter sees this window */
+        .presenter { position: fixed; inset: 0; padding: 24px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; background: var(--bg); color: var(--blue); z-index: 60; }
+        .presenter .p-top { display: flex; justify-content: space-between; align-items: baseline; font: 600 15px var(--mono); }
+        .presenter .p-clock { font: 200 60px/1 var(--display); }
+        .presenter .p-title { font: 400 28px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+        .presenter .p-notes { font-size: 22px; line-height: 1.55; overflow: auto; max-width: 72ch; padding-right: 8px; white-space: pre-line; }
+        .presenter .p-next { font: 400 14px var(--mono); opacity: .8; margin: 0 0 8px; }
+        .presenter .p-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+        .presenter .p-btns button { min-height: 50px; min-width: 120px; padding: 0 16px; border: 1px solid var(--blue); background: transparent; color: var(--blue); font: 600 15px var(--mono); cursor: pointer; }
+        .presenter .p-btns button:hover { background: var(--blue-soft); }
+
+        @media (max-width: 900px) {
+            body { overflow: auto; }
+            .two, .two.wide-r, .two.wide-l { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+    <!-- 01 -->
+    <section class="slide two wide-r" data-title="Judul · The PLATO Input Catalogue (tPIC2.2)" data-notes="Halo teman-teman di Ruang Postulat, terima kasih sudah hadir. Malam ini kita bedah paper Montalto, Piotto, dan rekan-rekan tahun 2026 berjudul The PLATO Input Catalogue of targets (tPIC) for the first Long Pointing Field, arXiv 2604.03369.
+
+Sedikit konteks pribadi, Prof. Giampaolo Piotto adalah dosen mata kuliah Exoplanetary Astrophysics saya di Padova, dan tim Padova bersama INAF memang bertanggung jawab menyusun katalog target misi ESA PLATO ini.
+
+(klik) Katalog publik pertama ini disebut tPIC2.2, berisi 217.741 bintang target untuk bidang pengamatan jangka panjang pertama di langit selatan, yaitu LOPS2, menjelang peluncuran PLATO yang ditargetkan April sampai Mei 2027.">
+        <div>
+            <p class="kicker">ruang postulat · bedah paper · 3 jan 2027</p>
+            <h1 class="big">The PLATO Input Catalogue (tPIC2.2)</h1>
+            <p class="lead">Memilih 217.741 bintang target misi ESA PLATO di bidang LOPS2 menggunakan data Gaia DR3 dan peta debu 3D.</p>
+            <p class="meta" data-step="1"><b>Montalto, Piotto, dkk. (2026)</b> · A&amp;A (<a href="https://arxiv.org/abs/2604.03369" target="_blank" rel="noopener">arXiv:2604.03369</a>)<br>Presenter: <b>Jessica Syafaq Muthmaina</b> · MSc Astrophysics &amp; Cosmology, Padova</p>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_58.png" alt="Konfigurasi 26 kamera PLATO dan bidang pandang LOPS2">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 58 (ESA/OHB; Cabrera et al. 2026)</p>
+        </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="slide two wide-l" data-title="Masalah · Sudut Kosong & Bintang Terang" data-notes="Pertama, kenapa misi PLATO dan katalog tPIC ini penting? Lihat grafik atas di kanan. Kalau kita plot densitas rata-rata terhadap massa untuk eksoplanet dengan periode orbit lebih dari 80 hari, dan presisi radius 5% serta massa 10%, daerah super-Earth dan mini-Neptune hampir kosong. Yang ada cuma planet Tata Surya dan segelintir raksasa gas. Itu bukan berarti planetnya tidak ada, tapi bias teknologi.
+
+(klik) Grafik bawah menjelaskan penyebabnya. Survei transit seperti Kepler sengaja mengamati bintang redup, magnitudo 14 sampai 16, supaya dapat banyak bintang sekaligus. Sebaliknya, spektroskopi radial velocity dari Bumi butuh banyak foton, jadi hanya efektif untuk bintang terang di bawah magnitudo 11.
+
+(klik) Akibatnya dua sampel ini nyaris tidak beririsan. Dari lebih dari 6.000 eksoplanet yang diketahui, hanya sebagian kecil yang punya ukuran radius sekaligus massa. Pelajarannya jelas: misi transit masa depan harus menargetkan bintang terang.">
+        <div>
+            <p class="kicker">latar belakang · bias observasi</p>
+            <h2 class="h">Mengapa sudut periode panjang masih kosong?</h2>
+            <div class="stack">
+                <p class="say" data-step="1">Pada periode <b><i>P</i> &gt; 80 hari</b> (Merkurius 88 hari) dengan presisi 5% radius dan 10% massa, hampir tidak ada eksoplanet kecil yang terkarakterisasi di sekitar bintang mirip Matahari.</p>
+                <p class="say" data-step="2"><b>Dikotomi magnitudo:</b> survei transit seperti Kepler menargetkan bintang redup (<i>V</i> ~ 14–16), sedangkan follow-up <b>radial velocity (RV)</b> butuh bintang terang (<i>V</i> &le; 11 mag).</p>
+                <p class="say" data-step="3"><b>Pelajaran utama:</b> misi transit berikutnya harus menargetkan bintang terang agar radius dan massa bisa diukur pada bintang yang sama.</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_07.png" alt="Plot densitas rata-rata vs massa untuk periode lebih dari 80 hari">
+            </figure>
+            <figure class="fig-box" data-step="2">
+                <img src="img/slide_12.png" alt="Distribusi magnitudo bintang dari survei transit dan radial velocity">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 7 &amp; 12 (Rauer et al. 2025; Piotto)</p>
+        </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="slide two wide-r" data-title="Misi PLATO · 26 Kamera & Batas Telemetri" data-notes="Bagaimana PLATO menjawab tantangan bintang terang di bidang yang sangat luas? Alih-alih satu cermin besar 90 cm seperti Kepler, PLATO memecah optiknya menjadi 26 kamera refraktif kecil: 24 kamera normal dengan aperture ekuivalen 12 cm pada cadence 25 detik, plus 2 kamera cepat di pita biru dan merah pada cadence 2,5 detik untuk bintang paling terang.
+
+(klik) Total bidang pandangnya sekitar 2.132 derajat persegi, dua puluh kali lebih luas dari Kepler. Kamera-kamera ini disusun dalam empat kelompok berisi enam kamera yang saling tumpang tindih, sehingga pusat bidang dilihat oleh 24 kamera dan tepinya oleh 6, 12, atau 18 kamera.
+
+(klik) Nah, di sinilah alasan langsung kenapa paper tPIC ini ada. Jika semua piksel dari 26 kamera dikirim penuh, volumenya lebih dari 100 Terabit per hari, jauh melampaui kapasitas downlink dari titik L2. Karena itu, fotometri dan sentroid harus dihitung langsung di wahana hanya untuk bintang yang sudah dipilih terlebih dahulu, ditambah potongan piksel kecil atau imagette untuk sekitar 20.000 bintang. Tanpa tPIC, komputer di wahana tidak tahu bintang mana yang harus diukur.">
+        <div>
+            <p class="kicker">instrumen · kendala telemetri</p>
+            <h2 class="h">26 kamera dan batas downlink dari L2</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>24 kamera normal</b> (cadence 25 s, filter putih 500–1000 nm) + <b>2 kamera cepat</b> (cadence 2,5 s, biru &amp; merah) di titik Lagrange <b>L2</b>.</p>
+                <p class="say" data-step="2">Bidang pandang total <b>~2.132 deg²</b>, diputar 90° tiap 3 bulan agar panel surya tetap menghadap Matahari. Skala piksel <b>15″/piksel</b>.</p>
+                <p class="say" data-step="3">Data penuh &gt; <b>100 Tbit/hari</b> tidak muat di downlink. Maka target harus diseleksi di awal lewat <b>tPIC</b>: <i>imagette</i> untuk ~20.000 bintang, dan fotometri <i>on-board</i> untuk sisanya.</p>
+            </div>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_59.png" alt="Data payload PLATO: CCD subfield, imagette, dan simulasi kurva cahaya">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 59 (PLATOSim, Janssen et al. 2014; J. Cabrera)</p>
+        </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="slide two wide-r" data-title="Metode · Radius, Massa, dan Umur" data-notes="Satu hal unik dari PLATO adalah kurva cahaya yang sama dipakai untuk dua hal sekaligus. Pertama, deteksi transit memberi rasio radius planet terhadap bintang dan inklinasi orbit.
+
+(klik) Kedua, osilasi bintang atau asteroseismologi dari kurva cahaya yang sama memberi radius bintang, massa bintang, dan yang paling langka: umur bintang. Karena umur planet sama dengan umur bintang induknya, kita akhirnya dapat umur planet. Di kelas Prof. Piotto menekankan kenapa ini krusial: atmosfer Bumi saja sudah berubah setidaknya empat kali dalam 4,5 miliar tahun, jadi spektrum atmosfer tanpa informasi umur sulit ditempatkan dalam jalur evolusi.
+
+(klik) Ketiga, untuk pertama kalinya follow-up RV dari Bumi menjadi bagian resmi dari misi antariksa, untuk mengukur massa sejati planet. Target tolok ukurnya, Bumi di sekitar bintang mirip Matahari pada V = 10: presisi 3% radius, 10% massa, dan 10% umur.">
+        <div>
+            <p class="kicker">metode · karakterisasi penuh</p>
+            <h2 class="h">Satu kurva cahaya plus RV dari Bumi</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>Transit:</b> mengukur <i>R</i><sub>p</sub> / <i>R</i><sub>★</sub> dan inklinasi orbit <i>i</i>.</p>
+                <p class="say" data-step="2"><b>Asteroseismologi:</b> dari kurva cahaya yang sama, menghasilkan <i>R</i><sub>★</sub>, <i>M</i><sub>★</sub>, dan <b>umur</b> (<i>t</i><sub>p</sub> &simeq; <i>t</i><sub>★</sub>).</p>
+                <p class="say" data-step="3"><b>Follow-up RV dari Bumi:</b> menghasilkan massa sejati <i>M</i><sub>p</sub> karena <i>i</i> sudah diketahui. Tolok ukur <i>V</i> = 10: <b>3% radius, 10% massa, 10% umur</b>.</p>
+            </div>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_66.png" alt="Diagram metode PLATO: transit, asteroseismologi, dan RV dari Bumi">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 66 (Piotto)</p>
+        </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide two wide-l" data-title="Arsitektur PIC & Bidang LOPS2" data-notes="Di dalam paper ini dijelaskan bahwa PLATO Input Catalogue atau PIC lengkap sebenarnya gabungan dari empat sub-katalog. tPIC adalah katalog target untuk sains inti eksoplanet dan asteroseismologi. Selain itu ada fgPIC untuk fine guidance wahana, cPIC untuk kalibrasi instrumen dan PSF, serta scvPIC untuk validasi sains. Paper Montalto, Piotto, dkk. 2026 ini secara khusus merilis bagian tPIC2.2.
+
+(klik) Di mana bidang pengamatan pertamanya? Namanya LOPS2, Long-duration Observation Phase field at South, berpusat di asensio rekta 6 jam 21 menit dan deklinasi minus 48 derajat. Dipilih di belahan langit selatan agar bisa di-follow-up oleh spektrograf paling presisi di Bumi seperti ESPRESSO di VLT, HARPS, dan nantinya ELT.
+
+(klik) Bidang ini juga menyerempet bidang Galaksi untuk memaksimalkan jumlah bintang, dan mencakup sebagian besar zona pandang kontinu TESS serta JWST, ditambah Awan Magellan Besar dan 367 gugus terbuka.">
+        <div>
+            <p class="kicker">arsitektur katalog · bidang lops2</p>
+            <h2 class="h">Empat sub-katalog PIC &amp; bidang LOPS2</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>PIC = tPIC + fgPIC + cPIC + scvPIC</b>. Paper ini merilis publik versi <b>tPIC2.2</b> untuk program sains inti.</p>
+                <p class="say" data-step="2"><b>LOPS2</b> berpusat di <i>&alpha;</i> &approx; 6<sup>h</sup>21<sup>m</sup>, <i>&delta;</i> &approx; &minus;48° (langit selatan), agar optimal untuk follow-up ESPRESSO, HARPS, dan ELT.</p>
+                <p class="say" data-step="3">Mencakup sebagian besar TESS CVZ &amp; JWST CVZ, LMC, 367 gugus terbuka, dan ratusan kandidat planet TESS yang sudah ada.</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_81.png" alt="Diagram komponen PIC: tPIC, fgPIC, cPIC, scvPIC">
+            </figure>
+            <figure class="fig-box" data-step="2">
+                <img src="img/slide_69.png" alt="Lokasi bidang LOPS2 di langit selatan">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 81 &amp; 69 (Piotto et al. 2026; Nascimbeni et al. 2025)</p>
+        </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="slide two wide-r" data-title="Sampel Bintang · P1, P2, P4, P5 & Color Sample" data-notes="Sesuai dokumen persyaratan sains ESA atau SciRD, target tPIC dibagi menjadi empat sampel utama: P1, P2, P4, dan P5. Sampel P3 dulu ada tapi sudah dihapus karena alasan historis, namun penomoran yang lain tetap dipertahankan.
+
+(klik) P1 dan P2 adalah bintang katai dan subraksasa tipe F5 sampai K7 yang paling terang, dengan syarat noise acak di bawah 50 ppm per jam agar transit Bumi dan asteroseismologi tercapai. P1 mensyaratkan minimal 15.000 bintang hingga V = 11 secara kumulatif, sedangkan P2 minimal 1.000 bintang hingga V = 8,5.
+
+(klik) P4 adalah sampel katai M hingga V = 16, minimal 5.000 bintang, sedangkan P5 adalah sampel statistik besar katai FGK hingga V = 13, minimal 245.000 bintang kumulatif. Selain itu ada Color Sample, sekitar 300 bintang di pusat LOPS2 yang diamati dua kamera cepat pada cadence 2,5 detik di pita biru dan merah.">
+        <div>
+            <p class="kicker">persyaratan sains · tabel 1 paper</p>
+            <h2 class="h">Empat sampel utama &amp; Color Sample</h2>
+            <table class="tbl" data-step="1">
+                <thead>
+                    <tr><th>Sampel</th><th>Target (kumulatif)</th><th>Tipe Spektrum</th><th>Batas <i>V</i></th><th>Noise (1 jam)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><b>P1</b></td><td>&ge; 15.000 (goal 20.000)</td><td>FGK (F5–K7)</td><td>&le; 11</td><td>&lt; 50 ppm</td></tr>
+                    <tr><td><b>P2</b></td><td>&ge; 1.000</td><td>FGK (F5–K7)</td><td>&le; 8,5</td><td>&lt; 50 ppm</td></tr>
+                    <tr><td><b>P4</b></td><td>&ge; 5.000</td><td>Katai M</td><td>&le; 16</td><td>—</td></tr>
+                    <tr><td><b>P5</b></td><td>&ge; 245.000</td><td>F5–late K</td><td>&le; 13</td><td>~80 ppm</td></tr>
+                    <tr><td><b>Color</b></td><td>300 (maks 325/pointing)</td><td>Semua HRD</td><td>terang</td><td>2,5 s (B &amp; R)</td></tr>
+                </tbody>
+            </table>
+            <p class="credit" data-step="2">Catatan: P3 dihapus karena alasan historis; penomoran tetap. P1, P2, P4, P5 diamati di 500–1000 nm; Color Sample di biru (500–675 nm) &amp; merah (675–1000 nm).</p>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_87.png" alt="Ringkasan persyaratan sampel bintang PLATO">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 87 (Piotto)</p>
+        </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="slide two wide-r" data-title="Metodologi · Gaia DR3, Debu 3D & TRILEGAL" data-notes="Bagaimana cara memilah mana bintang katai FGK, katai M, dan mana bintang raksasa pengotor dari data mentah? Penulis menggabungkan astrometri dan fotometri Gaia DR3 dengan peta 3D medium antarbintang lokal untuk menghitung ekstingsi dan reddening A_V hampir di seluruh target.
+
+(klik) Karena posisi bintang di diagram warna-magnitudo observasi masih tercampur, mereka menjalankan 10 simulasi Galaksi TRILEGAL v1.6 seluas masing-masing 10 derajat persegi dengan fraksi biner 30%. Dari simulasi ini mereka mencari garis batas linear terbaik di CMD yang sudah di-dereddening, dengan memaksimalkan metrik S = jumlah target dikurangi jumlah kontaminan, untuk rentang temperatur efektif 3850 hingga 6550 K dan log g lebih dari 3,5.
+
+(klik) Untuk memperhitungkan ketidakpastian observasi, posisi batas biru digeser sebesar plus 5 sigma secara konservatif agar target valid tidak terbuang. Terakhir, magnitudo Gaia DR3 ditransformasi secara homogen ke pita Johnson V dan magnitudo PLATO, lalu dihitung noise-to-signal ratio serta kontaminasi fluks tetangga karena skala piksel PLATO cukup lebar, 15 detik busur per piksel.">
+        <div>
+            <p class="kicker">metodologi · gaia dr3 &amp; simulasi</p>
+            <h2 class="h">Seleksi target &amp; koreksi ekstingsi 3D</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>Input:</b> astrometri &amp; fotometri <b>Gaia DR3</b> + peta debu antarbintang <b>3D</b> untuk estimasi <i>reddening</i> (<i>A<sub>V</sub></i>).</p>
+                <p class="say" data-step="2"><b>Simulasi TRILEGAL v1.6</b> (10 bidang &times; 10 deg², 30% biner) memetakan bintang 3850 &lt; <i>T</i><sub>eff</sub> &lt; 6550 K dan log <i>g</i> &gt; 3,5 pada CMD ter-<i>dereddening</i>, memaksimalkan <i>S</i> = <i>N</i><sub>targ</sub> &minus; <i>N</i><sub>cont</sub> + margin konservatif <b>+5<i>&sigma;<sub>b</sub></i></b>.</p>
+                <p class="say" data-step="3"><b>Kalibrasi &amp; NSR:</b> transformasi homogen ke pita Johnson <i>V</i> dan magnitudo PLATO, plus evaluasi kontaminasi fluks bintang tetangga (skala piksel 15″/px).</p>
+            </div>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_73.png" alt="Anggaran sinyal dan noise tPIC dibanding Kepler dan TESS">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 73 (tPIC noise budget vs Kepler Q3 &amp; TESS)</p>
+        </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="slide two wide-l" data-title="Hasil · Isi Katalog tPIC2.2 di LOPS2" data-notes="Inilah hasil utama dari tPIC2.2 untuk bidang LOPS2. Total ada 217.741 bintang.
+
+(klik) Di dalamnya terdapat 202.315 bintang katai dan subraksasa FGK dengan jarak median 512 parsec, dan 15.037 katai M dengan jarak median 133 parsec. Jarak katai M jauh lebih dekat karena secara intrinsik redup.
+
+(klik) Selain itu, lewat Exo-MerCat (gabungan Exoplanet.eu, NASA Exoplanet Archive, dan Open Exoplanet Catalog), tPIC2.2 juga menyertakan 789 bintang inang eksoplanet yang sudah dikonfirmasi maupun masih kandidat di dalam LOPS2, lengkap dengan bitmask tPICplanetFlag dan pembaruan tiap 3 bulan sekali.
+
+(klik) Penulis juga membangun algoritma homogen untuk menurunkan T_eff, radius, dan massa bintang dari observabel Gaia, dan hasilnya konsisten dengan katalog asPIC1.1 berbasis Gaia DR2 maupun TICv8.2 dari TESS. Semua persyaratan sains PLATO terpenuhi.">
+        <div>
+            <p class="kicker">hasil utama · lops2</p>
+            <h2 class="h">Isi tPIC2.2: 217.741 bintang</h2>
+            <div class="stats" data-step="1">
+                <div class="stat"><b>217.741</b><span>total bintang di tPIC2.2 (LOPS2)</span></div>
+                <div class="stat"><b>202.315</b><span>katai &amp; subraksasa FGK (median <b>512 pc</b>)</span></div>
+                <div class="stat"><b>15.037</b><span>katai M (median <b>133 pc</b>)</span></div>
+                <div class="stat"><b>789</b><span>bintang inang eksoplanet (dikonfirmasi &amp; kandidat)</span></div>
+            </div>
+            <div class="stack" style="margin-top:14px">
+                <p class="say" data-step="2">Parameter fisis (<i>T</i><sub>eff</sub>, <i>R</i><sub>★</sub>, <i>M</i><sub>★</sub>) diturunkan secara homogen dari astrometri &amp; fotometri Gaia DR3.</p>
+                <p class="say" data-step="3">Konsisten dengan <code>asPIC1.1</code> dan <code>TICv8.2</code>. Daftar inang planet (via Exo-MerCat) diperbarui setiap rotasi 3 bulan.</p>
+            </div>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_76.png" alt="Tabel ekspektasi jumlah deteksi planet PLATO">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 76 (Rauer et al. 2025; Heller et al. 2021; Cabrera et al. 2026)</p>
+        </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="slide two wide-r" data-title="Prime Sample · Dua Metrik Prioritas" data-notes="Dari 200 ribuan bintang ini, konsorsium PLATO berkomitmen untuk melakukan follow-up spektroskopi RV terhadap setiap kandidat planet yang ditemukan pada subset bernama Prime Sample, berisi 15.000 bintang terbaik, dengan seluruh sampel P2 otomatis masuk ke dalamnya.
+
+(klik) Bagaimana memilih 15.000 bintang itu? Tim Padova bersama Valerio Nascimbeni merancang dua metrik. Pertama, metrik M2, bersifat absolut: proporsional dengan SNR deteksi transit planet 1 radius Bumi di zona laik huni. Jika M2 lebih besar dari 1, planet itu terdeteksi dalam fase pengamatan minimal 2 tahun.
+
+(klik) Kedua, metrik R2, bersifat relatif: mengukur seberapa mudah mengonfirmasi massa 1 massa Bumi lewat RV di zona laik huni, dinormalisasi ke kembaran Bumi di sekitar bintang G2V pada magnitudo V = 11. Dua-duanya memprioritaskan bintang yang terang, berukuran kecil, dan berada di bagian tengah bidang pandang yang dilihat 24 kamera.">
+        <div>
+            <p class="kicker">prime sample · 15.000 bintang</p>
+            <h2 class="h">Dua metrik untuk follow-up RV</h2>
+            <div class="stack">
+                <p class="say" data-step="1">Konsorsium berkomitmen melakukan <b>follow-up RV</b> untuk setiap kandidat planet di <b>Prime Sample</b> (15.000 bintang; seluruh P2 masuk otomatis).</p>
+                <p class="say" data-step="2"><b>Metrik &#x1D4DC;<sub>2</sub> (absolut):</b> proporsional dengan SNR transit planet 1 <i>R</i><sub>&oplus;</sub> di zona laik huni (&#x1D4DC;<sub>2</sub> &gt; 1 berarti terdeteksi dalam &ge; 2 tahun).</p>
+                <p class="say" data-step="3"><b>Metrik &#x1D4E1;<sub>2</sub> (relatif):</b> kemudahan konfirmasi RV planet 1 <i>M</i><sub>&oplus;</sub> di zona laik huni relatif terhadap Bumi–G2V pada <i>V</i> = 11.</p>
+            </div>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_82.png" alt="Dua metrik Prime Sample PLATO: M2 dan R2">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 82 (Nascimbeni &amp; Piotto)</p>
+        </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide two wide-r" data-title="Penutup · Peluncuran 2027 & Diskusi" data-notes="Sebagai penutup, saat ini wahana PLATO sendiri sudah selesai dirakit dan sedang menyelesaikan uji akhir di ESTEC, dengan jendela peluncuran Ariane 6 antara 20 April hingga 7 Mei 2027. Katalog tPIC2.2 sudah dirilis publik bertepatan dengan panggilan Guest Observer pertama ESA.
+
+(klik) Dengan tPIC2.2, PLATO siap mengisi bagian kosong diagram massa-radius di zona laik huni bintang mirip Matahari, sekaligus memasok target terang berumur akurat untuk karakterisasi atmosfer dengan JWST, ELT, dan Ariel di tahun 2032.
+
+(klik) Dua hal yang menarik kita diskusikan bareng: pertama, kenapa pilihan 2 tahun versus 4 tahun di satu bidang LOPS2 sangat menentukan jumlah analog Bumi; kedua, bahkan deteksi nol analog Bumi dengan error bar kecil pun tetap hasil ilmiah besar karena mengunci nilai eta-Earth. Sekian dari saya, silakan kalau ada pertanyaan sebelum kita lempar dadu untuk presenter berikutnya!">
+        <div>
+            <p class="kicker">penutup · menuju april–mei 2027</p>
+            <h2 class="h">Siap meluncur, siap mengisi sudut kosong</h2>
+            <div class="stack">
+                <p class="say" data-step="1">Wahana PLATO sudah rampung (uji di ESTEC); jendela peluncuran Ariane 6: <b>20 April – 7 Mei 2027</b>.</p>
+                <p class="say" data-step="2"><b>tPIC2.2</b> memenuhi seluruh persyaratan sains dan bersinergi dengan <b>JWST, ELT, dan Ariel (2032)</b> lewat target terang dengan radius, massa, dan umur presisi.</p>
+                <p class="say" data-step="3"><b>Diskusi:</b> strategi 2+2 vs 3+1 tahun di LOPS2, dan mengapa <i>0 analog Bumi</i> dengan galat kecil tetap mengunci nilai <i>&eta;</i><sub>&oplus;</sub>.</p>
+            </div>
+        </div>
+        <div>
+            <figure class="fig-box">
+                <img src="img/slide_50.png" alt="Belum ada planet kecil dengan radius dan massa terukur di zona laik huni bintang mirip Matahari">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 50 (Piotto)</p>
+        </div>
+    </section>
+
+    <nav class="nav" aria-label="slides">
+        <button type="button" id="prev" aria-label="Mundur satu langkah">&larr;</button>
+        <span id="num">01 / 10</span>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <button type="button" id="presBtn" title="Buka jendela Presenter View (p)">presenter</button>
+        <button type="button" id="notesBtn" aria-pressed="false" title="Tampilkan transkrip (n)">notes</button>
+        <button type="button" id="fsBtn" title="Layar penuh (f)">full screen</button>
+        <button type="button" id="next" aria-label="Maju satu langkah">&rarr;</button>
+    </nav>
+    <aside class="notes" id="notes" hidden><b>transkrip (bahasa indonesia)</b><p id="notesText"></p></aside>
+</main>
+<div class="black" id="black" hidden></div>
+<div class="presenter" id="presenter" hidden>
+    <div class="p-top"><span id="pPos"></span><span class="p-clock" id="pClock">00:00</span></div>
+    <div class="p-title" id="pTitle"></div>
+    <div class="p-notes" id="pNotes"></div>
+    <div>
+        <p class="p-next" id="pNext"></p>
+        <div class="p-btns">
+            <button type="button" id="pPrev">&larr; back</button>
+            <button type="button" id="pGo">next &rarr;</button>
+            <button type="button" id="pReset">reset clock</button>
+        </div>
+    </div>
+</div>
+
+<script>
+"use strict";
+const slides = [...document.querySelectorAll(".slide")];
+const maxStep = slides.map((s) => Math.max(0, ...[...s.querySelectorAll("[data-step]")].map((e) => +e.dataset.step)));
+const PRESENTER = new URLSearchParams(location.search).has("presenter");
+const chan = "BroadcastChannel" in window ? new BroadcastChannel("yas-exoplanet-presentation") : null;
+let cur = -1, at = 0, t0 = null;
+
+function apply() {
+  const s = slides[cur];
+  s.dataset.at = at;
+  s.querySelectorAll("[data-step]").forEach((e) => e.classList.toggle("in", +e.dataset.step <= at));
+  const num = `${String(cur + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+  document.getElementById("num").textContent = maxStep[cur] ? `${num} · ${at}/${maxStep[cur]}` : num;
+  const done = cur + (maxStep[cur] ? at / maxStep[cur] : 1);
+  document.getElementById("bar").style.width = `${100 * done / slides.length}%`;
+  history.replaceState(null, "", `${location.search}#${cur + 1}.${at}`);
+  if (PRESENTER) presenter();
+}
+
+function go(i, step, remote) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  if (i !== cur) {
+    cur = i;
+    slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+    document.getElementById("notesText").textContent = slides[cur].dataset.notes || "";
+  }
+  at = Math.max(0, Math.min(maxStep[cur], step));
+  apply();
+  if (!remote && chan) chan.postMessage({ cur, at });
+}
+
+function next() { if (t0 === null) t0 = Date.now(); if (at < maxStep[cur]) go(cur, at + 1); else if (cur < slides.length - 1) go(cur + 1, 0); }
+function prev() { if (at > 0) go(cur, at - 1); else if (cur > 0) go(cur - 1, maxStep[cur - 1]); }
+if (chan) chan.onmessage = (e) => { if (e.data && typeof e.data.cur === "number") go(e.data.cur, e.data.at, true); };
+
+document.getElementById("prev").onclick = (e) => { e.stopPropagation(); prev(); };
+document.getElementById("next").onclick = (e) => { e.stopPropagation(); next(); };
+const notes = document.getElementById("notes"), nb = document.getElementById("notesBtn");
+const toggleNotes = () => { notes.hidden = !notes.hidden; nb.setAttribute("aria-pressed", String(!notes.hidden)); };
+nb.onclick = (e) => { e.stopPropagation(); toggleNotes(); };
+const fs = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+document.getElementById("fsBtn").onclick = (e) => { e.stopPropagation(); fs(); };
+const openPresenter = () => window.open(`${location.pathname}?presenter#${cur + 1}.${at}`, "yas-exoplanet-presenter", "width=920,height=720");
+document.getElementById("presBtn").onclick = (e) => { e.stopPropagation(); openPresenter(); };
+const black = document.getElementById("black");
+black.onclick = () => { black.hidden = true; };
+
+document.getElementById("deck").addEventListener("click", (e) => {
+  if (e.button !== 0 || e.target.closest("a, button, .nav, .notes")) return;
+  next();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, select, textarea")) return;
+  if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key) && !e.target.closest("button, a")) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); prev(); }
+  else if (e.key === "n") toggleNotes();
+  else if (e.key === "f" || e.key === "F5") { e.preventDefault(); fs(); }
+  else if (e.key === "p") openPresenter();
+  else if (e.key === "b" || e.key === "." || e.key === "w") black.hidden = !black.hidden;
+  else if (e.key === "Home") go(0, 0);
+  else if (e.key === "End") go(slides.length - 1, maxStep[slides.length - 1]);
+});
+
+function presenter() {
+  const s = slides[cur], n = slides[cur + 1];
+  document.getElementById("pPos").textContent = `slide ${cur + 1} / ${slides.length} · step ${at} / ${maxStep[cur]}`;
+  document.getElementById("pTitle").textContent = s.dataset.title || "";
+  document.getElementById("pNotes").textContent = s.dataset.notes || "";
+  document.getElementById("pNext").textContent = at < maxStep[cur] ? `next click: step ${at + 1} on this slide` : n ? `next slide: ${n.dataset.title}` : "last slide";
+}
+if (PRESENTER) {
+  document.getElementById("presenter").hidden = false;
+  document.title = "Presenter · " + document.title;
+  document.getElementById("pGo").onclick = next;
+  document.getElementById("pPrev").onclick = prev;
+  document.getElementById("pReset").onclick = () => { t0 = Date.now(); };
+  setInterval(() => {
+    const sec = t0 === null ? 0 : Math.floor((Date.now() - t0) / 1000);
+    const el = document.getElementById("pClock");
+    el.textContent = `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+    el.style.color = sec > 25 * 60 ? "#ff4040" : sec > 20 * 60 ? "#ff9f3a" : "";
+  }, 500);
+}
+
+const [hs, hstep] = location.hash.slice(1).split(".");
+go((parseInt(hs, 10) || 1) - 1, parseInt(hstep, 10) || 0, true);
+</script>
+</body>
+</html>

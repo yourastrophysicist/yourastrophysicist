@@ -175,6 +175,21 @@
       "source": "/spectro/slides",
       "destination": "/spectroscopy/slides/",
       "permanent": true
+    },
+    {
+      "source": "/exoplanet",
+      "destination": "/exoplanet/",
+      "permanent": true
+    },
+    {
+      "source": "/Exoplanet",
+      "destination": "/exoplanet/",
+      "permanent": true
+    },
+    {
+      "source": "/Exoplanet/",
+      "destination": "/exoplanet/",
+      "permanent": true
     }
   ],
   "rewrites": [
