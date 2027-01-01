@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>try{var t=localStorage.getItem("yas-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
-    <title>The PLATO Input Catalogue of Targets (tPIC2.2) · yourastro.space</title>
-    <meta name="description" content="Presentasi paper Montalto, Piotto, dkk. (2026) tentang katalog target misi ESA PLATO (tPIC2.2) untuk bidang pengamatan LOPS2.">
+    <title>Mencari Bumi Kedua: Eksoplanet &amp; Misi PLATO · yourastro.space</title>
+    <meta name="description" content="Presentasi Ruang Postulat tentang eksoplanet, metode deteksi, Kepler/TESS/CHEOPS, misi ESA PLATO, dan sekilas katalog target tPIC2.2 (Montalto, Piotto, dkk. 2026).">
     <link rel="icon" type="image/png" href="/img/favicon.png?v=2">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@
 
         /* the deck: one slide fills the window, in the frame of the site */
         .deck { position: fixed; inset: 0; border: 5px solid var(--blue); background: var(--bg); user-select: none; -webkit-user-select: none; cursor: default; }
-        .slide { position: absolute; inset: 0; display: none; padding: clamp(20px, 4vh, 46px) clamp(24px, 5vw, 72px) 74px; overflow: auto; }
+        .slide { position: absolute; inset: 0; display: none; padding: clamp(18px, 3.6vh, 44px) clamp(22px, 4.6vw, 68px) 74px; overflow: auto; }
         .slide.on { display: grid; animation: in .32s ease-out; }
         .slide:not(.on) { display: none !important; }
         @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -55,18 +55,18 @@
         .kicker { font: 600 13px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
         .kicker::before { content: '[ '; opacity: .6; }
         .kicker::after { content: ' ]'; opacity: .6; }
-        .big { font: 200 clamp(48px, 9.2vh, 118px)/.88 var(--display); text-transform: uppercase; margin: 0; }
-        .h { font: 200 clamp(36px, 6.4vh, 78px)/.92 var(--display); text-transform: uppercase; margin: 0 0 clamp(14px, 2.2vh, 24px); }
-        .lead { font-size: clamp(18px, 2.3vh, 23px); line-height: 1.45; max-width: 38ch; margin: 16px 0 0; }
-        .meta { font: 400 13px/1.7 var(--mono); margin-top: 22px; }
+        .big { font: 200 clamp(46px, 9vh, 114px)/.88 var(--display); text-transform: uppercase; margin: 0; }
+        .h { font: 200 clamp(34px, 6vh, 72px)/.92 var(--display); text-transform: uppercase; margin: 0 0 clamp(12px, 2vh, 22px); }
+        .lead { font-size: clamp(17px, 2.2vh, 22px); line-height: 1.45; max-width: 40ch; margin: 14px 0 0; }
+        .meta { font: 400 13px/1.7 var(--mono); margin-top: 20px; }
         .meta b { font-weight: 600; }
 
-        .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 48px); align-items: center; }
-        .two.wide-r { grid-template-columns: .88fr 1.12fr; }
-        .two.wide-l { grid-template-columns: 1.12fr .88fr; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 2.8vw, 44px); align-items: center; }
+        .two.wide-r { grid-template-columns: .86fr 1.14fr; }
+        .two.wide-l { grid-template-columns: 1.14fr .86fr; }
 
-        .stack > * + * { margin-top: 13px; }
-        .say { font-size: clamp(16px, 2.2vh, 21px); line-height: 1.48; max-width: 46ch; margin: 0; }
+        .stack > * + * { margin-top: 12px; }
+        .say { font-size: clamp(15.5px, 2.1vh, 20px); line-height: 1.48; max-width: 46ch; margin: 0; }
         .say b { font-weight: 700; }
 
         /* step-by-step reveal */
@@ -76,24 +76,21 @@
 
         /* real lecture figures */
         .fig-box { margin: 0; background: #fff; border: 1px solid var(--blue-line); padding: 6px; }
-        .fig-box img { display: block; width: 100%; max-height: 62vh; object-fit: contain; margin: 0 auto; }
-        .fig-pair { display: grid; gap: 12px; }
-        .fig-pair .fig-box img { max-height: 33vh; }
-        .credit { font: 400 11px/1.45 var(--mono); opacity: .82; margin-top: 7px; }
+        .fig-box img { display: block; width: 100%; max-height: 64vh; object-fit: contain; margin: 0 auto; }
+        .fig-pair { display: grid; gap: 10px; }
+        .fig-pair .fig-box img { max-height: 31vh; }
+        .credit { font: 400 11px/1.45 var(--mono); opacity: .85; margin-top: 6px; }
 
         /* stat cards */
-        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
-        .stat { padding: 12px 14px; background: var(--panel); border: 1px solid var(--blue-line); }
-        .stat b { display: block; font: 200 clamp(32px, 5vh, 54px)/1 var(--display); }
-        .stat span { font: 400 12px/1.4 var(--mono); }
+        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+        .stat { padding: 10px 12px; background: var(--panel); border: 1px solid var(--blue-line); }
+        .stat b { display: block; font: 200 clamp(28px, 4.6vh, 48px)/1 var(--display); }
+        .stat span { font: 400 12px/1.35 var(--mono); }
 
         /* clean tables */
-        .tbl { width: 100%; border-collapse: collapse; font-size: clamp(13px, 1.75vh, 16px); background: var(--panel); border: 1px solid var(--blue-line); }
-        .tbl th, .tbl td { padding: 8px 10px; border-bottom: 1px solid var(--blue-line); text-align: left; }
-        .tbl th { font: 600 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--blue-soft); }
-
-        /* formula box */
-        .eq { padding: 10px 14px; background: var(--panel); border: 1px solid var(--blue-line); font: 400 clamp(13px, 1.8vh, 16px)/1.5 var(--mono); }
+        .tbl { width: 100%; border-collapse: collapse; font-size: clamp(12.5px, 1.65vh, 15px); background: var(--panel); border: 1px solid var(--blue-line); }
+        .tbl th, .tbl td { padding: 7px 9px; border-bottom: 1px solid var(--blue-line); text-align: left; }
+        .tbl th { font: 600 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .05em; background: var(--blue-soft); }
 
         /* controls */
         .nav { position: fixed; left: 5px; right: 5px; bottom: 5px; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--bg); border-top: 1px solid var(--blue-line); z-index: 5; font: 400 13px var(--mono); }
@@ -102,7 +99,7 @@
         .nav .bar { flex: 1; height: 4px; background: var(--blue-line); }
         .nav .bar i { display: block; height: 100%; background: var(--blue); transition: width .3s; }
 
-        .notes { position: fixed; right: 16px; bottom: 64px; width: min(500px, 92vw); max-height: 52vh; overflow: auto; padding: 14px 16px; background: var(--surface); border: 1px solid var(--blue); font-size: 15px; line-height: 1.55; z-index: 6; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
+        .notes { position: fixed; right: 16px; bottom: 64px; width: min(520px, 92vw); max-height: 54vh; overflow: auto; padding: 14px 16px; background: var(--surface); border: 1px solid var(--blue); font-size: 15px; line-height: 1.55; z-index: 6; box-shadow: 0 6px 24px rgba(0,0,0,.15); white-space: pre-line; }
         .notes b { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
         .black { position: fixed; inset: 0; background: #000; z-index: 50; }
 
@@ -110,8 +107,8 @@
         .presenter { position: fixed; inset: 0; padding: 24px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; background: var(--bg); color: var(--blue); z-index: 60; }
         .presenter .p-top { display: flex; justify-content: space-between; align-items: baseline; font: 600 15px var(--mono); }
         .presenter .p-clock { font: 200 60px/1 var(--display); }
-        .presenter .p-title { font: 400 28px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
-        .presenter .p-notes { font-size: 22px; line-height: 1.55; overflow: auto; max-width: 72ch; padding-right: 8px; white-space: pre-line; }
+        .presenter .p-title { font: 400 26px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+        .presenter .p-notes { font-size: 21px; line-height: 1.55; overflow: auto; max-width: 74ch; padding-right: 8px; white-space: pre-line; }
         .presenter .p-next { font: 400 14px var(--mono); opacity: .8; margin: 0 0 8px; }
         .presenter .p-btns { display: flex; gap: 10px; flex-wrap: wrap; }
         .presenter .p-btns button { min-height: 50px; min-width: 120px; padding: 0 16px; border: 1px solid var(--blue); background: transparent; color: var(--blue); font: 600 15px var(--mono); cursor: pointer; }
@@ -128,256 +125,431 @@
 <main class="deck" id="deck">
 
     <!-- 01 -->
-    <section class="slide two wide-r" data-title="Judul · The PLATO Input Catalogue (tPIC2.2)" data-notes="Halo teman-teman di Ruang Postulat, terima kasih sudah hadir. Malam ini kita bedah paper Montalto, Piotto, dan rekan-rekan tahun 2026 berjudul The PLATO Input Catalogue of targets (tPIC) for the first Long Pointing Field, arXiv 2604.03369.
+    <section class="slide two wide-r" data-title="Judul · Mencari Bumi Kedua & Misi PLATO" data-notes="Halo teman-teman di Ruang Postulat! Malam ini topiknya tentang eksoplanet, yaitu planet-planet di luar Tata Surya kita, dan bagaimana misi terbaru Eropa bernama PLATO bersiap mencari kembaran Bumi.
 
-Sedikit konteks pribadi, Prof. Giampaolo Piotto adalah dosen mata kuliah Exoplanetary Astrophysics saya di Padova, dan tim Padova bersama INAF memang bertanggung jawab menyusun katalog target misi ESA PLATO ini.
-
-(klik) Katalog publik pertama ini disebut tPIC2.2, berisi 217.741 bintang target untuk bidang pengamatan jangka panjang pertama di langit selatan, yaitu LOPS2, menjelang peluncuran PLATO yang ditargetkan April sampai Mei 2027.">
+Di poster pertemuan kita sebut paper terbaru Montalto, Piotto, dan rekan-rekan tahun 2026 tentang PLATO Input Catalogue (tPIC2.2). Nah, di sini kita tidak akan langsung tenggelam di detail teknis katalognya dulu. Kita akan ikuti cerita besarnya dari awal, persis seperti kuliah Exoplanetary Astrophysics saya bersama Prof. Giampaolo Piotto di Padova: kenapa sampai hari ini kita belum menemukan Bumi kedua, bagaimana Kepler, TESS, dan CHEOPS membuka jalan, bagaimana cara kerja 26 kamera PLATO, dan di akhir barulah kita lihat bagaimana katalog tPIC2.2 memilih 217 ribu bintang targetnya.">
         <div>
-            <p class="kicker">ruang postulat · bedah paper · 3 jan 2027</p>
-            <h1 class="big">The PLATO Input Catalogue (tPIC2.2)</h1>
-            <p class="lead">Memilih 217.741 bintang target misi ESA PLATO di bidang LOPS2 menggunakan data Gaia DR3 dan peta debu 3D.</p>
-            <p class="meta" data-step="1"><b>Montalto, Piotto, dkk. (2026)</b> · A&amp;A (<a href="https://arxiv.org/abs/2604.03369" target="_blank" rel="noopener">arXiv:2604.03369</a>)<br>Presenter: <b>Jessica Syafaq Muthmaina</b> · MSc Astrophysics &amp; Cosmology, Padova</p>
+            <p class="kicker">ruang postulat · 3 jan 2027</p>
+            <h1 class="big">Mencari Bumi Kedua: Eksoplanet &amp; Misi PLATO</h1>
+            <p class="lead">Dari keragaman dunia asing, Kepler, TESS, dan CHEOPS, menuju peluncuran misi ESA PLATO (2027) dan katalog targetnya (tPIC2.2).</p>
+            <p class="meta" data-step="1">Berdasarkan kuliah <b>Prof. Giampaolo Piotto</b> (Univ. Padova) &amp; paper <b>Montalto, Piotto, dkk. (2026)</b> (<a href="https://arxiv.org/abs/2604.03369" target="_blank" rel="noopener">arXiv:2604.03369</a>)<br>Presenter: <b>Jessica Syafaq Muthmaina</b> · MSc Astrophysics &amp; Cosmology, Padova</p>
         </div>
         <div>
             <figure class="fig-box">
-                <img src="img/slide_58.png" alt="Konfigurasi 26 kamera PLATO dan bidang pandang LOPS2">
+                <img src="img/slide_94.png" alt="Wahana antariksa ESA PLATO siap untuk peluncuran">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 58 (ESA/OHB; Cabrera et al. 2026)</p>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 94 (ESA · PLATO spacecraft ready for launch)</p>
         </div>
     </section>
 
     <!-- 02 -->
-    <section class="slide two wide-l" data-title="Masalah · Sudut Kosong & Bintang Terang" data-notes="Pertama, kenapa misi PLATO dan katalog tPIC ini penting? Lihat grafik atas di kanan. Kalau kita plot densitas rata-rata terhadap massa untuk eksoplanet dengan periode orbit lebih dari 80 hari, dan presisi radius 5% serta massa 10%, daerah super-Earth dan mini-Neptune hampir kosong. Yang ada cuma planet Tata Surya dan segelintir raksasa gas. Itu bukan berarti planetnya tidak ada, tapi bias teknologi.
+    <section class="slide two wide-l" data-title="Keragaman Planet & Pentingnya Densitas" data-notes="Mari mulai dari pertanyaan paling dasar: kalau kita menemukan sebuah planet baru di bintang lain, bagaimana kita tahu planet itu berbatu seperti Bumi, atau bola gas raksasa seperti Jupiter, atau sesuatu di antaranya?
 
-(klik) Grafik bawah menjelaskan penyebabnya. Survei transit seperti Kepler sengaja mengamati bintang redup, magnitudo 14 sampai 16, supaya dapat banyak bintang sekaligus. Sebaliknya, spektroskopi radial velocity dari Bumi butuh banyak foton, jadi hanya efektif untuk bintang terang di bawah magnitudo 11.
+(klik) Jawabannya ada pada satu angka fisika sederhana yang kita kenal sejak sekolah: densitas atau massa jenis, yaitu massa dibagi volume. Bumi punya densitas sekitar 5,5 gram per sentimeter kubik karena tersusun dari batu dan inti besi. Sebaliknya, planet seperti GJ 1214b punya densitas 1,6 g/cm³ yang menandakan banyak air atau selubung gas tebal, dan ada planet mini-gas yang densitasnya di bawah 1 g/cm³, lebih ringan dari air!
 
-(klik) Akibatnya dua sampel ini nyaris tidak beririsan. Dari lebih dari 6.000 eksoplanet yang diketahui, hanya sebagian kecil yang punya ukuran radius sekaligus massa. Pelajarannya jelas: misi transit masa depan harus menargetkan bintang terang.">
+(klik) Jadi, ukuran atau radius saja tidak cukup. Kita wajib tahu massa sekaligus radiusnya untuk bisa menggambar diagram Massa-Radius di kanan bawah dan membedakan apakah itu planet terestrial berbatu, raksasa gas, atau katai cokelat.">
         <div>
-            <p class="kicker">latar belakang · bias observasi</p>
-            <h2 class="h">Mengapa sudut periode panjang masih kosong?</h2>
+            <p class="kicker">dasar eksoplanet · massa &amp; radius</p>
+            <h2 class="h">Ukuran saja tidak cukup: kita butuh densitas</h2>
             <div class="stack">
-                <p class="say" data-step="1">Pada periode <b><i>P</i> &gt; 80 hari</b> (Merkurius 88 hari) dengan presisi 5% radius dan 10% massa, hampir tidak ada eksoplanet kecil yang terkarakterisasi di sekitar bintang mirip Matahari.</p>
-                <p class="say" data-step="2"><b>Dikotomi magnitudo:</b> survei transit seperti Kepler menargetkan bintang redup (<i>V</i> ~ 14–16), sedangkan follow-up <b>radial velocity (RV)</b> butuh bintang terang (<i>V</i> &le; 11 mag).</p>
-                <p class="say" data-step="3"><b>Pelajaran utama:</b> misi transit berikutnya harus menargetkan bintang terang agar radius dan massa bisa diukur pada bintang yang sama.</p>
+                <p class="say" data-step="1"><b>Densitas (&rho; = M / V)</b> membedakan isi planet: Bumi berbatu (<b>5,5 g/cm³</b>), GJ 1214b kaya air/selubung (<b>1,6 g/cm³</b>), hingga planet mini-gas (<b>&lt; 1 g/cm³</b>).</p>
+                <p class="say" data-step="2">Untuk mengetahui sifat asli planet, astronom harus mengukur <b>radius</b> dan <b>massa</b> secara bersamaan, baru memetakannya ke diagram Massa-Radius.</p>
             </div>
         </div>
         <div class="fig-pair">
             <figure class="fig-box" data-step="1">
-                <img src="img/slide_07.png" alt="Plot densitas rata-rata vs massa untuk periode lebih dari 80 hari">
+                <img src="img/slide_02.png" alt="Keragaman densitas planet: Bumi, GJ 1214b, dan mini-gas">
             </figure>
             <figure class="fig-box" data-step="2">
-                <img src="img/slide_12.png" alt="Distribusi magnitudo bintang dari survei transit dan radial velocity">
+                <img src="img/slide_05.png" alt="Diagram Massa-Radius eksoplanet menurut Ortegi et al. 2020">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 7 &amp; 12 (Rauer et al. 2025; Piotto)</p>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 2 &amp; 5 (Ortegi et al. 2020)</p>
         </div>
     </section>
 
     <!-- 03 -->
-    <section class="slide two wide-r" data-title="Misi PLATO · 26 Kamera & Batas Telemetri" data-notes="Bagaimana PLATO menjawab tantangan bintang terang di bidang yang sangat luas? Alih-alih satu cermin besar 90 cm seperti Kepler, PLATO memecah optiknya menjadi 26 kamera refraktif kecil: 24 kamera normal dengan aperture ekuivalen 12 cm pada cadence 25 detik, plus 2 kamera cepat di pita biru dan merah pada cadence 2,5 detik untuk bintang paling terang.
+    <section class="slide two wide-r" data-title="Metode Deteksi Eksoplanet" data-notes="Tapi bagaimana cara kita menemukan dan menimbang planet yang jaraknya puluhan hingga ribuan tahun cahaya, apalagi sinarnya tenggelam oleh bintang induknya? Astronom tidak memotret planetnya langsung, melainkan mengukur efek planet itu terhadap bintangnya.
 
-(klik) Total bidang pandangnya sekitar 2.132 derajat persegi, dua puluh kali lebih luas dari Kepler. Kamera-kamera ini disusun dalam empat kelompok berisi enam kamera yang saling tumpang tindih, sehingga pusat bidang dilihat oleh 24 kamera dan tepinya oleh 6, 12, atau 18 kamera.
+(klik) Gambar dari Kaushik, Mattoo, dan Rastogi (2024) ini merangkum semua metode deteksi eksoplanet berdasarkan skala logaritmik massa, dari seperseratus massa Bumi sampai belasan massa Jupiter.
 
-(klik) Nah, di sinilah alasan langsung kenapa paper tPIC ini ada. Jika semua piksel dari 26 kamera dikirim penuh, volumenya lebih dari 100 Terabit per hari, jauh melampaui kapasitas downlink dari titik L2. Karena itu, fotometri dan sentroid harus dihitung langsung di wahana hanya untuk bintang yang sudah dipilih terlebih dahulu, ditambah potongan piksel kecil atau imagette untuk sekitar 20.000 bintang. Tanpa tPIC, komputer di wahana tidak tahu bintang mana yang harus diukur.">
+(klik) Dua metode paling produktif adalah: pertama, metode Transit, yaitu menunggu planet melintas tepat di depan bintang sehingga cahaya bintang sedikit meredup (ini memberi kita ukuran/radius planet). Kedua, Radial Velocity (RV), yaitu mengukur goyangan kecil bintang akibat tarikan gravitasi planet lewat pergeseran warna spektrumnya (ini memberi kita massa planet). Selain itu ada pencitraan langsung untuk planet muda yang panas dan jauh dari bintangnya, mikrolensing gravitasi, astrometri (yang sebentar lagi meledak lewat Gaia DR4!), dan timing pulsar.">
         <div>
-            <p class="kicker">instrumen · kendala telemetri</p>
-            <h2 class="h">26 kamera dan batas downlink dari L2</h2>
+            <p class="kicker">cara kerja · enam metode deteksi</p>
+            <h2 class="h">Bagaimana kita menemukan planet yang tak terlihat?</h2>
             <div class="stack">
-                <p class="say" data-step="1"><b>24 kamera normal</b> (cadence 25 s, filter putih 500–1000 nm) + <b>2 kamera cepat</b> (cadence 2,5 s, biru &amp; merah) di titik Lagrange <b>L2</b>.</p>
-                <p class="say" data-step="2">Bidang pandang total <b>~2.132 deg²</b>, diputar 90° tiap 3 bulan agar panel surya tetap menghadap Matahari. Skala piksel <b>15″/piksel</b>.</p>
-                <p class="say" data-step="3">Data penuh &gt; <b>100 Tbit/hari</b> tidak muat di downlink. Maka target harus diseleksi di awal lewat <b>tPIC</b>: <i>imagette</i> untuk ~20.000 bintang, dan fotometri <i>on-board</i> untuk sisanya.</p>
+                <p class="say" data-step="1"><b>Transit:</b> planet lewat di depan bintang &rarr; bintang meredup sesaat &rarr; kita dapat <b>radius planet</b>.</p>
+                <p class="say" data-step="2"><b>Radial Velocity (RV):</b> planet menarik bintang hingga bergoyang &rarr; spektrum bintang bergeser merah-biru &rarr; kita dapat <b>massa planet</b>.</p>
+                <p class="say" data-step="3">Metode lain: <b>Direct Imaging</b> (foto langsung planet panas), <b>Microlensing</b>, <b>Astrometry</b> (Gaia DR4), dan <b>Timing</b>.</p>
             </div>
         </div>
         <div>
             <figure class="fig-box">
-                <img src="img/slide_59.png" alt="Data payload PLATO: CCD subfield, imagette, dan simulasi kurva cahaya">
+                <img src="img/kaushik2024_fig1.png" alt="Exoplanet detection methods on a logarithmic mass scale">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 59 (PLATOSim, Janssen et al. 2014; J. Cabrera)</p>
+            <p class="credit">Exoplanet detection methods on a logarithmic mass scale, current and upcoming. Solid arrows are discoveries, open arrows earlier evaluations. Data from the NASA Exoplanet Archive and Perryman (2018). Source: Kaushik, Mattoo and Rastogi 2024, "Exoplanet Detection: A Detailed Analysis", <a href="https://arxiv.org/abs/2404.09143" target="_blank" rel="noopener">arXiv:2404.09143</a>, Fig. 1.</p>
         </div>
     </section>
 
     <!-- 04 -->
-    <section class="slide two wide-r" data-title="Metode · Radius, Massa, dan Umur" data-notes="Satu hal unik dari PLATO adalah kurva cahaya yang sama dipakai untuk dua hal sekaligus. Pertama, deteksi transit memberi rasio radius planet terhadap bintang dan inklinasi orbit.
+    <section class="slide two wide-l" data-title="Status Deteksi & Sudut Kosong > 80 Hari" data-notes="Sekarang mari lihat peta seluruh eksoplanet yang sudah ditemukan hingga akhir 2026. Jumlah totalnya sudah menembus lebih dari 6.000 planet! Tapi begitu kita tanya: mana yang punya ukuran massa dan radius sekaligus? Jumlahnya langsung turun jadi sekitar 1.700. Dan yang kecil di bawah 10 massa Bumi serta di bawah 2 radius Bumi? Hanya sekitar 240 planet.
 
-(klik) Kedua, osilasi bintang atau asteroseismologi dari kurva cahaya yang sama memberi radius bintang, massa bintang, dan yang paling langka: umur bintang. Karena umur planet sama dengan umur bintang induknya, kita akhirnya dapat umur planet. Di kelas Prof. Piotto menekankan kenapa ini krusial: atmosfer Bumi saja sudah berubah setidaknya empat kali dalam 4,5 miliar tahun, jadi spektrum atmosfer tanpa informasi umur sulit ditempatkan dalam jalur evolusi.
+(klik) Nah, ini bagian yang paling membuka mata. Plot atas menunjukkan densitas semua planet untuk semua periode orbit. Penuh, ramai sekali!
 
-(klik) Ketiga, untuk pertama kalinya follow-up RV dari Bumi menjadi bagian resmi dari misi antariksa, untuk mengukur massa sejati planet. Target tolok ukurnya, Bumi di sekitar bintang mirip Matahari pada V = 10: presisi 3% radius, 10% massa, dan 10% umur.">
+(klik) Sekarang lihat plot bawah. Prof. Rauer dan tim menyaring plot yang sama, tapi hanya untuk planet dengan periode orbit lebih dari 80 hari (ingat, periode orbit Merkurius saja 88 hari, Bumi 365 hari) dan presisi radius 5% serta massa 10%. Hasilnya? Hampir kosong! Yang tersisa praktis cuma planet-planet Tata Surya kita, beberapa super-Earth, dan sedikit raksasa gas. Ini bukan berarti planet mirip Bumi tidak ada di alam semesta, melainkan karena teknologi kita belum sanggup menjangkaunya.">
         <div>
-            <p class="kicker">metode · karakterisasi penuh</p>
-            <h2 class="h">Satu kurva cahaya plus RV dari Bumi</h2>
+            <p class="kicker">sensus eksoplanet · bias observasi</p>
+            <h2 class="h">Lebih dari 6.000 planet, tapi di mana yang mirip Bumi?</h2>
             <div class="stack">
-                <p class="say" data-step="1"><b>Transit:</b> mengukur <i>R</i><sub>p</sub> / <i>R</i><sub>★</sub> dan inklinasi orbit <i>i</i>.</p>
-                <p class="say" data-step="2"><b>Asteroseismologi:</b> dari kurva cahaya yang sama, menghasilkan <i>R</i><sub>★</sub>, <i>M</i><sub>★</sub>, dan <b>umur</b> (<i>t</i><sub>p</sub> &simeq; <i>t</i><sub>★</sub>).</p>
-                <p class="say" data-step="3"><b>Follow-up RV dari Bumi:</b> menghasilkan massa sejati <i>M</i><sub>p</sub> karena <i>i</i> sudah diketahui. Tolok ukur <i>V</i> = 10: <b>3% radius, 10% massa, 10% umur</b>.</p>
-            </div>
-        </div>
-        <div>
-            <figure class="fig-box">
-                <img src="img/slide_66.png" alt="Diagram metode PLATO: transit, asteroseismologi, dan RV dari Bumi">
-            </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 66 (Piotto)</p>
-        </div>
-    </section>
-
-    <!-- 05 -->
-    <section class="slide two wide-l" data-title="Arsitektur PIC & Bidang LOPS2" data-notes="Di dalam paper ini dijelaskan bahwa PLATO Input Catalogue atau PIC lengkap sebenarnya gabungan dari empat sub-katalog. tPIC adalah katalog target untuk sains inti eksoplanet dan asteroseismologi. Selain itu ada fgPIC untuk fine guidance wahana, cPIC untuk kalibrasi instrumen dan PSF, serta scvPIC untuk validasi sains. Paper Montalto, Piotto, dkk. 2026 ini secara khusus merilis bagian tPIC2.2.
-
-(klik) Di mana bidang pengamatan pertamanya? Namanya LOPS2, Long-duration Observation Phase field at South, berpusat di asensio rekta 6 jam 21 menit dan deklinasi minus 48 derajat. Dipilih di belahan langit selatan agar bisa di-follow-up oleh spektrograf paling presisi di Bumi seperti ESPRESSO di VLT, HARPS, dan nantinya ELT.
-
-(klik) Bidang ini juga menyerempet bidang Galaksi untuk memaksimalkan jumlah bintang, dan mencakup sebagian besar zona pandang kontinu TESS serta JWST, ditambah Awan Magellan Besar dan 367 gugus terbuka.">
-        <div>
-            <p class="kicker">arsitektur katalog · bidang lops2</p>
-            <h2 class="h">Empat sub-katalog PIC &amp; bidang LOPS2</h2>
-            <div class="stack">
-                <p class="say" data-step="1"><b>PIC = tPIC + fgPIC + cPIC + scvPIC</b>. Paper ini merilis publik versi <b>tPIC2.2</b> untuk program sains inti.</p>
-                <p class="say" data-step="2"><b>LOPS2</b> berpusat di <i>&alpha;</i> &approx; 6<sup>h</sup>21<sup>m</sup>, <i>&delta;</i> &approx; &minus;48° (langit selatan), agar optimal untuk follow-up ESPRESSO, HARPS, dan ELT.</p>
-                <p class="say" data-step="3">Mencakup sebagian besar TESS CVZ &amp; JWST CVZ, LMC, 367 gugus terbuka, dan ratusan kandidat planet TESS yang sudah ada.</p>
+                <p class="say" data-step="1">Lebih dari <b>6.000 eksoplanet</b> diketahui, tapi hanya <b>&gt;1.700</b> yang terukur massa + radius, dan <b>~240</b> yang kecil (&lt;10 <i>M</i><sub>&oplus;</sub>, &lt;2 <i>R</i><sub>&oplus;</sub>).</p>
+                <p class="say" data-step="2">Plot atas: semua periode orbit tampak ramai. Plot bawah: jika disaring <b><i>P</i> &gt; 80 hari</b> (Merkurius 88 hari) dengan presisi 5% radius &amp; 10% massa, <b>hampir kosong</b> selain Tata Surya.</p>
+                <p class="say" data-step="3">Artinya bukan planetnya tidak ada, tetapi <b>bias teknologi &amp; durasi pengamatan</b> belum sampai ke sana.</p>
             </div>
         </div>
         <div class="fig-pair">
             <figure class="fig-box" data-step="1">
-                <img src="img/slide_81.png" alt="Diagram komponen PIC: tPIC, fgPIC, cPIC, scvPIC">
+                <img src="img/slide_06.png" alt="Densitas rata-rata vs massa untuk semua periode orbit">
             </figure>
             <figure class="fig-box" data-step="2">
-                <img src="img/slide_69.png" alt="Lokasi bidang LOPS2 di langit selatan">
+                <img src="img/slide_07.png" alt="Densitas rata-rata vs massa untuk periode lebih dari 80 hari">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 81 &amp; 69 (Piotto et al. 2026; Nascimbeni et al. 2025)</p>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 6 &amp; 7 (Rauer et al. 2025)</p>
+        </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="slide two wide-r" data-title="Zona Laik Huni & Jebakan Katai M" data-notes="Lalu kita sering dengar istilah 'zona laik huni' atau Habitable Zone. Untuk teman-teman yang baru dengar, artinya sederhana: rentang jarak dari bintang di mana suhu planet memungkinkan air berada dalam wujud cair di permukaannya. Terlalu dekat ke bintang, air mendidih menguap; terlalu jauh, air membeku jadi es.
+
+(klik) Selama ini banyak berita tentang planet laik huni di sekitar bintang kecil dan redup bernama katai M (massanya cuma 10–30% Matahari), contoh paling terkenal adalah sistem TRAPPIST-1 dengan tujuh planet seukuran Bumi. Kenapa bintang katai M gampang sekali dideteksi? Karena bintangnya kecil, jadi bayangan planet lewat di depannya terlihat besar, dan tarikan gravitasinya juga terasa lebih kuat.
+
+(klik) Tapi ada jebakannya! Bintang katai M jauh lebih aktif dari Matahari, sering melepaskan flare atau ledakan radiasi raksasa. Dan karena bintangnya redup, zona laik huninya sangat mepet ke bintang, sehingga planetnya menerima gempuran radiasi penuh yang bisa mengikis atmosfernya. Jadi berdasarkan fluks energi memang 'laik huni', tapi belum tentu benar-benar ramah kehidupan. Kita tetap harus mencari di sekitar bintang mirip Matahari.">
+        <div>
+            <p class="kicker">laik huni · kasus trappist-1</p>
+            <h2 class="h">Zona Laik Huni &amp; jebakan bintang katai M</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>Habitable Zone (HZ):</b> sabuk jarak di sekitar bintang di mana suhu memungkinkan <b>air cair</b> di permukaan.</p>
+                <p class="say" data-step="2"><b>Katai M (seperti TRAPPIST-1):</b> mudah dideteksi karena ukuran bintang kecil (sinyal transit &amp; RV besar).</p>
+                <p class="say" data-step="3"><b>Risikonya:</b> katai M sangat aktif (<i>flare</i> ekstrem) dan HZ-nya sangat dekat, sehingga atmosfer planet berisiko terkikis. Kita harus mencari di <b>bintang mirip Matahari</b>.</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_08.png" alt="Ilustrasi zona laik huni dengan air cair di permukaan">
+            </figure>
+            <figure class="fig-box" data-step="2">
+                <img src="img/slide_09.png" alt="Sistem TRAPPIST-1 dengan planet di zona laik huni">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 8 &amp; 9 (NASA / TRAPPIST)</p>
         </div>
     </section>
 
     <!-- 06 -->
-    <section class="slide two wide-r" data-title="Sampel Bintang · P1, P2, P4, P5 & Color Sample" data-notes="Sesuai dokumen persyaratan sains ESA atau SciRD, target tPIC dibagi menjadi empat sampel utama: P1, P2, P4, dan P5. Sampel P3 dulu ada tapi sudah dihapus karena alasan historis, namun penomoran yang lain tetap dipertahankan.
+    <section class="slide two wide-r" data-title="Belum Ada Bumi Kedua yang Terkarakterisasi" data-notes="Kalau kita gabungkan kedua fakta tadi ke dalam satu grafik — massa bintang di sumbu tegak versus jarak orbit di sumbu mendatar, lalu kita gambar sabuk hijau Zona Laik Huni — hasilnya sangat jelas.
 
-(klik) P1 dan P2 adalah bintang katai dan subraksasa tipe F5 sampai K7 yang paling terang, dengan syarat noise acak di bawah 50 ppm per jam agar transit Bumi dan asteroseismologi tercapai. P1 mensyaratkan minimal 15.000 bintang hingga V = 11 secara kumulatif, sedangkan P2 minimal 1.000 bintang hingga V = 8,5.
+(klik) Selain TRAPPIST-1 di bagian paling bawah (bintang sangat kecil) dan Tata Surya kita sendiri (Venus, Bumi, Mars), hampir tidak ada satu pun planet kecil dengan radius dan massa yang diketahui presisi di Zona Laik Huni bintang mirip Matahari!
 
-(klik) P4 adalah sampel katai M hingga V = 16, minimal 5.000 bintang, sedangkan P5 adalah sampel statistik besar katai FGK hingga V = 13, minimal 245.000 bintang kumulatif. Selain itu ada Color Sample, sekitar 300 bintang di pusat LOPS2 yang diamati dua kamera cepat pada cadence 2,5 detik di pita biru dan merah.">
+(klik) Kalimat di slide Prof. Piotto merangkumnya dengan tegas: 'There are no small planets with known radius and mass in the HZ of Sun-like stars.' Inilah alasan eksistensi misi PLATO.">
         <div>
-            <p class="kicker">persyaratan sains · tabel 1 paper</p>
-            <h2 class="h">Empat sampel utama &amp; Color Sample</h2>
-            <table class="tbl" data-step="1">
-                <thead>
-                    <tr><th>Sampel</th><th>Target (kumulatif)</th><th>Tipe Spektrum</th><th>Batas <i>V</i></th><th>Noise (1 jam)</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td><b>P1</b></td><td>&ge; 15.000 (goal 20.000)</td><td>FGK (F5–K7)</td><td>&le; 11</td><td>&lt; 50 ppm</td></tr>
-                    <tr><td><b>P2</b></td><td>&ge; 1.000</td><td>FGK (F5–K7)</td><td>&le; 8,5</td><td>&lt; 50 ppm</td></tr>
-                    <tr><td><b>P4</b></td><td>&ge; 5.000</td><td>Katai M</td><td>&le; 16</td><td>—</td></tr>
-                    <tr><td><b>P5</b></td><td>&ge; 245.000</td><td>F5–late K</td><td>&le; 13</td><td>~80 ppm</td></tr>
-                    <tr><td><b>Color</b></td><td>300 (maks 325/pointing)</td><td>Semua HRD</td><td>terang</td><td>2,5 s (B &amp; R)</td></tr>
-                </tbody>
-            </table>
-            <p class="credit" data-step="2">Catatan: P3 dihapus karena alasan historis; penomoran tetap. P1, P2, P4, P5 diamati di 500–1000 nm; Color Sample di biru (500–675 nm) &amp; merah (675–1000 nm).</p>
+            <p class="kicker">kekosongan data · bintang mirip matahari</p>
+            <h2 class="h">Belum ada planet kecil di HZ bintang mirip Matahari</h2>
+            <div class="stack">
+                <p class="say" data-step="1">Di grafik massa bintang vs jarak orbit, sabuk hijau menunjukkan <b>Zona Laik Huni</b>.</p>
+                <p class="say" data-step="2">Di luar sistem katai M seperti TRAPPIST-1 dan Tata Surya kita, <b>tidak ada planet kecil</b> dengan radius dan massa presisi di HZ bintang tipe F, G, K.</p>
+            </div>
         </div>
         <div>
             <figure class="fig-box">
-                <img src="img/slide_87.png" alt="Ringkasan persyaratan sampel bintang PLATO">
+                <img src="img/slide_50.png" alt="Grafik massa bintang vs sumbu semi-mayor menunjukkan kekosongan di HZ bintang mirip Matahari">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 87 (Piotto)</p>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 50 (Rauer et al. 2025)</p>
         </div>
     </section>
 
     <!-- 07 -->
-    <section class="slide two wide-r" data-title="Metodologi · Gaia DR3, Debu 3D & TRILEGAL" data-notes="Bagaimana cara memilah mana bintang katai FGK, katai M, dan mana bintang raksasa pengotor dari data mentah? Penulis menggabungkan astrometri dan fotometri Gaia DR3 dengan peta 3D medium antarbintang lokal untuk menghitung ekstingsi dan reddening A_V hampir di seluruh target.
+    <section class="slide two wide-r" data-title="Mengapa Begitu Sedikit? Dikotomi Magnitudo" data-notes="Kenapa bisa kosong? Ini pelajaran paling mahal dari era Kepler yang selalu ditekankan Prof. Piotto di kelas.
 
-(klik) Karena posisi bintang di diagram warna-magnitudo observasi masih tercampur, mereka menjalankan 10 simulasi Galaksi TRILEGAL v1.6 seluas masing-masing 10 derajat persegi dengan fraksi biner 30%. Dari simulasi ini mereka mencari garis batas linear terbaik di CMD yang sudah di-dereddening, dengan memaksimalkan metrik S = jumlah target dikurangi jumlah kontaminan, untuk rentang temperatur efektif 3850 hingga 6550 K dan log g lebih dari 3,5.
+(klik) Untuk dapat dana misi, pemburu eksoplanet harus menjanjikan banyak penemuan. Survei transit seperti Kepler melihat ke satu petak langit kecil selama 4 tahun lebih; supaya dapat ratusan ribu bintang sekaligus, ia harus melihat bintang-bintang yang jauh dan redup, sekitar magnitudo 14 sampai 16.
 
-(klik) Untuk memperhitungkan ketidakpastian observasi, posisi batas biru digeser sebesar plus 5 sigma secara konservatif agar target valid tidak terbuang. Terakhir, magnitudo Gaia DR3 ditransformasi secara homogen ke pita Johnson V dan magnitudo PLATO, lalu dihitung noise-to-signal ratio serta kontaminasi fluks tetangga karena skala piksel PLATO cukup lebar, 15 detik busur per piksel.">
+(klik) Masalahnya, begitu planetnya ketemu lewat transit (dapat radiusnya), kita butuh teleskop darat memakai metode Radial Velocity untuk menimbang massanya. Tapi spektrograf RV membelah cahaya bintang menjadi pelangi beresolusi tinggi; kalau bintangnya redup, fotonnya tidak cukup! RV butuh bintang terang di bawah magnitudo 11.
+
+(klik) Lihat dua gunung di grafik kanan: yang biru (RV) ada di bintang terang, yang merah (Kepler) ada di bintang redup. Mereka nyaris tidak tumpang tindih! Kesimpulannya: misi transit masa depan wajib menargetkan bintang terang.">
         <div>
-            <p class="kicker">metodologi · gaia dr3 &amp; simulasi</p>
-            <h2 class="h">Seleksi target &amp; koreksi ekstingsi 3D</h2>
+            <p class="kicker">pelajaran kepler · dikotomi magnitudo</p>
+            <h2 class="h">Bintang redup untuk transit vs bintang terang untuk RV</h2>
             <div class="stack">
-                <p class="say" data-step="1"><b>Input:</b> astrometri &amp; fotometri <b>Gaia DR3</b> + peta debu antarbintang <b>3D</b> untuk estimasi <i>reddening</i> (<i>A<sub>V</sub></i>).</p>
-                <p class="say" data-step="2"><b>Simulasi TRILEGAL v1.6</b> (10 bidang &times; 10 deg², 30% biner) memetakan bintang 3850 &lt; <i>T</i><sub>eff</sub> &lt; 6550 K dan log <i>g</i> &gt; 3,5 pada CMD ter-<i>dereddening</i>, memaksimalkan <i>S</i> = <i>N</i><sub>targ</sub> &minus; <i>N</i><sub>cont</sub> + margin konservatif <b>+5<i>&sigma;<sub>b</sub></i></b>.</p>
-                <p class="say" data-step="3"><b>Kalibrasi &amp; NSR:</b> transformasi homogen ke pita Johnson <i>V</i> dan magnitudo PLATO, plus evaluasi kontaminasi fluks bintang tetangga (skala piksel 15″/px).</p>
+                <p class="say" data-step="1"><b>Kepler (transit)</b> melihat bintang redup (<i>V</i> ~ 14–16) demi jumlah bintang yang banyak di bidang sempit.</p>
+                <p class="say" data-step="2"><b>Spektroskopi RV</b> butuh banyak foton, sehingga praktis hanya bekerja pada bintang terang (<b><i>V</i> &lesssim; 11 mag</b>).</p>
+                <p class="say" data-step="3">Dua sampel ini hampir tidak beririsan. Semua misi setelah Kepler (TESS, CHEOPS, PLATO) dirancang untuk <b>bintang terang</b>.</p>
             </div>
         </div>
         <div>
             <figure class="fig-box">
-                <img src="img/slide_73.png" alt="Anggaran sinyal dan noise tPIC dibanding Kepler dan TESS">
+                <img src="img/slide_12.png" alt="Histogram magnitudo bintang: survei RV di bintang terang vs transit Kepler di bintang redup">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 73 (tPIC noise budget vs Kepler Q3 &amp; TESS)</p>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 12 ("The need for bright stars", Piotto)</p>
         </div>
     </section>
 
     <!-- 08 -->
-    <section class="slide two wide-l" data-title="Hasil · Isi Katalog tPIC2.2 di LOPS2" data-notes="Inilah hasil utama dari tPIC2.2 untuk bidang LOPS2. Total ada 217.741 bintang.
+    <section class="slide two wide-l" data-title="Kepler vs TESS: Sempit & Lama vs Luas & Singkat" data-notes="Sebelum PLATO, dua misi NASA ini menunjukkan trade-off desain teleskop antariksa.
 
-(klik) Di dalamnya terdapat 202.315 bintang katai dan subraksasa FGK dengan jarak median 512 parsec, dan 15.037 katai M dengan jarak median 133 parsec. Jarak katai M jauh lebih dekat karena secara intrinsik redup.
+(klik) Pertama, Kepler (diluncurkan 2009): punya satu cermin besar 90 cm, menatap satu bidang kecil seluas ~100 derajat persegi selama 4,2 tahun tanpa henti. Karena lama, Kepler sanggup menangkap kandidat planet berperiode 1 tahun, tapi karena bintangnya redup, mayoritas tidak bisa ditimbang massanya lewat RV.
 
-(klik) Selain itu, lewat Exo-MerCat (gabungan Exoplanet.eu, NASA Exoplanet Archive, dan Open Exoplanet Catalog), tPIC2.2 juga menyertakan 789 bintang inang eksoplanet yang sudah dikonfirmasi maupun masih kandidat di dalam LOPS2, lengkap dengan bitmask tPICplanetFlag dan pembaruan tiap 3 bulan sekali.
-
-(klik) Penulis juga membangun algoritma homogen untuk menurunkan T_eff, radius, dan massa bintang dari observabel Gaia, dan hasilnya konsisten dengan katalog asPIC1.1 berbasis Gaia DR2 maupun TICv8.2 dari TESS. Semua persyaratan sains PLATO terpenuhi.">
+(klik) Kedua, TESS (diluncurkan 2018, masih beroperasi hingga kini!): desainnya kebalikan total dari Kepler. TESS pakai 4 kamera kecil, menyapu hampir seluruh langit dalam dua tahun. Setiap sektor hanya diamati 27 hari sebelum wahana berputar (kecuali di kutub ekliptika yang bisa sampai ~1 tahun). TESS sukses besar menemukan lebih dari 1.000 planet terkonfirmasi di sekitar bintang terang, tapi karena cuma 27 hari per sektor, ia sulit menangkap planet berperiode panjang seperti Bumi.">
         <div>
-            <p class="kicker">hasil utama · lops2</p>
-            <h2 class="h">Isi tPIC2.2: 217.741 bintang</h2>
-            <div class="stats" data-step="1">
-                <div class="stat"><b>217.741</b><span>total bintang di tPIC2.2 (LOPS2)</span></div>
-                <div class="stat"><b>202.315</b><span>katai &amp; subraksasa FGK (median <b>512 pc</b>)</span></div>
-                <div class="stat"><b>15.037</b><span>katai M (median <b>133 pc</b>)</span></div>
-                <div class="stat"><b>789</b><span>bintang inang eksoplanet (dikonfirmasi &amp; kandidat)</span></div>
-            </div>
-            <div class="stack" style="margin-top:14px">
-                <p class="say" data-step="2">Parameter fisis (<i>T</i><sub>eff</sub>, <i>R</i><sub>★</sub>, <i>M</i><sub>★</sub>) diturunkan secara homogen dari astrometri &amp; fotometri Gaia DR3.</p>
-                <p class="say" data-step="3">Konsisten dengan <code>asPIC1.1</code> dan <code>TICv8.2</code>. Daftar inang planet (via Exo-MerCat) diperbarui setiap rotasi 3 bulan.</p>
+            <p class="kicker">misi pendahulu · kepler &amp; tess</p>
+            <h2 class="h">Kepler (dalam &amp; sempit) vs TESS (seluruh langit &amp; terang)</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>Kepler (2009):</b> cermin 90 cm, 1 bidang ~105 deg² selama <b>4,2 tahun</b>. Menemukan kandidat periode ~1 tahun, tapi bintangnya terlalu redup untuk RV.</p>
+                <p class="say" data-step="2"><b>TESS (2018–2028):</b> 4 kamera kecil, menyapu hampir seluruh langit dengan <b>27 hari per sektor</b> (351 hari di kutub ekliptika).</p>
+                <p class="say" data-step="3">TESS sudah mengonfirmasi <b>&gt;1.000 planet</b> di bintang terang, tapi durasi 27 hari membatasi deteksi periode panjang (&gt; ~13 hari).</p>
             </div>
         </div>
-        <div>
-            <figure class="fig-box">
-                <img src="img/slide_76.png" alt="Tabel ekspektasi jumlah deteksi planet PLATO">
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_13.png" alt="Misi Kepler dan bidang pandangnya">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 76 (Rauer et al. 2025; Heller et al. 2021; Cabrera et al. 2026)</p>
+            <figure class="fig-box" data-step="2">
+                <img src="img/slide_15.png" alt="Strategi pengamatan sektor 27 hari TESS">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 13 &amp; 15 (NASA Kepler &amp; TESS)</p>
         </div>
     </section>
 
     <!-- 09 -->
-    <section class="slide two wide-r" data-title="Prime Sample · Dua Metrik Prioritas" data-notes="Dari 200 ribuan bintang ini, konsorsium PLATO berkomitmen untuk melakukan follow-up spektroskopi RV terhadap setiap kandidat planet yang ditemukan pada subset bernama Prime Sample, berisi 15.000 bintang terbaik, dengan seluruh sampel P2 otomatis masuk ke dalamnya.
+    <section class="slide two wide-l" data-title="Contoh Data TESS & Peran CHEOPS" data-notes="Supaya kebayang seperti apa data aslinya, lihat grafik atas: ini kurva cahaya nyata dari TESS untuk planet Pi Mensae c! Dari data mentah yang berantakan akibat instrumen dan aktivitas bintang, setelah dibersihkan lalu dilipat sesuai periode 6,27 hari, terlihat penurunan cahaya sangat kecil: hanya 0,03% selama hampir tiga jam! Dan semua data TESS itu publik.
 
-(klik) Bagaimana memilih 15.000 bintang itu? Tim Padova bersama Valerio Nascimbeni merancang dua metrik. Pertama, metrik M2, bersifat absolut: proporsional dengan SNR deteksi transit planet 1 radius Bumi di zona laik huni. Jika M2 lebih besar dari 1, planet itu terdeteksi dalam fase pengamatan minimal 2 tahun.
+(klik) Lalu di tahun 2019 Eropa meluncurkan CHEOPS, misi kecil pertama ESA (desain optiknya dari kelompok Roberto Ragazzoni di Padova!). CHEOPS bukan survei langit luas, melainkan mengamati satu bintang terang per waktu yang planetnya sudah diketahui.
 
-(klik) Kedua, metrik R2, bersifat relatif: mengukur seberapa mudah mengonfirmasi massa 1 massa Bumi lewat RV di zona laik huni, dinormalisasi ke kembaran Bumi di sekitar bintang G2V pada magnitudo V = 11. Dua-duanya memprioritaskan bintang yang terang, berukuran kecil, dan berada di bagian tengah bidang pandang yang dilihat 24 kamera.">
+(klik) Untuk apa? Pertama, mengukur radius lebih presisi dari TESS. Kedua, 'menjaga jadwal' (ephemeris upkeep): kalau TESS menemukan planet tahun 2018 dan kita mau mengamatinya dengan Ariel tahun 2032, tanpa follow-up jadwal transitnya bisa meleset belasan jam dan hilang! Ketiga, lewat pengamatan transit berulang (Transit Timing Variations / TTV), CHEOPS justru ikut menemukan planet baru, seperti nu2 Lupi d di kanan bawah.">
         <div>
-            <p class="kicker">prime sample · 15.000 bintang</p>
-            <h2 class="h">Dua metrik untuk follow-up RV</h2>
+            <p class="kicker">follow-up presisi · tess &amp; cheops</p>
+            <h2 class="h">Kurva cahaya TESS &amp; CHEOPS penjaga waktu transit</h2>
             <div class="stack">
-                <p class="say" data-step="1">Konsorsium berkomitmen melakukan <b>follow-up RV</b> untuk setiap kandidat planet di <b>Prime Sample</b> (15.000 bintang; seluruh P2 masuk otomatis).</p>
-                <p class="say" data-step="2"><b>Metrik &#x1D4DC;<sub>2</sub> (absolut):</b> proporsional dengan SNR transit planet 1 <i>R</i><sub>&oplus;</sub> di zona laik huni (&#x1D4DC;<sub>2</sub> &gt; 1 berarti terdeteksi dalam &ge; 2 tahun).</p>
-                <p class="say" data-step="3"><b>Metrik &#x1D4E1;<sub>2</sub> (relatif):</b> kemudahan konfirmasi RV planet 1 <i>M</i><sub>&oplus;</sub> di zona laik huni relatif terhadap Bumi–G2V pada <i>V</i> = 11.</p>
+                <p class="say" data-step="1"><b>&pi; Mensae c (TESS):</b> periode 6,27 hari, redup hanya <b>0,03%</b> selama ~3 jam. Semua data TESS terbuka untuk publik.</p>
+                <p class="say" data-step="2"><b>CHEOPS (ESA, 2019):</b> teleskop 33 cm yang menatap <b>satu bintang per waktu</b> untuk mempertajam radius dan menjaga akurasi jadwal transit (<i>ephemeris</i>) bagi JWST, ELT, dan Ariel.</p>
+                <p class="say" data-step="3">Dengan melacak variasi waktu transit (<b>TTV</b>), misi follow-up ini juga menjadi misi penemuan (contoh: <b>&nu;² Lupi d</b>; ~100 paper ilmiah).</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_19.png" alt="Kurva cahaya transit Pi Mensae c dari TESS">
+            </figure>
+            <figure class="fig-box" data-step="3">
+                <img src="img/slide_47.png" alt="Transit nu2 Lupi d yang terdeteksi CHEOPS">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 19 &amp; 47 (TESS &amp; CHEOPS / Delrez et al.)</p>
+        </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="slide two wide-l" data-title="Mengenal Misi ESA PLATO" data-notes="Sekarang kita masuk ke bintang utama malam ini: misi ESA PLATO — PLAnetary Transits and Oscillations of stars!
+
+(klik) PLATO adalah misi kelas menengah ESA (M3). Awalnya direncanakan terbang dengan roket Soyuz, lalu berpindah ke Ariane 6 setelah kerja sama dengan Roscosmos berakhir. Wahananya sudah selesai dirakit dan menjalani uji akhir di fasilitas ESTEC di Belanda (foto kanan bawah itu wahana PLATO asli di dalam Large Space Simulator!). Jendela peluncurannya saat ini adalah 20 April hingga 7 Mei 2027.
+
+(klik) PLATO akan ditempatkan di titik Lagrange L2 (1,5 juta km dari Bumi) untuk menatap satu bidang langit luas secara terus-menerus selama bertahun-tahun. Misinya: menggabungkan kelebihan Kepler (menatap lama demi periode ~1 tahun) dengan kelebihan TESS (bintang terang demi follow-up RV), plus mengukur umur bintang dan planet.">
+        <div>
+            <p class="kicker">misi utama · esa plato</p>
+            <h2 class="h">PLATO: siap meluncur April–Mei 2027 ke titik L2</h2>
+            <div class="stack">
+                <p class="say" data-step="1">Misi kelas-M ESA (<b>PLAnetary Transits &amp; Oscillations of stars</b>). Jendela peluncuran Ariane 6: <b>20 April – 7 Mei 2027</b> menuju orbit <b>L2</b>.</p>
+                <p class="say" data-step="2"><b>Menggabungkan dua dunia:</b> menatap lama seperti Kepler (untuk periode ~1 tahun) namun pada <b>bintang terang</b> seperti TESS (agar bisa di-follow-up RV).</p>
+                <p class="say" data-step="3">Wahana berukuran ~3,5 &times; 3,5 &times; 3,5 m sudah selesai dirakit dan diuji di ESTEC, Belanda.</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_51.png" alt="Ringkasan misi ESA PLATO">
+            </figure>
+            <figure class="fig-box" data-step="3">
+                <img src="img/slide_56.png" alt="Wahana PLATO di dalam Large Space Simulator di ESA ESTEC">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 51 &amp; 56 (ESA / ESTEC)</p>
+        </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="slide two wide-l" data-title="Desain Unik: 26 Kamera & 104 CCD" data-notes="Bagaimana cara membangun teleskop yang bidang pandangnya sangat luas sekaligus punya daya kumpul cahaya besar untuk bintang terang? Prof. Piotto menjelaskannya dengan sangat visual: bayangkan cermin 90 cm milik Kepler 'dipotong-potong' (segmentasi) menjadi puluhan kamera kecil!
+
+(klik) Setelah proposal awal dengan 38 kamera dinilai terlalu rumit, desain finalnya memakai 26 kamera refraktif buatan Leonardo di Italia, masing-masing berisi 6 lensa (termasuk lensa depan asferis yang sangat sulit dibuat) dengan aperture ekuivalen 12 cm.
+
+(klik) Ada 24 kamera normal yang memotret tiap 25 detik, plus 2 kamera cepat (pita biru dan merah) yang memotret tiap 2,5 detik khusus untuk bintang paling terang (V &lesssim; 8). Di balik 26 kamera itu ada total 104 sensor CCD berukuran 4510×4510 piksel — total luas silikon ~0,74 m², bidang fokus terbesar yang pernah diterbangkan ke luar angkasa!">
+        <div>
+            <p class="kicker">desain optik · segmentasi</p>
+            <h2 class="h">Cermin Kepler “dipotong” menjadi 26 kamera</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>Segmentasi:</b> mengumpulkan cahaya setara teleskop besar di bidang luas dengan menggabungkan <b>26 kamera refraktif</b> (aperture ekuivalen 12 cm per kamera).</p>
+                <p class="say" data-step="2"><b>24 kamera normal</b> (cadence 25 s, 500–1000 nm) + <b>2 kamera cepat</b> (cadence 2,5 s, biru &amp; merah untuk bintang sangat terang).</p>
+                <p class="say" data-step="3">Total <b>104 CCD</b> (masing-masing 4510&times;4510 piksel), luas silikon ~0,74 m² — <i>focal plane</i> terbesar yang pernah diterbangkan.</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_54.png" alt="Konsep segmentasi dari satu teleskop besar menjadi banyak kamera">
+            </figure>
+            <figure class="fig-box" data-step="2">
+                <img src="img/slide_55.png" alt="24 kamera normal dan 2 kamera cepat PLATO">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 54 &amp; 55 (PLATO / INAF / Leonardo)</p>
+        </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="slide two wide-l" data-title="Bidang Pandang 2.132 deg² & Batas Telemetri" data-notes="24 kamera normal tadi tidak semuanya menunjuk titik yang persis sama. Mereka dibagi menjadi 4 kelompok berisi 6 kamera yang sedikit digeser sekitar 9 derajat.
+
+(klik) Akibatnya, total bidang pandang PLATO mencapai ~2.132 derajat persegi (sekitar 20 kali lebih luas dari Kepler!). Bagian tengah dilihat oleh semua 24 kamera sekaligus (noise paling rendah), lalu lapis berikutnya oleh 18, 12, dan 6 kamera. Setiap 3 bulan wahana berputar 90 derajat agar panel surya tetap menghadap Matahari, namun geometri bidangnya simetris sehingga bintang-bintang tetap jatuh di sensor yang sama!
+
+(klik) Sekarang muncul masalah praktis yang menjadi jembatan langsung ke paper tPIC: 26 kamera ini menghasilkan lebih dari 100 Terabit data per hari — tidak mungkin dikirim utuh dari L2 ke Bumi! Solusinya, komputer pusat di wahana hanya memproses bintang yang sudah terdaftar di Katalog Input PLATO (tPIC). Sekitar 20.000 bintang dikirim potongan gambarnya (imagette), sedangkan ratusan ribu lainnya langsung dihitung kurva cahayanya di atas wahana.">
+        <div>
+            <p class="kicker">bidang pandang · alasan butuh katalog</p>
+            <h2 class="h">2.132 deg² dan kenapa kita butuh katalog target</h2>
+            <div class="stack">
+                <p class="say" data-step="1">4 kelompok &times; 6 kamera (geser ~9°) menghasilkan FOV total <b>~2.132 deg²</b>: pusat dilihat <b>24 kamera</b>, lapis luar oleh 18, 12, dan 6 kamera.</p>
+                <p class="say" data-step="2">Wahana berputar 90° tiap 3 bulan untuk panel surya, tetapi bintang tetap berada di zona detektor yang simetris.</p>
+                <p class="say" data-step="3"><b>Batas downlink (&gt;100 Tbit/hari):</b> gambar penuh tak bisa dikirim. Fotometri dihitung <i>on-board</i> hanya untuk bintang yang sudah dipilih di <b>tPIC</b>!</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_58.png" alt="Peta bidang pandang 2132 derajat persegi PLATO dengan tumpang tindih 6 hingga 24 kamera">
+            </figure>
+            <figure class="fig-box" data-step="3">
+                <img src="img/slide_59.png" alt="Pengolahan data on-board: imagette dan kurva cahaya">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 58 &amp; 59 (ESA/OHB; Cabrera et al. 2026; PLATOSim)</p>
+        </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="slide two wide-l" data-title="Mengukur Radius, Massa & Umur Planet" data-notes="Kenapa kurva cahaya PLATO begitu spesial? Karena dari data kecerahan bintang yang sama, astronom mendapatkan dua hal sekaligus, lalu digabung dengan teleskop di Bumi:
+
+(klik) Pertama, dari kedalaman dan bentuk transit kita dapat rasio ukuran planet terhadap bintang dan kemiringan orbit (inklinasi). Kedua, dari getaran halus cahaya bintang — teknik bernama asteroseismologi atau 'gempa bintang' — kita bisa mengukur radius bintang, massa bintang, dan yang paling penting: umur bintang! Untuk bintang tunggal di luar gugus bintang, perkiraan umur biasanya bisa meleset 100–200%. Asteroseismologi memecahkan masalah itu, dan umur planet praktis sama dengan umur bintang induknya.
+
+(klik) Ketiga, untuk pertama kalinya dalam sejarah misi antariksa, pengamatan RV dari Bumi sudah masuk sebagai bagian resmi misi untuk mengukur massa sejati planet. Kenapa umur begitu penting? Lihat gambar kanan bawah: atmosfer Bumi saja berubah minimal empat kali dalam 4,5 miliar tahun! Jadi mengamati spektrum atmosfer planet tanpa tahu umurnya seperti membaca satu halaman novel tanpa tahu itu bab awal atau bab akhir.">
+        <div>
+            <p class="kicker">keunggulan utama · karakterisasi penuh</p>
+            <h2 class="h">Radius, massa, dan umur dalam satu paket</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>Transit:</b> rasio <i>R</i><sub>p</sub>/<i>R</i><sub>★</sub> &amp; inklinasi <i>i</i>. <b>Asteroseismologi:</b> getaran bintang memberi <i>R</i><sub>★</sub>, <i>M</i><sub>★</sub>, dan <b>umur</b> (<i>t</i><sub>p</sub> &simeq; <i>t</i><sub>★</sub>).</p>
+                <p class="say" data-step="2"><b>Follow-up RV dari Bumi</b> memberi massa sejati <i>M</i><sub>p</sub>. Tolok ukur <i>V</i> = 10: akurasi <b>3% radius, 10% massa, 10% umur</b>.</p>
+                <p class="say" data-step="3"><b>Kenapa umur krusial?</b> Atmosfer Bumi berubah &ge;4 kali dalam 4,5 Gyr (lautan magma &rarr; tektonik &rarr; vulkanik &rarr; kehidupan). Tanpa umur, evolusi atmosfer tak terbaca.</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_66.png" alt="Diagram metode PLATO: transit, asteroseismologi, dan RV">
+            </figure>
+            <figure class="fig-box" data-step="3">
+                <img src="img/slide_79.png" alt="Evolusi planet dan atmosfer Bumi seiring waktu">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 66 &amp; 79 (Piotto; Rauer / DLR)</p>
+        </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="slide two wide-l" data-title="Bidang Pertama LOPS2 & Ekspektasi Hasil" data-notes="Di mana PLATO akan menatap pertama kali? Namanya LOPS2 (Long-duration Observation Phase field at South), dipilih secara resmi pada Juni 2023 di langit selatan (arah asensio rekta ~6h21m, deklinasi ~ -48°). Kenapa di selatan? Karena teleskop darat terbaik untuk follow-up RV (ESPRESSO di VLT, HARPS, dan nanti ELT) semuanya ada di belahan bumi selatan! Bidang ini juga menyerempet bidang Galaksi agar kaya bintang.
+
+(klik) Berapa lama PLATO menatap LOPS2? Minimal 2 tahun, dan tim sains masih berdebat apakah 2+2 tahun (pindah ke bidang utara yang mencakup bekas bidang Kepler) atau 4 tahun penuh di LOPS2 (yang membuat SNR transit Bumi 1 tahun naik dari ~12,6 menjadi ~17,8!).
+
+(klik) Grafik bawah menunjukkan perbandingan dengan TESS: untuk periode lebih dari 10 hari, PLATO mendominasi telak. Berapa banyak analog Bumi yang diharapkan? Simulasi memperkirakan antara 0 sampai 5 atau 6 planet seukuran Bumi di 1 AU. Dan seperti kata Prof. Piotto: bahkan jika hasilnya 0 dengan error bar kecil, itu tetap temuan ilmiah besar karena membuktikan planet mirip Bumi memang langka.">
+        <div>
+            <p class="kicker">lops2 &amp; ekspektasi sains</p>
+            <h2 class="h">Menatap LOPS2 di langit selatan</h2>
+            <div class="stack">
+                <p class="say" data-step="1"><b>LOPS2</b> (<i>&alpha;</i> &approx; 6<sup>h</sup>21<sup>m</sup>, <i>&delta;</i> &approx; &minus;48°) di langit selatan dipilih agar kompatibel dengan follow-up <b>ESPRESSO, HARPS, dan ELT</b>.</p>
+                <p class="say" data-step="2"><b>Strategi waktu:</b> minimal 2 tahun di LOPS2 (debat tim sains: <b>2+2 tahun</b> atau <b>4 tahun</b> penuh demi &ge;4 transit analog Bumi).</p>
+                <p class="say" data-step="3">PLATO mendominasi deteksi pada periode &gt;10 hari dibanding TESS. Ekspektasi analog Bumi: <b>0–6 planet</b> (bahkan 0 pun hasil penting untuk <i>&eta;</i><sub>&oplus;</sub>).</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_69.png" alt="Peta lokasi bidang LOPS2 di langit selatan">
+            </figure>
+            <figure class="fig-box" data-step="3">
+                <img src="img/slide_74.png" alt="Perbandingan jumlah deteksi planet TESS vs PLATO menurut tipe spektrum dan periode">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 69 &amp; 74 (Nascimbeni et al. 2025; Cabrera et al.)</p>
+        </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="slide two wide-l" data-title="Sekilas Paper · Katalog Target tPIC2.2 (2026)" data-notes="Nah, sekarang barulah kita masuk ke paper yang kita bedah malam ini: Montalto, Piotto, dkk. (2026), arXiv:2604.03369 — yang merilis publik katalog tPIC2.2 untuk bidang LOPS2!
+
+(klik) Seperti terlihat di diagram atas, katalog lengkap PLATO (PIC) punya 4 bagian: fgPIC (navigasi bintang pandu), cPIC (kalibrasi), scvPIC (validasi), dan tPIC (target sains inti eksoplanet &amp; asteroseismologi). Penyusunan PIC ini adalah tanggung jawab Universitas Padova di bawah Prof. Piotto.
+
+(klik) Bagaimana timnya memilih 217.741 bintang terbaik dari jutaan titik cahaya di LOPS2? Mereka menggabungkan data jarak dan kecerahan presisi dari satelit Gaia DR3 dengan peta debu antarbintang 3D (untuk membersihkan efek pemerahan cahaya oleh debu), lalu memakai simulasi Galaksi TRILEGAL untuk memisahkan bintang katai FGK dan katai M dari bintang raksasa yang mengganggu. Hasilnya di tPIC2.2: 202.315 bintang FGK (jarak median 512 pc), 15.037 katai M (jarak median 133 pc), dan 789 bintang yang sudah diketahui memiliki eksoplanet atau kandidat!">
+        <div>
+            <p class="kicker">inti paper · montalto, piotto dkk. (2026)</p>
+            <h2 class="h">tPIC2.2: 217.741 bintang terpilih di LOPS2</h2>
+            <div class="stats" data-step="1">
+                <div class="stat"><b>217.741</b><span>total bintang di tPIC2.2</span></div>
+                <div class="stat"><b>202.315</b><span>katai/subraksasa FGK (median <b>512 pc</b>)</span></div>
+                <div class="stat"><b>15.037</b><span>katai M (median <b>133 pc</b>)</span></div>
+                <div class="stat"><b>789</b><span>bintang inang eksoplanet (Exo-MerCat)</span></div>
+            </div>
+            <div class="stack" style="margin-top:12px">
+                <p class="say" data-step="2"><b>Cara memilihnya:</b> data astrometri &amp; fotometri <b>Gaia DR3</b> + <b>peta debu 3D</b> + simulasi Galaksi <b>TRILEGAL</b> untuk memisahkan katai FGK/M dari bintang raksasa serta cek kontaminasi bintang tetangga (piksel 15″).</p>
+            </div>
+        </div>
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_81.png" alt="Arsitektur lengkap PLATO Input Catalogue: tPIC, fgPIC, cPIC, scvPIC">
+            </figure>
+            <figure class="fig-box" data-step="2">
+                <img src="img/slide_87.png" alt="Tabel sampel P1, P2, P4, P5 dan Color Sample">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 81 &amp; 87 (Piotto et al. 2026)</p>
+        </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="slide two wide-r" data-title="Prime Sample · 15.000 Bintang Prioritas" data-notes="Satu detail menarik dari tPIC yang dibahas di kelas dan paper: dari lebih dari 200 ribu bintang, konsorsium PLATO memilih 15.000 bintang terbaik sebagai 'Prime Sample'. Untuk kelompok elit ini, konsorsium sudah berkomitmen penuh — dan mulai memesan waktu teleskop ESO di Chile — untuk melakukan follow-up RV pada setiap kandidat planet yang muncul!
+
+(klik) Bagaimana memilih 15.000 bintang itu? Tim Padova bersama Valerio Nascimbeni membuat dua metrik: M2 (peluang PLATO mendeteksi transit planet 1 radius Bumi di zona laik huni) dan R2 (seberapa mudah RV di Bumi menimbang massa 1 massa Bumi di zona laik huni). Keduanya otomatis memprioritaskan bintang yang terang, ukurannya kecil, dan berada di pusat bidang pandang yang dilihat 24 kamera.">
+        <div>
+            <p class="kicker">prime sample · komitmen follow-up</p>
+            <h2 class="h">15.000 bintang prioritas untuk follow-up RV</h2>
+            <div class="stack">
+                <p class="say" data-step="1">Dari ~200 ribu bintang, dipilih <b>15.000 bintang Prime Sample</b> (seluruh sampel P2 paling terang <i>V</i> &le; 8,5 otomatis masuk) yang dijamin mendapat follow-up RV oleh konsorsium.</p>
+                <p class="say" data-step="2">Diperingkat dengan <b>dua metrik</b> (Nascimbeni &amp; Piotto): peluang deteksi transit 1 <i>R</i><sub>&oplus;</sub> di HZ (<b>&#x1D4DC;<sub>2</sub></b>) dan kemudahan konfirmasi massa RV 1 <i>M</i><sub>&oplus;</sub> di HZ (<b>&#x1D4E1;<sub>2</sub></b>).</p>
             </div>
         </div>
         <div>
             <figure class="fig-box">
-                <img src="img/slide_82.png" alt="Dua metrik Prime Sample PLATO: M2 dan R2">
+                <img src="img/slide_82.png" alt="Diagram dua metrik Prime Sample PLATO">
             </figure>
             <p class="credit">Fig. lecture_EP_21_12_2026, slide 82 (Nascimbeni &amp; Piotto)</p>
         </div>
     </section>
 
-    <!-- 10 -->
-    <section class="slide two wide-r" data-title="Penutup · Peluncuran 2027 & Diskusi" data-notes="Sebagai penutup, saat ini wahana PLATO sendiri sudah selesai dirakit dan sedang menyelesaikan uji akhir di ESTEC, dengan jendela peluncuran Ariane 6 antara 20 April hingga 7 Mei 2027. Katalog tPIC2.2 sudah dirilis publik bertepatan dengan panggilan Guest Observer pertama ESA.
+    <!-- 17 -->
+    <section class="slide two wide-l" data-title="Peta Jalan ESA & Sinergi Masa Depan" data-notes="Sebagai penutup, mari lihat gambar besarnya. Pada tahun 2010, tim penasihat ESA menyusun peta jalan 20 tahun riset eksoplanet seperti tiga tangga kesulitan: pertama Deteksi, kedua Karakterisasi Massa &amp; Radius, dan ketiga Karakterisasi Atmosfer — dengan puncak tersulit: planet bermassa Bumi di zona laik huni bintang tipe G dan K!
 
-(klik) Dengan tPIC2.2, PLATO siap mengisi bagian kosong diagram massa-radius di zona laik huni bintang mirip Matahari, sekaligus memasok target terang berumur akurat untuk karakterisasi atmosfer dengan JWST, ELT, dan Ariel di tahun 2032.
+(klik) TESS dan CHEOPS sudah mengisi dua tangga pertama untuk periode pendek. PLATO (2027) akan mendorong tangga itu hingga ke analog Bumi lengkap dengan umurnya. Lalu target-target terang dari PLATO inilah yang akan diteliti atmosfernya secara mendalam oleh JWST, teleskop raksasa 39 m ELT di Chile, dan misi ESA berikutnya yaitu Ariel (dijadwalkan meluncur 2032, 100% waktunya untuk spektroskopi 1.000 atmosfer eksoplanet!).
 
-(klik) Dua hal yang menarik kita diskusikan bareng: pertama, kenapa pilihan 2 tahun versus 4 tahun di satu bidang LOPS2 sangat menentukan jumlah analog Bumi; kedua, bahkan deteksi nol analog Bumi dengan error bar kecil pun tetap hasil ilmiah besar karena mengunci nilai eta-Earth. Sekian dari saya, silakan kalau ada pertanyaan sebelum kita lempar dadu untuk presenter berikutnya!">
+(klik) Jadi, dengan tPIC2.2 yang sudah dirilis publik, wahananya siap meluncur April–Mei 2027, dan peta jalan yang nyambung hingga dekade 2030-an, beberapa tahun ke depan bakal jadi masa paling seru di bidang eksoplanet. Terima kasih teman-teman Ruang Postulat! Yuk kita diskusi dulu sebelum lempar dadu untuk presenter berikutnya!">
         <div>
-            <p class="kicker">penutup · menuju april–mei 2027</p>
-            <h2 class="h">Siap meluncur, siap mengisi sudut kosong</h2>
+            <p class="kicker">peta jalan esa · menuju 2030-an</p>
+            <h2 class="h">Dari deteksi menuju atmosfer Bumi kedua</h2>
             <div class="stack">
-                <p class="say" data-step="1">Wahana PLATO sudah rampung (uji di ESTEC); jendela peluncuran Ariane 6: <b>20 April – 7 Mei 2027</b>.</p>
-                <p class="say" data-step="2"><b>tPIC2.2</b> memenuhi seluruh persyaratan sains dan bersinergi dengan <b>JWST, ELT, dan Ariel (2032)</b> lewat target terang dengan radius, massa, dan umur presisi.</p>
-                <p class="say" data-step="3"><b>Diskusi:</b> strategi 2+2 vs 3+1 tahun di LOPS2, dan mengapa <i>0 analog Bumi</i> dengan galat kecil tetap mengunci nilai <i>&eta;</i><sub>&oplus;</sub>.</p>
+                <p class="say" data-step="1"><b>Peta Jalan ESA 2010:</b> Deteksi &rarr; Massa &amp; Radius &rarr; Atmosfer, menuju puncak tersulit: planet seukuran Bumi di HZ bintang mirip Matahari.</p>
+                <p class="say" data-step="2"><b>Sinergi:</b> TESS &amp; CHEOPS &rarr; <b>PLATO (2027)</b> memberi target terang dengan radius, massa, dan umur &rarr; <b>JWST, ELT (39 m), &amp; Ariel (2032)</b> membedah atmosfernya.</p>
+                <p class="say" data-step="3"><b>Diskusi Ruang Postulat:</b> jika PLATO menemukan 0 atau 5 analog Bumi, apa artinya bagi pencarian kehidupan di alam semesta?</p>
             </div>
         </div>
-        <div>
-            <figure class="fig-box">
-                <img src="img/slide_50.png" alt="Belum ada planet kecil dengan radius dan massa terukur di zona laik huni bintang mirip Matahari">
+        <div class="fig-pair">
+            <figure class="fig-box" data-step="1">
+                <img src="img/slide_91.png" alt="Peta jalan ESA Exoplanet Roadmap Advisory Team 2010">
             </figure>
-            <p class="credit">Fig. lecture_EP_21_12_2026, slide 50 (Piotto)</p>
+            <figure class="fig-box" data-step="2">
+                <img src="img/slide_94.png" alt="Wahana PLATO siap diluncurkan">
+            </figure>
+            <p class="credit">Fig. lecture_EP_21_12_2026, slide 91 &amp; 94 (ESA EP-RAT 2010)</p>
         </div>
     </section>
 
     <nav class="nav" aria-label="slides">
         <button type="button" id="prev" aria-label="Mundur satu langkah">&larr;</button>
-        <span id="num">01 / 10</span>
+        <span id="num">01 / 17</span>
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
         <button type="button" id="presBtn" title="Buka jendela Presenter View (p)">presenter</button>
         <button type="button" id="notesBtn" aria-pressed="false" title="Tampilkan transkrip (n)">notes</button>
